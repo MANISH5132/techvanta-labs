@@ -963,6 +963,7 @@ export function Homepage() {
             <SectionLabel
               eyebrow="Our Clients"
               title="Trusted by brands that value clean execution."
+              description="Live client work, delivered with care and built to last."
             />
           </Reveal>
 
