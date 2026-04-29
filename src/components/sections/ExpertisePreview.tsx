@@ -59,7 +59,7 @@ function ExpertiseIcon({ kind }: { kind: string }) {
 
 export function ExpertisePreview() {
   return (
-    <section id="expertise" className="border-b border-blue-100 bg-white py-24 lg:py-28">
+    <section id="expertise" className="border-b border-blue-100 bg-white py-16 lg:py-20">
       <Container>
         <SectionHeading
           eyebrow={site.expertisePage.eyebrow}
@@ -67,7 +67,7 @@ export function ExpertisePreview() {
           description={site.expertisePage.description}
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {site.expertisePage.items.map((item) => (
             <article
               key={item.title}

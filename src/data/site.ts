@@ -13,7 +13,7 @@ export const site = {
     { label: "Products", href: "/products" },
     { label: "Expertise", href: "/expertise" },
     { label: "Why Choose Us", href: "/why-choose-us" },
-    { label: "Contact", href: "#contact" },
+    { label: "Contact", href: "/contact" },
   ],
   home: {
     hero: {
@@ -130,43 +130,43 @@ export const site = {
     eyebrow: "About Us (Inner Page)",
     title: "About TechVanta Labs",
     description:
-      "TechVanta Labs is a dynamic technology solutions company headquartered in Bhopal and serving clients across India.",
+      "TechVanta Labs is a Bhopal-based technology partner serving clients across India.",
     paragraphs: [
-      "We specialize in custom software, modern websites, mobile applications, and enterprise-grade platforms that align with business objectives.",
-      "Our approach combines innovation, technical excellence, and close client collaboration to create solutions that streamline work and strengthen digital presence.",
+      "We build custom software, modern websites, mobile apps, and enterprise platforms aligned to business goals.",
+      "Our approach combines technical excellence with close collaboration to create practical, scalable solutions.",
     ],
     mission:
-      "To empower businesses and public-sector organizations with intelligent, scalable, and purpose-built digital solutions.",
+      "To empower organizations with intelligent, scalable digital solutions.",
     vision:
-      "To be a trusted partner known for redefining how organizations operate in a digital-first world.",
+      "To be a trusted partner for a digital-first world.",
     values: [
       {
         title: "Engineering With Purpose",
-        description: "Build technology that solves real problems with intention and clarity.",
+        description: "Build technology that solves real problems.",
       },
       {
         title: "Transparency That Builds Trust",
-        description: "Keep communication, workflows, and delivery open and accountable.",
+        description: "Keep communication and delivery open and accountable.",
       },
       {
         title: "Innovation That Stays Practical",
-        description: "Use modern tools only where they create genuine business value.",
+        description: "Use modern tools where they create business value.",
       },
       {
         title: "Security at the Core",
-        description: "Design systems with security embedded into architecture and process.",
+        description: "Design systems with security built in.",
       },
       {
         title: "Client-Centric Always",
-        description: "Measure success by client outcomes, responsiveness, and partnership.",
+        description: "Measure success by client outcomes and responsiveness.",
       },
       {
         title: "Quality Without Compromise",
-        description: "Hold a high bar for reliability, performance, and scalability.",
+        description: "Hold a high bar for reliability and performance.",
       },
       {
         title: "Growth Through Collaboration",
-        description: "Create better outcomes through open collaboration with clients and teams.",
+        description: "Create better outcomes through open collaboration.",
       },
     ],
   },

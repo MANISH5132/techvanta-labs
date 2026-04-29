@@ -22,7 +22,7 @@ const footerColumns = [
   {
     title: "Connect",
     links: [
-      { label: "Contact", href: "#contact" },
+      { label: "Contact", href: "/contact" },
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms & Conditions", href: "/terms-and-conditions" },
     ],
@@ -233,8 +233,8 @@ export function Footer() {
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.08),transparent_26%),radial-gradient(circle_at_bottom_right,rgba(96,165,250,0.06),transparent_24%)]" />
 
-      <div className="relative mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-20">
-        <div className="grid gap-12 xl:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr] xl:items-start">
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 md:px-8 lg:px-12 lg:py-16">
+        <div className="grid gap-12 lg:grid-cols-2 xl:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr] xl:items-start">
           <div>
             <p className="text-4xl font-light tracking-[-0.05em] text-slate-950 sm:text-5xl">
               {site.companyInfo.name}
@@ -245,7 +245,7 @@ export function Footer() {
               From planning and building to designing, developing, and launching, we offer comprehensive services to meet your unique needs.
             </p>
 
-            <div className="mt-10 h-px w-[86%] bg-blue-200" />
+            <div className="mt-10 h-px w-full max-w-[86%] bg-blue-200" />
 
             <div className="mt-8 flex flex-wrap gap-4">
               {socialLinks.map(({ label, href, icon: Icon }) => (
@@ -266,7 +266,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 border-t border-blue-100 pt-6">
+        <div className="mt-12 border-t border-blue-100 pt-6 sm:mt-14">
           <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
             <p className="text-sm text-slate-600">{site.footer.copyright}</p>
             <p className="text-sm text-slate-600">

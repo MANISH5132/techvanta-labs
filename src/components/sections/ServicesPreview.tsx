@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 
 export function ServicesPreview() {
   return (
-    <section id="services" className="border-b border-blue-100 bg-white py-24 lg:py-28">
+    <section id="services" className="border-b border-blue-100 bg-white py-16 lg:py-20">
       <Container>
         <SectionHeading
           eyebrow={site.home.servicesPreview.eyebrow}
@@ -14,7 +14,7 @@ export function ServicesPreview() {
           description={site.home.servicesPreview.description}
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
           {site.home.servicesPreview.items.map((item) => (
             <article
               key={item}
@@ -30,7 +30,7 @@ export function ServicesPreview() {
 
         <Link
           href="/services"
-          className="mt-8 inline-flex items-center rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg"
+          className="mt-6 inline-flex items-center rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg"
         >
           Explore full services
         </Link>

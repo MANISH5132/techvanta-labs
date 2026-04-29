@@ -38,12 +38,12 @@ export function Hero() {
 
   return (
     <section className="bg-gradient-to-br from-white via-white to-blue-50">
-      <div className="mx-auto max-w-7xl px-6 py-10 lg:px-8 lg:py-12">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10 landscape:py-6">
         <div className="max-w-4xl">
           <p className="text-sm font-semibold uppercase tracking-[0.28em] text-blue-600">
             TECHVANTA LABS
           </p>
-          <h1 className="mt-4 text-5xl font-bold tracking-tight text-slate-950">
+          <h1 className="mt-4 text-[clamp(2.5rem,6vw,4.5rem)] font-bold tracking-tight text-slate-950 text-balance landscape:mt-3 landscape:text-[clamp(2rem,4.5vw,3.5rem)]">
             {activeSlide.heading}
           </h1>
           <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600 lg:text-lg">
@@ -74,7 +74,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="mt-8 grid items-center gap-8 md:grid-cols-2 lg:grid-cols-[220px_minmax(0,1fr)_380px] lg:gap-8">
+        <div className="mt-6 grid items-center gap-8 md:grid-cols-2 lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] lg:gap-8 landscape:mt-4 landscape:gap-6">
           <aside className="hidden lg:block">
             <div className="relative pl-6">
               <div className="absolute left-0 top-1 h-[calc(100%-0.5rem)] w-px bg-slate-200" />
@@ -122,11 +122,11 @@ export function Hero() {
           <div
             className={`transition-all duration-500 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}`}
           >
-            <div className="relative rounded-2xl border border-blue-100 bg-[linear-gradient(180deg,#ffffff_0%,#f7fbff_55%,#eef5ff_100%)] shadow-lg">
+              <div className="relative rounded-2xl border border-blue-100 bg-[linear-gradient(180deg,#ffffff_0%,#f7fbff_55%,#eef5ff_100%)] shadow-lg">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.18),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(37,99,235,0.12),transparent_28%)]" />
                 <div className="absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.08)_1px,transparent_1px)] bg-[size:44px_44px] opacity-30" />
 
-              <div className="relative flex h-[320px] flex-col justify-between p-5">
+              <div className="relative flex min-h-[280px] flex-col justify-between p-4 sm:p-5 landscape:min-h-[220px] landscape:p-4">
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">
                     {activeSlide.centerTitle}
@@ -136,7 +136,7 @@ export function Hero() {
                   </span>
                 </div>
 
-                <div className="mt-4 grid h-[228px] gap-4 sm:grid-cols-[minmax(0,1.12fr)_minmax(170px,0.88fr)]">
+                <div className="mt-3 grid gap-4 sm:grid-cols-[minmax(0,1.12fr)_minmax(170px,0.88fr)] landscape:mt-2 landscape:gap-3">
                   <div className="flex h-full flex-col rounded-[1.5rem] border border-white/70 bg-white/90 p-4 shadow-sm">
                     <p className="text-3xl font-bold tracking-tight text-slate-950">
                       {activeSlide.centerTitle}
@@ -189,7 +189,7 @@ export function Hero() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center gap-3">
+                <div className="mt-3 flex items-center gap-3">
                   {slides.map((slide, index) => (
                     <button
                       key={slide.label}
@@ -210,14 +210,14 @@ export function Hero() {
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">
               {activeSlide.label}
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 text-balance sm:text-4xl landscape:mt-1 landscape:text-[1.8rem]">
               {activeSlide.rightTitle}
             </h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">
+            <p className="mt-2 text-base leading-7 text-slate-600">
               {activeSlide.description}
             </p>
 
-            <div className="mt-5 space-y-3">
+            <div className="mt-4 space-y-3">
               <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-white px-4 py-3 shadow-sm">
                 <span className="mt-1 h-2.5 w-2.5 rounded-full bg-blue-600" />
                 <p className="text-sm leading-7 text-slate-700">
@@ -232,7 +232,7 @@ export function Hero() {
               </div>
             </div>
 
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row landscape:mt-3 landscape:flex-row landscape:gap-2">
               <Link
                 href="/services"
                 className="inline-flex items-center justify-center rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md"
@@ -240,7 +240,7 @@ export function Hero() {
                 Explore Services
               </Link>
               <Link
-                href="#contact"
+                href="/contact"
                 className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700 hover:shadow-md"
               >
                 Contact Us

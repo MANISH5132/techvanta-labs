@@ -67,7 +67,7 @@ const heroSlides: Slide[] = [
     heading: "Intelligent Digital Solutions",
     title: "Technology You Can Trust",
     rightTitle: "Technology You Can Trust",
-    description: "Blue-chip product thinking for ERP, CRM, LMS, web, mobile, and analytics.",
+    description: "We build secure digital systems that help teams work faster, make better decisions, and scale with confidence.",
     image:
       "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
     imageAlt: "Modern workspace with sleek screens and software dashboards",
@@ -79,7 +79,7 @@ const heroSlides: Slide[] = [
     heading: "Custom Software & Platforms",
     title: "Built Around Your Business",
     rightTitle: "Built Around Your Business",
-    description: "Sharper architecture, cleaner interfaces, and confident delivery across platforms.",
+    description: "From ERP and CRM to custom platforms, we shape clean interfaces and reliable workflows around real operations.",
     image:
       "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
     imageAlt: "Developer working with a clean software interface on a laptop",
@@ -91,7 +91,7 @@ const heroSlides: Slide[] = [
     heading: "Web, Mobile & Cloud",
     title: "Digital Products That Grow",
     rightTitle: "Digital Products That Grow",
-    description: "Interfaces that feel premium, look modern, and support everyday business use.",
+    description: "We create responsive web and mobile experiences that feel premium, perform smoothly, and support daily use.",
     image:
       "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80",
     imageAlt: "Team collaboration around digital product planning",
@@ -103,7 +103,7 @@ const heroSlides: Slide[] = [
     heading: "Analytics & Security",
     title: "Secure, Insightful, Reliable",
     rightTitle: "Secure, Insightful, Reliable",
-    description: "Built with governance, resilience, and real-time operational visibility in mind.",
+    description: "Governance, analytics, and resilient architecture come together to keep your business informed and protected.",
     image:
       "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80",
     imageAlt: "Analyst reviewing secure data dashboards",
@@ -274,6 +274,30 @@ const proofs: Proof[] = [
   },
 ];
 
+const clients = [
+  {
+    name: "Selco Lifts",
+    site: "selcolift.com",
+    href: "https://selcolift.com/",
+    logo: "/client-logos/selco-logo.webp",
+    alt: "Selco Lifts logo",
+  },
+  {
+    name: "ARAQ",
+    site: "araq.techvantalabs.com",
+    href: "https://araq.techvantalabs.com/",
+    logo: "/client-logos/araq-logo-black.png",
+    alt: "ARAQ logo",
+  },
+  {
+    name: "Dainik Bhaskar Genius Hunt",
+    site: "dblms.techvantalabs.com",
+    href: "https://dblms.techvantalabs.com/",
+    logo: "/client-logos/genius-hunt.jpeg",
+    alt: "Genius Hunt 2026 Season 2 logo",
+  },
+];
+
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
     <div
@@ -300,7 +324,7 @@ function SectionLabel({ eyebrow, title, description }: { eyebrow: string; title:
 }
 
 function HeroIcon({ kind }: { kind: Service["icon"] }) {
-  const common = "h-6 w-6 text-blue-600";
+  const common = "h-6 w-6 text-slate-500 transition-colors duration-200 group-hover:text-white";
 
   switch (kind) {
     case "Software":
@@ -354,7 +378,7 @@ function HeroIcon({ kind }: { kind: Service["icon"] }) {
 }
 
 function ExpertIcon({ kind }: { kind: Expert["icon"] }) {
-  const common = "h-6 w-6 text-blue-600";
+  const common = "h-6 w-6 text-slate-500 transition-colors duration-200 group-hover:text-white";
 
   switch (kind) {
     case "BI":
@@ -410,7 +434,7 @@ function ExpertIcon({ kind }: { kind: Expert["icon"] }) {
 }
 
 function ProofIcon({ kind }: { kind: Proof["icon"] }) {
-  const common = "h-5 w-5 text-blue-600";
+  const common = "h-5 w-5 text-slate-500 transition-colors duration-200 group-hover:text-white";
 
   switch (kind) {
     case "Team":
@@ -568,11 +592,11 @@ export function Homepage() {
   }, []);
 
   const slide = heroSlides[activeIndex];
-  const shell = "mx-auto max-w-7xl px-6 lg:px-8";
+  const shell = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 
   return (
     <main className="bg-white text-slate-950">
-      <section className="relative overflow-hidden bg-white py-16 lg:py-16">
+      <section className="relative overflow-hidden bg-white py-12 sm:py-14 lg:py-16 landscape:py-8">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -left-20 top-8 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl animate-blob" />
           <div className="absolute right-0 top-16 h-72 w-72 rounded-full bg-cyan-300/15 blur-3xl animate-blob [animation-delay:-4s]" />
@@ -580,17 +604,14 @@ export function Homepage() {
 
         <div className={`${shell} relative`}>
           <Reveal>
-            <div className="max-w-3xl">
+            <div className="max-w-5xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-blue-700 shadow-sm backdrop-blur">
                 <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
                 TECHVANTA LABS
               </div>
-              <h1 className="mt-6 text-5xl font-semibold tracking-tight text-slate-950 sm:text-6xl lg:text-7xl">
+              <h1 className="mt-6 text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[0.95] tracking-tight text-slate-950 text-balance landscape:mt-4 landscape:text-[clamp(2rem,4.5vw,3.5rem)]">
                 {slide.heading}
               </h1>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600">
-                {slide.description}
-              </p>
             </div>
           </Reveal>
 
@@ -614,7 +635,7 @@ export function Homepage() {
             })}
           </div>
 
-          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[220px_minmax(0,1fr)_380px]">
+          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] landscape:mt-5 landscape:gap-6">
             <Reveal className="relative hidden lg:block">
               <div className="absolute left-7 top-3 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-blue-200 via-blue-400 to-blue-200" />
               <div className="space-y-4">
@@ -656,7 +677,7 @@ export function Homepage() {
 
             <Reveal delay={120}>
               <div className="overflow-hidden rounded-[2rem] border border-blue-100 bg-white shadow-[0_24px_70px_rgba(37,99,235,0.14)]">
-                <div className="relative min-h-[336px]">
+                <div className="relative min-h-[280px] sm:min-h-[336px] landscape:min-h-[220px]">
                   <Image
                     src={slide.image}
                     alt={slide.imageAlt}
@@ -674,14 +695,14 @@ export function Homepage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
                   {slide.label}
                 </p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 text-balance sm:text-4xl">
                   {slide.rightTitle}
                 </h2>
-                <p className="mt-4 text-base leading-7 text-slate-600">
+                <p className="mt-4 line-clamp-2 text-base leading-7 text-slate-600">
                   {slide.description}
                 </p>
 
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row landscape:mt-4 landscape:flex-row">
                   <Link
                     href="/services"
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-7 py-4 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(37,99,235,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700"
@@ -689,7 +710,7 @@ export function Homepage() {
                     Explore Services <span aria-hidden="true">→</span>
                   </Link>
                   <Link
-                    href="#contact"
+                    href="/contact"
                     className="inline-flex items-center justify-center rounded-full border border-blue-200 bg-white px-7 py-4 text-sm font-semibold text-slate-900 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700"
                   >
                     Contact Us
@@ -716,7 +737,7 @@ export function Homepage() {
               <Reveal key={service.title} delay={index * 60} className="h-full">
                 <article className="group flex h-full flex-col rounded-[24px] border border-blue-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(37,99,235,0.12)]">
                   <div className="flex items-center justify-between">
-                    <div className="rounded-2xl border border-blue-100 bg-white p-3 shadow-sm">
+                    <div className="rounded-2xl border border-blue-100 bg-white p-3 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
                       <HeroIcon kind={service.icon} />
                     </div>
                     <span className="text-blue-600 transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -851,8 +872,8 @@ export function Homepage() {
             <div className="grid gap-4 md:grid-cols-5">
               {steps.map((step, index) => (
                 <Reveal key={step.title} delay={index * 70}>
-                  <article className="relative rounded-[24px] border border-blue-100 bg-white p-5 pl-14 shadow-sm transition-all duration-300 hover:-translate-y-1 md:pl-5">
-                    <div className="absolute left-3 top-5 flex h-8 w-8 items-center justify-center rounded-full border border-blue-200 bg-white text-xs font-semibold text-blue-700 shadow-sm md:static md:mb-4 md:h-10 md:w-10">
+                  <article className="group relative rounded-[24px] border border-blue-100 bg-white p-5 pl-14 shadow-sm transition-all duration-300 hover:-translate-y-1 md:pl-5">
+                    <div className="absolute left-3 top-5 flex h-8 w-8 items-center justify-center rounded-full border border-blue-200 bg-white text-xs font-semibold text-blue-700 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white md:static md:mb-4 md:h-10 md:w-10">
                       {String(index + 1).padStart(2, "0")}
                     </div>
                     <p className="text-lg font-semibold text-slate-950">{step.title}</p>
@@ -881,7 +902,7 @@ export function Homepage() {
                 <article className="group flex h-full flex-col justify-between rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(37,99,235,0.12)]">
                   <div>
                     <div className="flex items-start justify-between gap-4">
-                      <div className="rounded-2xl border border-blue-100 bg-blue-50 p-3 shadow-sm">
+                      <div className="rounded-2xl border border-blue-100 bg-blue-50 p-3 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
                         <ExpertIcon kind={item.icon} />
                       </div>
                     </div>
@@ -920,7 +941,7 @@ export function Homepage() {
               <Reveal key={proof.title} delay={index * 70}>
                 <article className="group flex h-full flex-col rounded-[24px] border border-blue-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(37,99,235,0.12)]">
                   <div className="flex items-center justify-between">
-                    <div className="rounded-2xl border border-blue-100 bg-white p-3 shadow-sm">
+                    <div className="rounded-2xl border border-blue-100 bg-white p-3 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
                       <ProofIcon kind={proof.icon} />
                     </div>
                     <span className="rounded-2xl px-3 py-1 text-4xl font-semibold tracking-tight text-blue-100 transition-all duration-300 group-hover:bg-blue-50 group-hover:text-blue-600 group-hover:shadow-[0_0_0_6px_rgba(37,99,235,0.08)]">
@@ -930,6 +951,41 @@ export function Homepage() {
                   <h3 className="mt-5 text-lg font-semibold tracking-tight text-slate-950">{proof.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{proof.description}</p>
                 </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-blue-100 bg-[linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)] py-16">
+        <div className={shell}>
+          <Reveal>
+            <SectionLabel
+              eyebrow="Our Clients"
+              title="Trusted by brands that value clean execution."
+            />
+          </Reveal>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {clients.map((client, index) => (
+              <Reveal key={client.name} delay={index * 80}>
+                <a
+                  href={client.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={`Visit ${client.name} website`}
+                  className="group block rounded-[28px] bg-white p-1 transition-all duration-300 hover:-translate-y-1"
+                >
+                  <div className="flex min-h-[180px] items-center justify-center rounded-[22px] bg-[linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)] p-5 transition-colors duration-300 group-hover:bg-white">
+                    <Image
+                      src={client.logo}
+                      alt={client.alt}
+                      width={360}
+                      height={160}
+                      className="max-h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                </a>
               </Reveal>
             ))}
           </div>
@@ -953,7 +1009,7 @@ export function Homepage() {
 
                 <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
                   <Link
-                    href="#contact"
+                    href="/contact"
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-blue-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5"
                   >
                     Contact Us

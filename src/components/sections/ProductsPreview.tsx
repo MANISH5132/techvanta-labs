@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 
 export function ProductsPreview() {
   return (
-    <section id="products" className="border-b border-blue-100 bg-white py-24 lg:py-28">
+    <section id="products" className="border-b border-blue-100 bg-white py-16 lg:py-20">
       <Container>
         <SectionHeading
           eyebrow={site.home.productsPreview.eyebrow}
@@ -14,7 +14,7 @@ export function ProductsPreview() {
           description={site.home.productsPreview.description}
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {site.home.productsPreview.items.map((product) => (
             <article
               key={product.title}
@@ -33,7 +33,7 @@ export function ProductsPreview() {
 
         <Link
           href="/products"
-          className="mt-8 inline-flex items-center rounded-full border border-blue-200 bg-white px-6 py-3 text-sm font-semibold text-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-md"
+          className="mt-6 inline-flex items-center rounded-full border border-blue-200 bg-white px-6 py-3 text-sm font-semibold text-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-md"
         >
           Explore product details
         </Link>

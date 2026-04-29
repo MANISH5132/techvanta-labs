@@ -12,17 +12,17 @@ export function SectionHeading({
   description,
 }: SectionHeadingProps) {
   return (
-    <div className="max-w-3xl">
+    <div className="max-w-4xl">
       {eyebrow ? (
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-blue-600">
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-black sm:text-4xl lg:text-5xl">
+      <h2 className="mt-2 text-3xl font-semibold tracking-tight text-black text-balance sm:text-4xl lg:text-5xl">
         {title}
       </h2>
       {description ? (
-        <p className="mt-5 text-base leading-8 text-slate-600 sm:text-lg">
+        <p className="mt-4 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">
           {description}
         </p>
       ) : null}

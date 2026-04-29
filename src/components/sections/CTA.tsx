@@ -5,22 +5,22 @@ import { site } from "@/data/site";
 
 export function CTA() {
   return (
-    <section className="bg-white py-24 lg:py-28">
+    <section className="bg-white py-16 lg:py-20">
       <Container>
-        <div className="rounded-[2rem] bg-[linear-gradient(135deg,#0b57d0_0%,#1664e4_45%,#2d7ff9_100%)] p-8 shadow-[0_18px_60px_rgba(37,99,235,0.28)] sm:p-10 lg:p-12">
+        <div className="rounded-[2rem] bg-[linear-gradient(135deg,#0b57d0_0%,#1664e4_45%,#2d7ff9_100%)] p-7 shadow-[0_18px_60px_rgba(37,99,235,0.28)] sm:p-9 lg:p-10">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/80">
             {site.home.cta.eyebrow}
           </p>
           <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {site.home.cta.title}
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
             {site.home.cta.description}
           </p>
 
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row">
             <Link
-              href="#contact"
+              href="/contact"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-blue-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5"
             >
               {site.home.cta.button}

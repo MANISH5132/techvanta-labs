@@ -29,11 +29,11 @@ export function LegalPage({
   contact,
 }: LegalPageProps) {
   return (
-    <section className="relative overflow-hidden bg-white py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-white py-16 lg:py-20">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.08),transparent_28%),linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(rgba(37,99,235,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(37,99,235,0.03)_1px,transparent_1px)] bg-[size:34px_34px] opacity-40" />
       <Container className="relative">
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div>
             <SectionHeading eyebrow={eyebrow} title={title} description={updated} />
           </div>
@@ -48,7 +48,7 @@ export function LegalPage({
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6">
+        <div className="mt-8 grid gap-6">
           {sections.map((section) => (
             <article
               key={section.title}
@@ -78,7 +78,7 @@ export function LegalPage({
           ))}
         </div>
 
-        <div className="mt-12 rounded-3xl border border-blue-100 bg-blue-50/60 p-6 shadow-sm">
+        <div className="mt-8 rounded-3xl border border-blue-100 bg-blue-50/60 p-6 shadow-sm">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
             {contactTitle}
           </p>

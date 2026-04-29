@@ -6,9 +6,9 @@ import { site } from "@/data/site";
 
 export function AboutPreview() {
   return (
-    <section id="about" className="border-b border-blue-100 bg-white py-24 lg:py-28">
+    <section id="about" className="border-b border-blue-100 bg-white py-16 lg:py-20">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
           <div>
             <SectionHeading
               eyebrow={site.home.aboutPreview.eyebrow}
@@ -16,7 +16,7 @@ export function AboutPreview() {
               description={site.home.aboutPreview.description}
             />
 
-            <div className="mt-8 space-y-3">
+            <div className="mt-6 space-y-3">
               {site.home.aboutPreview.points.map((point) => (
                 <div
                   key={point}
@@ -30,13 +30,13 @@ export function AboutPreview() {
 
             <Link
               href="/about"
-              className="mt-8 inline-flex items-center rounded-full border border-blue-200 bg-white px-6 py-3 text-sm font-semibold text-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-md"
+              className="mt-6 inline-flex items-center rounded-full border border-blue-200 bg-white px-6 py-3 text-sm font-semibold text-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-md"
             >
               Learn more about us
             </Link>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:pt-10">
+          <div className="grid gap-4 sm:grid-cols-2 lg:pt-6">
             <div className="rounded-3xl border border-blue-100 bg-white p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] sm:col-span-2">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
                 Bhopal, India

@@ -102,15 +102,15 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-white/90 shadow-[0_1px_0_rgba(15,23,42,0.02)] backdrop-blur-md">
-      <div className="mx-auto flex h-[80px] w-full max-w-7xl items-center gap-6 px-6 md:px-12 lg:px-20">
+      <div className="mx-auto flex min-h-[72px] w-full max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 md:px-8 lg:px-12">
         <Link
           href="/"
-          className="shrink-0 whitespace-nowrap text-[18px] font-semibold tracking-tight text-slate-950 transition-colors duration-200 hover:text-blue-700 lg:text-[20px]"
+          className="shrink-0 whitespace-nowrap text-[16px] font-semibold tracking-tight text-slate-950 transition-colors duration-200 hover:text-blue-700 sm:text-[18px] lg:text-[20px]"
         >
           {site.companyInfo.name}
         </Link>
 
-        <nav className="hidden flex-1 items-center justify-center gap-6 lg:gap-8 md:flex">
+        <nav className="hidden flex-1 items-center justify-center gap-6 lg:gap-8 lg:flex">
           {site.navLinks.map((link) => (
             <Link
               key={link.label}
@@ -128,9 +128,9 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden shrink-0 md:block">
+        <div className="hidden shrink-0 lg:block">
           <Link
-            href="#contact"
+            href="/contact"
             className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md"
           >
             Get Started
@@ -149,7 +149,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setIsOpen((open) => !open)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition-colors hover:border-blue-200 hover:text-blue-700 md:hidden"
+          className="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition-colors hover:border-blue-200 hover:text-blue-700 lg:hidden"
           aria-label="Toggle navigation menu"
           aria-expanded={isOpen}
         >
@@ -162,17 +162,17 @@ export function Navbar() {
       </div>
 
       <div
-        className={`border-t border-slate-200 bg-white md:hidden ${
+        className={`border-t border-slate-200 bg-white lg:hidden ${
           isOpen ? "block" : "hidden"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-5 md:px-12 lg:px-20">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-2 px-4 py-5 sm:px-6 md:px-8 lg:px-12 landscape:max-h-[calc(100svh-60px)] landscape:overflow-y-auto landscape:py-3 landscape:gap-1">
           {site.navLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="group flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition-all hover:bg-blue-50 hover:text-blue-700"
+              className="group flex w-full max-w-sm items-center justify-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition-all hover:bg-blue-50 hover:text-blue-700 landscape:py-2 landscape:text-[13px]"
             >
               <NavIcon label={link.label} className="h-4 w-4 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110" />
               <span className="inline-block whitespace-nowrap transition-transform duration-300 group-hover:-rotate-2 group-hover:translate-x-0.5">
@@ -181,9 +181,9 @@ export function Navbar() {
             </Link>
           ))}
           <Link
-            href="#contact"
+            href="/contact"
             onClick={() => setIsOpen(false)}
-            className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md"
+            className="mt-2 inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md landscape:mt-1 landscape:py-2.5"
           >
             Get Started
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">

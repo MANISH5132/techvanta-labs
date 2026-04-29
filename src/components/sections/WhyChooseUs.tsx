@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 
 export function WhyChooseUs() {
   return (
-    <section className="border-b border-blue-100 bg-white py-24 lg:py-28">
+    <section className="border-b border-blue-100 bg-white py-16 lg:py-20">
       <Container>
         <SectionHeading
           eyebrow={site.home.whyChooseUsPreview.eyebrow}
@@ -14,7 +14,7 @@ export function WhyChooseUs() {
           description={site.home.whyChooseUsPreview.description}
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           {site.home.whyChooseUsPreview.items.map((item) => (
             <article
               key={item}
@@ -28,7 +28,7 @@ export function WhyChooseUs() {
 
         <Link
           href="/why-choose-us"
-          className="mt-8 inline-flex items-center rounded-full border border-blue-200 bg-white px-6 py-3 text-sm font-semibold text-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-md"
+          className="mt-6 inline-flex items-center rounded-full border border-blue-200 bg-white px-6 py-3 text-sm font-semibold text-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-md"
         >
           Learn why clients choose us
         </Link>
