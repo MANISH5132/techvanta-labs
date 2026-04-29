@@ -1,0 +1,20 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Civica Core public-sector operations illustration">
+  <rect width="1200" height="800" rx="48" fill="#EEEAFE"/>
+  <rect x="72" y="72" width="1056" height="656" rx="36" fill="white"/>
+  <rect x="120" y="130" width="960" height="112" rx="28" fill="#F5F3FF"/>
+  <rect x="120" y="270" width="960" height="356" rx="34" fill="#FBFAFF" stroke="#E0DFFF"/>
+  <path d="M290 540V398H910V540" fill="#E0E7FF"/>
+  <path d="M320 540V372H880V540" fill="#C7D2FE"/>
+  <path d="M350 540V338H850V540" fill="#A5B4FC"/>
+  <rect x="392" y="352" width="96" height="188" rx="16" fill="#EEF2FF"/>
+  <rect x="522" y="322" width="96" height="218" rx="16" fill="#EEF2FF"/>
+  <rect x="652" y="352" width="96" height="188" rx="16" fill="#EEF2FF"/>
+  <rect x="780" y="382" width="96" height="158" rx="16" fill="#EEF2FF"/>
+  <rect x="140" y="150" width="180" height="34" rx="17" fill="#4F46E5"/>
+  <text x="230" y="173" text-anchor="middle" fill="white" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3">PUBLIC SECTOR</text>
+  <rect x="140" y="200" width="280" height="12" rx="6" fill="#C4B5FD"/>
+  <rect x="140" y="616" width="260" height="18" rx="9" fill="#A5B4FC"/>
+  <circle cx="930" cy="184" r="34" fill="#4F46E5"/>
+  <path d="M930 158L945 184L930 210L915 184L930 158Z" fill="white"/>
+  <text x="124" y="692" fill="#3730A3" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="1.5">CIVICA CORE</text>
+</svg>

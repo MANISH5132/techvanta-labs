@@ -1,0 +1,22 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FinEdge finance dashboard illustration">
+  <rect width="1200" height="800" rx="48" fill="#E9FBFF"/>
+  <rect x="72" y="72" width="1056" height="656" rx="36" fill="white"/>
+  <rect x="112" y="120" width="300" height="60" rx="18" fill="#ECFEFF"/>
+  <rect x="112" y="204" width="420" height="24" rx="12" fill="#D7F9FF"/>
+  <rect x="112" y="246" width="400" height="24" rx="12" fill="#E5EEF7"/>
+  <rect x="112" y="288" width="360" height="24" rx="12" fill="#E5EEF7"/>
+  <rect x="620" y="120" width="472" height="540" rx="34" fill="#F8FCFF" stroke="#D6F2F7"/>
+  <rect x="660" y="160" width="392" height="110" rx="26" fill="#0F172A"/>
+  <rect x="688" y="188" width="120" height="18" rx="9" fill="#22D3EE"/>
+  <rect x="688" y="220" width="210" height="16" rx="8" fill="#CBD5E1"/>
+  <rect x="660" y="294" width="392" height="112" rx="26" fill="#FFFFFF" stroke="#D6F2F7"/>
+  <rect x="660" y="430" width="392" height="112" rx="26" fill="#FFFFFF" stroke="#D6F2F7"/>
+  <rect x="660" y="566" width="392" height="112" rx="26" fill="#FFFFFF" stroke="#D6F2F7"/>
+  <path d="M698 366C738 346 774 334 814 338C854 342 892 358 932 350C972 342 1004 306 1030 286" stroke="#2563EB" stroke-width="12" stroke-linecap="round"/>
+  <path d="M698 502C740 474 778 462 820 466C862 470 900 494 940 488C980 482 1010 452 1030 420" stroke="#06B6D4" stroke-width="12" stroke-linecap="round"/>
+  <path d="M698 638C742 618 780 608 822 612C864 616 902 640 944 636C986 632 1014 610 1030 592" stroke="#60A5FA" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="1030" cy="286" r="18" fill="#2563EB"/>
+  <circle cx="1030" cy="420" r="18" fill="#06B6D4"/>
+  <circle cx="1030" cy="592" r="18" fill="#60A5FA"/>
+  <text x="112" y="686" fill="#0F766E" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="2">FIN EDGE</text>
+</svg>

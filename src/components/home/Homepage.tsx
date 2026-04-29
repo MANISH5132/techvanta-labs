@@ -1,0 +1,993 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState, type ReactNode } from "react";
+
+import { site } from "@/data/site";
+
+type Slide = {
+  label: string;
+  heading: string;
+  title: string;
+  rightTitle: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  metric: string;
+  metricLabel: string;
+};
+
+type Service = {
+  title: string;
+  description: string;
+  icon: "Software" | "Web" | "Platform" | "Analytics" | "Security";
+  image?: string;
+  imageAlt?: string;
+};
+
+type Product = {
+  title: string;
+  description: string;
+  badge: string;
+  accent: "blue" | "cyan" | "indigo";
+  image: string;
+  imageAlt: string;
+};
+
+type Step = {
+  title: string;
+  description: string;
+};
+
+type AboutPoint = {
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+};
+
+type Expert = {
+  title: string;
+  description: string;
+  icon: "BI" | "Cloud" | "Cyber" | "Analytics" | "App";
+  detail: string;
+};
+
+type Proof = {
+  number: string;
+  title: string;
+  description: string;
+  icon: "Team" | "Tailored" | "Scale" | "Support";
+};
+
+const heroSlides: Slide[] = [
+  {
+    label: "Strategy",
+    heading: "Intelligent Digital Solutions",
+    title: "Technology You Can Trust",
+    rightTitle: "Technology You Can Trust",
+    description: "Blue-chip product thinking for ERP, CRM, LMS, web, mobile, and analytics.",
+    image:
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Modern workspace with sleek screens and software dashboards",
+    metric: "4 week",
+    metricLabel: "Discovery sprint",
+  },
+  {
+    label: "Engineering",
+    heading: "Custom Software & Platforms",
+    title: "Built Around Your Business",
+    rightTitle: "Built Around Your Business",
+    description: "Sharper architecture, cleaner interfaces, and confident delivery across platforms.",
+    image:
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Developer working with a clean software interface on a laptop",
+    metric: "99%",
+    metricLabel: "Process clarity",
+  },
+  {
+    label: "Innovation",
+    heading: "Web, Mobile & Cloud",
+    title: "Digital Products That Grow",
+    rightTitle: "Digital Products That Grow",
+    description: "Interfaces that feel premium, look modern, and support everyday business use.",
+    image:
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Team collaboration around digital product planning",
+    metric: "24/7",
+    metricLabel: "Visibility",
+  },
+  {
+    label: "Security",
+    heading: "Analytics & Security",
+    title: "Secure, Insightful, Reliable",
+    rightTitle: "Secure, Insightful, Reliable",
+    description: "Built with governance, resilience, and real-time operational visibility in mind.",
+    image:
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Analyst reviewing secure data dashboards",
+    metric: "Blue",
+    metricLabel: "By design",
+  },
+];
+
+const services: Service[] = [
+  {
+    title: "Custom Software",
+    description: "Purpose-built platforms shaped around the way your team actually works.",
+    icon: "Software",
+    image:
+      "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "Developer writing custom software on a laptop in a modern workspace",
+  },
+  {
+    title: "Web & Mobile",
+    description: "Responsive experiences that feel polished, fast, and easy to trust.",
+    icon: "Web",
+    image:
+      "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "Business team working around a digital product interface",
+  },
+  {
+    title: "ERP / CRM / LMS",
+    description: "Operational systems that keep data, workflows, and people aligned.",
+    icon: "Platform",
+    image:
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "Team planning enterprise workflows around a digital platform",
+  },
+  {
+    title: "Business Intelligence",
+    description: "Clear dashboards and reporting layers for better day-to-day decisions.",
+    icon: "Analytics",
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "Analytics dashboard on a large display",
+  },
+  {
+    title: "Cloud & Security",
+    description: "Safer foundations, better performance, and cleaner scaling paths.",
+    icon: "Security",
+    image:
+      "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "Cloud infrastructure and secure server hardware in a data center",
+  },
+];
+
+const products: Product[] = [
+  {
+    title: "MeDio",
+    description: "Inventory control for medicine stores with fast visibility.",
+    badge: "Inventory",
+    accent: "blue",
+    image: "/products/medio.svg",
+    imageAlt: "Pharmacy shelves and inventory management environment",
+  },
+  {
+    title: "FinEdge",
+    description: "Lead management flows designed for financial growth teams.",
+    badge: "Finance",
+    accent: "cyan",
+    image: "/products/finedge.svg",
+    imageAlt: "Financial analytics workspace with charts and reports",
+  },
+  {
+    title: "Civica Core",
+    description: "ERP concepts for public-sector operations and governance.",
+    badge: "Public sector",
+    accent: "indigo",
+    image: "/products/civica-core.svg",
+    imageAlt: "Government office with operations and document workflows",
+  },
+];
+
+const steps: Step[] = [
+  { title: "Discover", description: "Understand goals, users, constraints." },
+  { title: "Design", description: "Shape flows, screens, and direction." },
+  { title: "Develop", description: "Build reliable features with clean handoff." },
+  { title: "Deploy", description: "Ship with confidence and stability checks." },
+  { title: "Support", description: "Monitor, improve, and keep momentum." },
+];
+
+const aboutPoints: AboutPoint[] = [
+  {
+    title: "Custom software and enterprise platforms",
+    description: "Built to keep delivery clear, practical, and easy for teams to adopt.",
+    image:
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Developer planning a custom software platform on a laptop",
+  },
+  {
+    title: "Web and mobile experiences built for real use",
+    description: "Interfaces designed to feel polished, intuitive, and fast on any device.",
+    image:
+      "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Team reviewing a modern web and mobile product interface",
+  },
+  {
+    title: "Support that stays client-focused",
+    description: "Partnership and after-launch support shaped around long-term success.",
+    image:
+      "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Team collaborating on support and delivery planning",
+  },
+];
+
+const expertise: Expert[] = [
+  {
+    title: "Business Intelligence",
+    description: "Decision layers, reporting views, and executive clarity.",
+    icon: "BI",
+    detail: "Live metrics and board-ready visibility.",
+  },
+  {
+    title: "Cloud Computing",
+    description: "Modern infrastructure built for elasticity and speed.",
+    icon: "Cloud",
+    detail: "Scalable foundations with low friction.",
+  },
+  {
+    title: "Cyber Security",
+    description: "Safer products with practical controls and visibility.",
+    icon: "Cyber",
+    detail: "Protection without slowing teams down.",
+  },
+  {
+    title: "Business Analytics",
+    description: "Sharper insight from cleaner data and better models.",
+    icon: "Analytics",
+    detail: "Trend spotting and performance tracking.",
+  },
+  {
+    title: "App Development",
+    description: "Mobile-first experiences with polished product flow.",
+    icon: "App",
+    detail: "Native-feel experiences with premium finish.",
+  },
+];
+
+const proofs: Proof[] = [
+  {
+    number: "01",
+    title: "Experienced Team",
+    description: "Senior-led delivery with product, design, and engineering thinking.",
+    icon: "Team",
+  },
+  {
+    number: "02",
+    title: "Tailored Solutions",
+    description: "Roadmaps and interfaces shaped around the client, not the template.",
+    icon: "Tailored",
+  },
+  {
+    number: "03",
+    title: "Scalable Delivery",
+    description: "Systems and code that stay steady as scope and users grow.",
+    icon: "Scale",
+  },
+  {
+    number: "04",
+    title: "Client-Centric Support",
+    description: "Clear communication and dependable after-launch partnership.",
+    icon: "Support",
+  },
+];
+
+function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  return (
+    <div
+      className={`opacity-100 transition-all duration-700 ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function SectionLabel({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
+  return (
+    <div className="max-w-3xl">
+      <p className="text-xs font-semibold uppercase tracking-[0.32em] text-blue-600">{eyebrow}</p>
+      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
+        {title}
+      </h2>
+      <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+        {description}
+      </p>
+    </div>
+  );
+}
+
+function HeroIcon({ kind }: { kind: Service["icon"] }) {
+  const common = "h-6 w-6 text-blue-600";
+
+  switch (kind) {
+    case "Software":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M8 9h8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M8 13h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    case "Web":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M4 12h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M12 4c2.5 2.7 3.9 5.1 3.9 8s-1.4 5.3-3.9 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M12 4c-2.5 2.7-3.9 5.1-3.9 8s1.4 5.3 3.9 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    case "Platform":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M4 8.5 12 4l8 4.5-8 4.5-8-4.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M4 15.5 12 20l8-4.5" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M4 12 12 16.5 20 12" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        </svg>
+      );
+    case "Analytics":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M5 19V5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M5 19h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M8 16l3-4 3 2 4-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "Security":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path
+            d="M12 3 5.8 5.2v5.1c0 4.3 2.9 8.1 6.2 9.7 3.3-1.6 6.2-5.4 6.2-9.7V5.2L12 3Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path d="m9.5 12 1.8 1.8 3.4-3.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
+function ExpertIcon({ kind }: { kind: Expert["icon"] }) {
+  const common = "h-6 w-6 text-blue-600";
+
+  switch (kind) {
+    case "BI":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M5 19V5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M5 19h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M8 15h2V9H8v6Zm4 0h2V6h-2v9Zm4 0h2v-4h-2v4Z" fill="currentColor" />
+        </svg>
+      );
+    case "Cloud":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path
+            d="M7.5 18.5h9.2a3.3 3.3 0 0 0 .5-6.56 5.5 5.5 0 0 0-10.7 1.2A2.9 2.9 0 0 0 7.5 18.5Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "Cyber":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path
+            d="M12 3l6 2.2v5.5c0 4.2-2.7 7.9-6 9.3-3.3-1.4-6-5.1-6-9.3V5.2L12 3Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path d="m9.5 12 1.8 1.8 3.2-3.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "Analytics":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M5 19V5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M5 19h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M8 15l3-3 3 2 4-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "App":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <rect x="6.5" y="3.5" width="11" height="17" rx="2" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M10 7h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M9 16h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
+function ProofIcon({ kind }: { kind: Proof["icon"] }) {
+  const common = "h-5 w-5 text-blue-600";
+
+  switch (kind) {
+    case "Team":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <circle cx="9" cy="8.5" r="3" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="16.5" cy="9.5" r="2.25" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M4.5 19c.8-3.2 3-4.7 4.5-4.7s3.7 1.5 4.5 4.7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M13 19c.5-2 1.8-3 3.5-3s3 1 3.5 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    case "Tailored":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M5 7h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M5 12h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M5 17h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="9" cy="7" r="1.9" fill="white" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="15" cy="12" r="1.9" fill="white" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="11" cy="17" r="1.9" fill="white" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+      );
+    case "Scale":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M5 17 17 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M8.5 5H17v8.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "Support":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M12 3a8.5 8.5 0 0 0-8.5 8.5v3A2.5 2.5 0 0 0 6 17h1v-5H5.7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12 3a8.5 8.5 0 0 1 8.5 8.5v3A2.5 2.5 0 0 1 18 17h-1v-5h1.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M10 19h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
+function accentClasses(accent: Product["accent"]) {
+  switch (accent) {
+    case "cyan":
+      return {
+        shell: "from-cyan-50 via-white to-blue-50",
+        ring: "ring-cyan-100",
+        glow: "from-cyan-500/20 to-blue-500/10",
+        badge: "bg-cyan-600",
+      };
+    case "indigo":
+      return {
+        shell: "from-indigo-50 via-white to-slate-50",
+        ring: "ring-indigo-100",
+        glow: "from-indigo-500/20 to-blue-500/10",
+        badge: "bg-indigo-600",
+      };
+    default:
+      return {
+        shell: "from-blue-50 via-white to-slate-50",
+        ring: "ring-blue-100",
+        glow: "from-blue-500/20 to-cyan-500/10",
+        badge: "bg-blue-600",
+      };
+  }
+}
+
+function ProductPreview({ product }: { product: Product }) {
+  const accent = accentClasses(product.accent);
+
+  return (
+    <article
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br ${accent.shell} p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_70px_rgba(37,99,235,0.14)]`}
+    >
+      <div className={`absolute inset-0 bg-gradient-to-br ${accent.glow} opacity-0 transition-opacity duration-300 group-hover:opacity-100`} />
+      <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-blue-200/25 blur-3xl transition-transform duration-300 group-hover:scale-110" />
+
+      <div className="relative flex h-full flex-col">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100">
+              {product.badge}
+            </span>
+            <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">
+              {product.title}
+            </h3>
+            <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">{product.description}</p>
+          </div>
+        </div>
+
+        <div className="mt-6 overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm">
+          <div className="relative h-40">
+            <Image
+              src={product.image}
+              alt={product.imageAlt}
+              fill
+              sizes="(min-width: 1024px) 33vw, 100vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+        </div>
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          {["Real-time data", "Scalable system", "Secure access"].map((feature) => (
+            <span
+              key={feature}
+              className="rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-600 ring-1 ring-inset ring-blue-100"
+            >
+              {feature}
+            </span>
+          ))}
+        </div>
+
+        <Link
+          href="/products"
+          className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
+        >
+          View Product <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+export function Homepage() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeAboutIndex, setActiveAboutIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % heroSlides.length);
+    }, 5000);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" },
+    );
+
+    elements.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, []);
+
+  const slide = heroSlides[activeIndex];
+  const shell = "mx-auto max-w-7xl px-6 lg:px-8";
+
+  return (
+    <main className="bg-white text-slate-950">
+      <section className="relative overflow-hidden bg-white py-16 lg:py-16">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -left-20 top-8 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl animate-blob" />
+          <div className="absolute right-0 top-16 h-72 w-72 rounded-full bg-cyan-300/15 blur-3xl animate-blob [animation-delay:-4s]" />
+        </div>
+
+        <div className={`${shell} relative`}>
+          <Reveal>
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-blue-700 shadow-sm backdrop-blur">
+                <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
+                TECHVANTA LABS
+              </div>
+              <h1 className="mt-6 text-5xl font-semibold tracking-tight text-slate-950 sm:text-6xl lg:text-7xl">
+                {slide.heading}
+              </h1>
+              <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600">
+                {slide.description}
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="mt-6 flex gap-3 overflow-x-auto pb-1 lg:hidden">
+            {heroSlides.map((item, index) => {
+              const active = index === activeIndex;
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => setActiveIndex(index)}
+                  className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] transition-all duration-300 ${
+                    active
+                      ? "bg-blue-600 text-white shadow-sm"
+                      : "border border-blue-100 bg-white text-slate-500"
+                  }`}
+                >
+                  {String(index + 1).padStart(2, "0")} {item.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[220px_minmax(0,1fr)_380px]">
+            <Reveal className="relative hidden lg:block">
+              <div className="absolute left-7 top-3 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-blue-200 via-blue-400 to-blue-200" />
+              <div className="space-y-4">
+                {heroSlides.map((item, index) => {
+                  const active = index === activeIndex;
+                  return (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => setActiveIndex(index)}
+                      className="group flex w-full items-center gap-4 text-left"
+                    >
+                      <span
+                        className={`relative z-10 flex h-14 w-14 items-center justify-center rounded-full border text-sm font-semibold transition-all duration-300 ${
+                          active
+                            ? "border-blue-200 bg-blue-50 text-blue-700 shadow-sm"
+                            : "border-slate-200 bg-white text-slate-400 group-hover:border-blue-100"
+                        }`}
+                      >
+                        <span
+                          className={`absolute -left-7 h-3 w-3 rounded-full transition-all duration-300 ${
+                            active ? "bg-blue-600 shadow-[0_0_0_6px_rgba(59,130,246,0.12)]" : "bg-slate-300"
+                          }`}
+                        />
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        className={`text-sm tracking-tight transition-colors duration-300 ${
+                          active ? "font-semibold text-slate-950" : "font-medium text-slate-500"
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </Reveal>
+
+            <Reveal delay={120}>
+              <div className="overflow-hidden rounded-[2rem] border border-blue-100 bg-white shadow-[0_24px_70px_rgba(37,99,235,0.14)]">
+                <div className="relative min-h-[336px]">
+                  <Image
+                    src={slide.image}
+                    alt={slide.imageAlt}
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 42vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={180}>
+              <div className="flex flex-col justify-center">
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
+                  {slide.label}
+                </p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+                  {slide.rightTitle}
+                </h2>
+                <p className="mt-4 text-base leading-7 text-slate-600">
+                  {slide.description}
+                </p>
+
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-7 py-4 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(37,99,235,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700"
+                  >
+                    Explore Services <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link
+                    href="#contact"
+                    className="inline-flex items-center justify-center rounded-full border border-blue-200 bg-white px-7 py-4 text-sm font-semibold text-slate-900 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700"
+                  >
+                    Contact Us
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="border-b border-blue-100 bg-white py-16">
+        <div className={shell}>
+          <Reveal>
+            <SectionLabel
+              eyebrow={site.home.servicesPreview.eyebrow}
+              title={site.home.servicesPreview.title}
+              description={site.home.servicesPreview.description}
+            />
+          </Reveal>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+            {services.map((service, index) => (
+              <Reveal key={service.title} delay={index * 60} className="h-full">
+                <article className="group flex h-full flex-col rounded-[24px] border border-blue-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(37,99,235,0.12)]">
+                  <div className="flex items-center justify-between">
+                    <div className="rounded-2xl border border-blue-100 bg-white p-3 shadow-sm">
+                      <HeroIcon kind={service.icon} />
+                    </div>
+                    <span className="text-blue-600 transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  </div>
+                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-slate-950">{service.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{service.description}</p>
+                  {service.image ? (
+                    <div className="mt-4 overflow-hidden rounded-xl border border-blue-100">
+                      <div className="relative h-24">
+                        <Image
+                          src={service.image}
+                          alt={service.imageAlt ?? service.title}
+                          fill
+                          sizes="(min-width: 1280px) 20vw, 50vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-blue-950/10 to-transparent" />
+                      </div>
+                    </div>
+                  ) : null}
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="products" className="border-b border-blue-100 bg-white py-16">
+        <div className={shell}>
+          <Reveal>
+            <div className="max-w-2xl">
+              <SectionLabel
+                eyebrow={site.home.productsPreview.eyebrow}
+                title="Clean product cards with a light SaaS feel."
+                description={site.home.productsPreview.description}
+              />
+            </div>
+          </Reveal>
+
+          <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {products.map((product, index) => (
+              <Reveal key={product.title} delay={index * 80}>
+                <ProductPreview product={product} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-blue-100 bg-white py-16">
+        <div className={shell}>
+          <Reveal>
+            <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
+              <div>
+                <SectionLabel
+                  eyebrow={site.home.aboutPreview.eyebrow}
+                  title={site.home.aboutPreview.title}
+                  description={site.home.aboutPreview.description}
+                />
+
+                <div className="mt-7 rounded-[28px] border border-blue-100 bg-white p-4 shadow-sm sm:p-5">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {aboutPoints.map((point, index) => (
+                      <div
+                        key={point.title}
+                        className={`flex items-start gap-4 rounded-2xl border border-blue-100 bg-white p-4 shadow-sm transition-transform duration-300 hover:-translate-y-0.5 ${
+                          index === 2 ? "sm:col-span-2" : ""
+                        }`}
+                        onMouseEnter={() => setActiveAboutIndex(index)}
+                        onFocus={() => setActiveAboutIndex(index)}
+                        tabIndex={0}
+                      >
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-sm font-semibold text-white shadow-sm">
+                          0{index + 1}
+                        </span>
+                        <div>
+                          <p className="text-sm font-semibold leading-6 text-slate-950">{point.title}</p>
+                          <p className="mt-1 text-sm leading-6 text-slate-600">
+                            {point.description}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="h-full overflow-hidden rounded-[28px] border border-blue-100 bg-white shadow-[0_22px_60px_rgba(37,99,235,0.10)]">
+                <div className="relative h-full min-h-[340px]">
+                  {aboutPoints.map((point, index) => (
+                    <Image
+                      key={point.title}
+                      src={point.image}
+                      alt={point.imageAlt}
+                      fill
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      className={`object-cover transition-all duration-500 ${
+                        index === activeAboutIndex ? "opacity-100 scale-100" : "opacity-0 scale-105"
+                      }`}
+                    />
+                  ))}
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,23,42,0.04)_0%,rgba(15,23,42,0)_40%,rgba(15,23,42,0.16)_100%)]" />
+                  <div className="absolute bottom-5 left-5 rounded-2xl border border-white/40 bg-white/90 px-4 py-3 shadow-[0_18px_40px_rgba(15,23,42,0.16)] backdrop-blur">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+                      {aboutPoints[activeAboutIndex].title}
+                    </p>
+                    <p className="mt-1 max-w-sm text-sm font-medium leading-6 text-slate-950">
+                      {aboutPoints[activeAboutIndex].description}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="border-b border-blue-100 bg-white py-16">
+        <div className={shell}>
+          <Reveal>
+            <SectionLabel
+              eyebrow="Process"
+              title="A compact timeline that reads cleanly on every screen."
+              description="Horizontal on desktop, vertical on mobile, with crisp connectors and no dead space."
+            />
+          </Reveal>
+
+          <div className="relative mt-8">
+            <div className="absolute left-5 top-0 h-full w-px bg-gradient-to-b from-blue-200 via-blue-500 to-blue-200 md:hidden" />
+            <div className="absolute left-0 top-8 hidden h-px w-full bg-gradient-to-r from-blue-200 via-blue-500 to-blue-200 md:block" />
+
+            <div className="grid gap-4 md:grid-cols-5">
+              {steps.map((step, index) => (
+                <Reveal key={step.title} delay={index * 70}>
+                  <article className="relative rounded-[24px] border border-blue-100 bg-white p-5 pl-14 shadow-sm transition-all duration-300 hover:-translate-y-1 md:pl-5">
+                    <div className="absolute left-3 top-5 flex h-8 w-8 items-center justify-center rounded-full border border-blue-200 bg-white text-xs font-semibold text-blue-700 shadow-sm md:static md:mb-4 md:h-10 md:w-10">
+                      {String(index + 1).padStart(2, "0")}
+                    </div>
+                    <p className="text-lg font-semibold text-slate-950">{step.title}</p>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{step.description}</p>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="expertise" className="border-b border-blue-100 bg-white py-16">
+        <div className={shell}>
+          <Reveal>
+            <SectionLabel
+              eyebrow={site.expertisePage.eyebrow}
+              title={site.expertisePage.title}
+              description={site.expertisePage.description}
+            />
+          </Reveal>
+
+          <div className="mt-8 grid gap-6 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+            {expertise.map((item, index) => (
+              <Reveal key={item.title} delay={index * 70}>
+                <article className="group flex h-full flex-col justify-between rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(37,99,235,0.12)]">
+                  <div>
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="rounded-2xl border border-blue-100 bg-blue-50 p-3 shadow-sm">
+                        <ExpertIcon kind={item.icon} />
+                      </div>
+                    </div>
+
+                    <h3 className="mt-5 text-xl font-semibold tracking-tight text-slate-950">{item.title}</h3>
+                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">{item.description}</p>
+                  </div>
+
+                  <div className="mt-5 grid gap-3">
+                    <div className="flex items-center justify-between rounded-2xl bg-blue-50 px-4 py-3">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-700">
+                        {item.detail}
+                      </span>
+                      <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="why" className="border-b border-blue-100 bg-white py-16">
+        <div className={shell}>
+          <Reveal>
+            <SectionLabel
+              eyebrow={site.home.whyChooseUsPreview.eyebrow}
+              title={site.home.whyChooseUsPreview.title}
+              description={site.home.whyChooseUsPreview.description}
+            />
+          </Reveal>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {proofs.map((proof, index) => (
+              <Reveal key={proof.title} delay={index * 70}>
+                <article className="group flex h-full flex-col rounded-[24px] border border-blue-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(37,99,235,0.12)]">
+                  <div className="flex items-center justify-between">
+                    <div className="rounded-2xl border border-blue-100 bg-white p-3 shadow-sm">
+                      <ProofIcon kind={proof.icon} />
+                    </div>
+                    <span className="rounded-2xl px-3 py-1 text-4xl font-semibold tracking-tight text-blue-100 transition-all duration-300 group-hover:bg-blue-50 group-hover:text-blue-600 group-hover:shadow-[0_0_0_6px_rgba(37,99,235,0.08)]">
+                      {proof.number}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-slate-950">{proof.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{proof.description}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-16">
+        <div className={shell}>
+          <Reveal>
+            <div className="overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#0b57d0_0%,#1664e4_45%,#2d7ff9_100%)] p-6 text-white shadow-[0_24px_80px_rgba(37,99,235,0.28)] lg:p-8">
+              <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.34em] text-white/80">Ready to move</p>
+                  <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+                    Ready to build technology that grows with your business?
+                  </h2>
+                  <p className="mt-3 max-w-2xl text-sm leading-7 text-white/85">
+                    Let’s turn the next product, platform, or workflow into something cleaner, more premium, and easier to scale.
+                  </p>
+                </div>
+
+                <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
+                  <Link
+                    href="#contact"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-blue-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5"
+                  >
+                    Contact Us
+                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
+                      <path
+                        d="M4 10h9m0 0-4-4m4 4-4 4"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </Link>
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/15"
+                  >
+                    Explore Services
+                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
+                      <path
+                        d="M4 10h9m0 0-4-4m4 4-4 4"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </main>
+  );
+}
