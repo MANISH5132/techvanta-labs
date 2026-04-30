@@ -1,28 +1,431 @@
 import type { Metadata } from "next";
 
+import { ServicesSlider } from "@/components/services/ServicesSlider";
 import { Container } from "@/components/ui/Container";
+import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Services | TechVanta Labs",
-  description: "Services page coming soon.",
+  description:
+    "Custom software, websites, mobile apps, branding, digital marketing, expertise, and support from TechVanta Labs.",
 };
+
+function AccentPill({ label }: { label: string }) {
+  return (
+    <span className="inline-flex items-center rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-blue-700 shadow-sm">
+      {label}
+    </span>
+  );
+}
+
+const expertiseItems = [
+  {
+    icon: "BI",
+    title: "Business Intelligence",
+    description:
+      "Dashboards, visual analytics, and reporting that turn raw data into usable insights.",
+  },
+  {
+    icon: "Cloud",
+    title: "Cloud Computing",
+    description:
+      "Secure and scalable cloud environments designed around your operational needs.",
+  },
+  {
+    icon: "Cyber",
+    title: "Cyber Security",
+    description:
+      "Security-focused systems, monitoring, and safeguards that protect data and operations.",
+  },
+  {
+    icon: "Analytics",
+    title: "Business Analytics",
+    description:
+      "Analysis and interpretation that support smarter planning and stronger decisions.",
+  },
+  {
+    icon: "App",
+    title: "App Development",
+    description:
+      "Mobile and web applications built for usability, performance, and long-term value.",
+  },
+];
+
+const commitmentItems = [
+  {
+    icon: "Support",
+    title: "Quick Response",
+    description:
+      "Emergency support is handled quickly, with a real person responding by chat or email.",
+  },
+  {
+    icon: "Briefcase",
+    title: "Business-Oriented Solutions",
+    description:
+      "Every recommendation is grounded in a clear understanding of your business benefits.",
+  },
+  {
+    icon: "Message",
+    title: "Clear Communication",
+    description:
+      "We explain issues in plain language so you always know what is happening and why.",
+  },
+  {
+    icon: "Shield",
+    title: "Satisfaction Guarantee",
+    description:
+      "We aim for complete client satisfaction through practical delivery and responsive support.",
+  },
+];
+
+const reasons = [
+  {
+    icon: "Team",
+    title: "Experienced & Dedicated Team",
+    description:
+      "Skilled professionals with ongoing learning and practical delivery discipline.",
+  },
+  {
+    icon: "Target",
+    title: "Tailored Solutions",
+    description:
+      "We design around your requirements rather than forcing a template or one-size-fits-all setup.",
+  },
+  {
+    icon: "Scale",
+    title: "Scalable & Reliable Delivery",
+    description:
+      "Our delivery approach is built to support growth, stability, and on-time completion.",
+  },
+  {
+    icon: "Support",
+    title: "Client-Centric Support",
+    description:
+      "Responsive support and clear communication remain part of the experience after launch.",
+  },
+];
+
+function SectionCard({
+  title,
+  description,
+  icon,
+  inverse = false,
+}: {
+  title: string;
+  description: string;
+  icon: string;
+  inverse?: boolean;
+}) {
+  return (
+    <article
+      className={`group rounded-[1.5rem] border p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 ${
+        inverse
+          ? "border-slate-200 bg-slate-950 text-white hover:border-blue-400 hover:shadow-[0_24px_60px_rgba(37,99,235,0.26)]"
+          : "border-slate-200 bg-white hover:border-blue-200 hover:shadow-[0_24px_60px_rgba(37,99,235,0.18)]"
+      }`}
+    >
+      <div
+        className={`inline-flex rounded-2xl p-3 shadow-sm ring-1 ring-inset transition-colors duration-300 [&>svg]:h-6 [&>svg]:w-6 ${
+          inverse
+            ? "bg-white/10 text-slate-300 ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
+            : "bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600"
+        }`}
+      >
+        <SectionIcon kind={icon} inverse={inverse} />
+      </div>
+      <h3 className={`mt-5 text-xl font-semibold tracking-tight ${inverse ? "text-white" : "text-slate-950"}`}>
+        {title}
+      </h3>
+      <p className={`mt-3 text-sm leading-7 ${inverse ? "text-slate-300" : "text-slate-600"}`}>
+        {description}
+      </p>
+    </article>
+  );
+}
+
+function SectionIcon({ kind }: { kind: string }) {
+  const common = "transition-colors duration-300";
+
+  switch (kind) {
+    case "BI":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M5 19V5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M5 19h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M8 16V11M12 16V8M16 16v-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+    case "Cloud":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path
+            d="M8 17.5h8.8a3 3 0 0 0 .7-5.9 4.5 4.5 0 0 0-8.7-1.2A3.5 3.5 0 0 0 8 17.5Z"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "Cyber":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M12 3l7 4v5c0 4.8-3.2 8.2-7 9.7-3.8-1.5-7-4.9-7-9.7V7l7-4Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          <path d="m9.5 12 1.8 1.8 3.4-3.6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "Analytics":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M5 19V5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M5 19h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M8 15l3-3 3 2 4-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "App":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <rect x="7" y="3.5" width="10" height="17" rx="2.2" stroke="currentColor" strokeWidth="2" />
+          <path d="M10 7h4M11 18h2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+    case "Support":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M12 3a8.5 8.5 0 0 0-8.5 8.5v3A2.5 2.5 0 0 0 6 17h1v-5H5.7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12 3a8.5 8.5 0 0 1 8.5 8.5v3A2.5 2.5 0 0 1 18 17h-1v-5h1.3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "Briefcase":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <rect x="4" y="7" width="16" height="11" rx="2" stroke="currentColor" strokeWidth="2" />
+          <path d="M9 7V5.8A1.8 1.8 0 0 1 10.8 4h2.4A1.8 1.8 0 0 1 15 5.8V7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M4 12h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+    case "Message":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M6 6h12v8H8.5L6 17V6Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M9 10h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+    case "Shield":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M12 3l7 4v5c0 4.8-3.2 8.2-7 9.7-3.8-1.5-7-4.9-7-9.7V7l7-4Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        </svg>
+      );
+    case "Team":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <circle cx="9" cy="9" r="2.3" stroke="currentColor" strokeWidth="2" />
+          <circle cx="16.5" cy="10.5" r="1.8" stroke="currentColor" strokeWidth="2" />
+          <path d="M4.5 19a4.5 4.5 0 0 1 9 0" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M13 19a3.8 3.8 0 0 1 7 0" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+    case "Target":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <circle cx="12" cy="12" r="7.5" stroke="currentColor" strokeWidth="2" />
+          <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      );
+    case "Scale":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M12 4v16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M6 8h12M7 8l-2 4h4l-2-4ZM17 8l-2 4h4l-2-4Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+      );
+  }
+}
+function ServiceIcon({ kind, className = "" }: { kind: string; className?: string }) {
+  const common = `h-6 w-6 transition-colors duration-300 ${className}`.trim();
+
+  switch (kind) {
+    case "Code":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M9 18 3 12l6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="m15 6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M13 5 11 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+    case "Globe":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="2" />
+          <path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    case "Mobile":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <rect x="7" y="3.5" width="10" height="17" rx="2.2" stroke="currentColor" strokeWidth="2" />
+          <path d="M10 7h4M11 18h2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+    case "Design":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8L12 3Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        </svg>
+      );
+    case "Growth":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M5 19V5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M5 19h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="m8 15 3-4 3 2 4-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      );
+  }
+}
 
 export default function ServicesPage() {
   return (
-    <section className="flex min-h-[60vh] items-center bg-white py-12 sm:py-16 landscape:py-8">
-      <Container>
-        <div className="mx-auto max-w-3xl rounded-[2rem] border border-blue-100 bg-[linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)] px-4 py-12 text-center shadow-sm sm:px-8 sm:py-16 landscape:px-6 landscape:py-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.34em] text-blue-600">
-            Services
-          </p>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 text-balance sm:text-5xl landscape:text-4xl">
-            Content Coming Soon
-          </h1>
-          <p className="mt-4 text-base leading-8 text-slate-600">
-            We are preparing this page and will share the full services details here soon.
-          </p>
-        </div>
-      </Container>
-    </section>
+    <div className="bg-white text-slate-950">
+      <ServicesSlider />
+
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <Container>
+          <div className="max-w-3xl">
+            <AccentPill label={site.servicesPage.eyebrow} />
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+              {site.servicesPage.title}
+            </h2>
+            <p className="mt-4 text-base leading-8 text-slate-600">
+              {site.servicesPage.description}
+            </p>
+            <p className="mt-4 text-base leading-8 text-slate-600">
+              {site.servicesPage.intro}
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {site.servicesPage.items.map((item) => (
+              <article
+                key={item.title}
+                className="group rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)]"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="rounded-2xl bg-white p-4 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 [&>svg]:h-6 [&>svg]:w-6 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
+                    <ServiceIcon kind={item.icon} />
+                  </div>
+                </div>
+
+                <h3 className="mt-6 text-2xl font-semibold tracking-tight text-slate-950">
+                  {item.title}
+                </h3>
+                <p className="mt-4 text-sm leading-7 text-slate-600">{item.description}</p>
+
+                <ul className="mt-5 space-y-3">
+                  {item.details.map((detail) => (
+                    <li key={detail} className="flex gap-3 text-sm leading-6 text-slate-600">
+                      <span className="mt-2 h-2 w-2 rounded-full bg-blue-600" aria-hidden="true" />
+                      <span>{detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <Container>
+          <div className="max-w-3xl">
+            <AccentPill label="Client Commitment & Support" />
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+              What TechVanta Labs stands for.
+            </h2>
+            <p className="mt-4 text-base leading-8 text-slate-600">
+              We prioritize responsive support, clear communication, and business-first guidance so
+              every engagement feels practical and dependable.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {commitmentItems.map((item) => (
+              <SectionCard
+                key={item.title}
+                title={item.title}
+                description={item.description}
+                icon={item.icon}
+              />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <Container>
+          <div className="max-w-3xl">
+            <AccentPill label="Our Expertise" />
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+              Technical capabilities that help organizations work smarter.
+            </h2>
+            <p className="mt-4 text-base leading-8 text-slate-600">
+              Our expertise spans analytics, security, cloud, and app development so we can build
+              solutions that are secure, insightful, and ready for growth.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {expertiseItems.map((item) => (
+              <SectionCard
+                key={item.title}
+                title={item.title}
+                description={item.description}
+                icon={item.icon}
+              />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <Container>
+          <div className="max-w-3xl">
+            <AccentPill label="Why TechVanta Labs" />
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+              What makes our delivery stand out.
+            </h2>
+            <p className="mt-4 text-base leading-8 text-slate-600">
+              The document emphasizes hands-on support, realistic planning, and work shaped around
+              your business goals. That&apos;s the lens we bring to every engagement.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {reasons.map((item) => (
+              <SectionCard
+                key={item.title}
+                title={item.title}
+                description={item.description}
+                icon={item.icon}
+                inverse
+              />
+            ))}
+          </div>
+        </Container>
+      </section>
+    </div>
   );
 }

@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 
 export function AboutPreview() {
   return (
-    <section id="about" className="border-b border-blue-100 bg-white py-16 lg:py-20">
+    <section id="about" className="bg-white py-16 lg:py-20">
       <Container>
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
           <div>
@@ -46,14 +46,14 @@ export function AboutPreview() {
               </p>
             </div>
 
-            <article className="rounded-3xl border border-slate-200 bg-[linear-gradient(180deg,#ffffff_0%,#f7fbff_100%)] p-6 shadow-sm">
+            <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
               <div className="text-3xl font-semibold tracking-tight text-slate-950">
                 Enterprise
               </div>
               <p className="mt-2 text-sm text-slate-600">Software and platform delivery</p>
             </article>
 
-            <article className="rounded-3xl border border-slate-200 bg-[linear-gradient(180deg,#ffffff_0%,#f7fbff_100%)] p-6 shadow-sm">
+            <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
               <div className="text-3xl font-semibold tracking-tight text-slate-950">
                 India
               </div>

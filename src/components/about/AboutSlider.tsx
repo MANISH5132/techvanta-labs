@@ -75,7 +75,7 @@ export function AboutSlider() {
   const shell = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 
   return (
-    <main className="bg-white text-slate-950">
+    <section className="bg-white text-slate-950">
       <section className="relative overflow-hidden bg-white py-12 sm:py-14 lg:py-16 landscape:py-8">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -left-20 top-8 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl animate-blob" />
@@ -203,6 +203,6 @@ export function AboutSlider() {
           </div>
         </div>
       </section>
-    </main>
+    </section>
   );
 }

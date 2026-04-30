@@ -595,7 +595,7 @@ export function Homepage() {
   const shell = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 
   return (
-    <main className="bg-white text-slate-950">
+    <div className="bg-white text-slate-950">
       <section className="relative overflow-hidden bg-white py-12 sm:py-14 lg:py-16 landscape:py-8">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -left-20 top-8 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl animate-blob" />
@@ -722,7 +722,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="services" className="border-b border-blue-100 bg-white py-16">
+      <section id="services" className="bg-white py-16">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -765,7 +765,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="products" className="border-b border-blue-100 bg-white py-16">
+      <section id="products" className="bg-white py-16">
         <div className={shell}>
           <Reveal>
             <div className="max-w-2xl">
@@ -787,7 +787,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section className="border-b border-blue-100 bg-white py-16">
+      <section className="bg-white py-16">
         <div className={shell}>
           <Reveal>
             <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
@@ -840,11 +840,11 @@ export function Homepage() {
                     />
                   ))}
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,23,42,0.04)_0%,rgba(15,23,42,0)_40%,rgba(15,23,42,0.16)_100%)]" />
-                  <div className="absolute bottom-5 left-5 rounded-2xl border border-white/40 bg-white/90 px-4 py-3 shadow-[0_18px_40px_rgba(15,23,42,0.16)] backdrop-blur">
+                  <div className="absolute bottom-5 left-1/2 w-[min(100%-2.5rem,28rem)] -translate-x-1/2 rounded-2xl border border-white/40 bg-white/90 px-4 py-3 text-center shadow-[0_18px_40px_rgba(15,23,42,0.16)] backdrop-blur">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
                       {aboutPoints[activeAboutIndex].title}
                     </p>
-                    <p className="mt-1 max-w-sm text-sm font-medium leading-6 text-slate-950">
+                    <p className="mt-1 text-sm font-medium leading-6 text-slate-950">
                       {aboutPoints[activeAboutIndex].description}
                     </p>
                   </div>
@@ -855,7 +855,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section className="border-b border-blue-100 bg-white py-16">
+      <section className="bg-white py-16">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -886,7 +886,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="expertise" className="border-b border-blue-100 bg-white py-16">
+      <section id="expertise" className="bg-white py-16">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -926,7 +926,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="why" className="border-b border-blue-100 bg-white py-16">
+      <section id="why" className="bg-white py-16">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -957,7 +957,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section className="border-b border-blue-100 bg-[linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)] py-16">
+      <section className="bg-white py-16">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -977,7 +977,7 @@ export function Homepage() {
                   aria-label={`Visit ${client.name} website`}
                   className="group block rounded-[28px] bg-white p-1 transition-all duration-300 hover:-translate-y-1"
                 >
-                  <div className="flex min-h-[180px] items-center justify-center rounded-[22px] bg-[linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)] p-5 transition-colors duration-300 group-hover:bg-white">
+                  <div className="flex min-h-[180px] items-center justify-center rounded-[22px] bg-white p-5 transition-colors duration-300 group-hover:bg-white">
                     <Image
                       src={client.logo}
                       alt={client.alt}
@@ -1045,6 +1045,6 @@ export function Homepage() {
           </Reveal>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

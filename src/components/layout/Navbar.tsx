@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { site } from "@/data/site";
@@ -99,39 +100,49 @@ function NavIcon({ label, className }: { label: string; className?: string }) {
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 bg-white/90 shadow-[0_1px_0_rgba(15,23,42,0.02)] backdrop-blur-md">
       <div className="mx-auto flex min-h-[72px] w-full max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 md:px-8 lg:px-12">
         <Link
           href="/"
-          className="shrink-0 whitespace-nowrap text-[16px] font-semibold tracking-tight text-slate-950 transition-colors duration-200 hover:text-blue-700 sm:text-[18px] lg:text-[20px]"
+          className="shrink-0 whitespace-nowrap text-[16px] font-semibold tracking-tight text-slate-950 transition-colors duration-200 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 sm:text-[18px] lg:text-[20px]"
         >
           {site.companyInfo.name}
         </Link>
 
         <nav className="hidden flex-1 items-center justify-center gap-6 lg:gap-8 lg:flex">
-          {site.navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="group inline-flex items-center gap-2 whitespace-nowrap text-[14px] font-medium text-slate-600 transition-colors duration-200 hover:text-blue-700 lg:text-[15px]"
-            >
-              <NavIcon
-                label={link.label}
-                className="h-4 w-4 shrink-0 opacity-75 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110 group-hover:opacity-100"
-              />
-              <span className="inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                {link.label}
-              </span>
-            </Link>
-          ))}
+          {site.navLinks.map((link) => {
+            const active = pathname === link.href;
+
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`group inline-flex items-center gap-2 whitespace-nowrap text-[14px] font-medium transition-colors duration-200 lg:text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 ${
+                  active ? "text-blue-700" : "text-slate-600 hover:text-blue-700"
+                }`}
+              >
+                <NavIcon
+                  label={link.label}
+                  className={`h-4 w-4 shrink-0 opacity-75 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110 group-hover:opacity-100 ${
+                    active ? "opacity-100" : ""
+                  }`}
+                />
+                <span className="inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                  {link.label}
+                </span>
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="hidden shrink-0 lg:block">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md"
+            className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
           >
             Get Started
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
@@ -149,7 +160,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setIsOpen((open) => !open)}
-          className="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition-colors hover:border-blue-200 hover:text-blue-700 lg:hidden"
+          className="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition-colors hover:border-blue-200 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 lg:hidden"
           aria-label="Toggle navigation menu"
           aria-expanded={isOpen}
         >
@@ -172,9 +183,15 @@ export function Navbar() {
               key={link.label}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="group flex w-full max-w-sm items-center justify-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition-all hover:bg-blue-50 hover:text-blue-700 landscape:py-2 landscape:text-[13px]"
+              aria-current={pathname === link.href ? "page" : undefined}
+              className={`group flex w-full max-w-sm items-center justify-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 landscape:py-2 landscape:text-[13px] ${
+                pathname === link.href ? "bg-blue-50 text-blue-700" : "text-slate-700 hover:bg-blue-50 hover:text-blue-700"
+              }`}
             >
-              <NavIcon label={link.label} className="h-4 w-4 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110" />
+              <NavIcon
+                label={link.label}
+                className="h-4 w-4 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110"
+              />
               <span className="inline-block whitespace-nowrap transition-transform duration-300 group-hover:-rotate-2 group-hover:translate-x-0.5">
                 {link.label}
               </span>
@@ -183,7 +200,7 @@ export function Navbar() {
           <Link
             href="/contact"
             onClick={() => setIsOpen(false)}
-            className="mt-2 inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md landscape:mt-1 landscape:py-2.5"
+            className="mt-2 inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 landscape:mt-1 landscape:py-2.5"
           >
             Get Started
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">

@@ -11,7 +11,7 @@ export default function ProductsPage() {
   return (
     <section className="flex min-h-[60vh] items-center bg-white py-12 sm:py-16 landscape:py-8">
       <Container>
-        <div className="mx-auto max-w-3xl rounded-[2rem] border border-blue-100 bg-[linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)] px-4 py-12 text-center shadow-sm sm:px-8 sm:py-16 landscape:px-6 landscape:py-8">
+        <div className="mx-auto max-w-3xl rounded-[2rem] border border-blue-100 bg-white px-4 py-12 text-center shadow-sm sm:px-8 sm:py-16 landscape:px-6 landscape:py-8">
           <p className="text-xs font-semibold uppercase tracking-[0.34em] text-blue-600">
             Products
           </p>

@@ -30,15 +30,13 @@ export function LegalPage({
 }: LegalPageProps) {
   return (
     <section className="relative overflow-hidden bg-white py-16 lg:py-20">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.08),transparent_28%),linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(37,99,235,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(37,99,235,0.03)_1px,transparent_1px)] bg-[size:34px_34px] opacity-40" />
       <Container className="relative">
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div>
             <SectionHeading eyebrow={eyebrow} title={title} description={updated} />
           </div>
 
-          <div className="rounded-3xl border border-blue-100 bg-white/95 p-6 shadow-sm">
+          <div className="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
               Policy Summary
             </p>
@@ -52,7 +50,7 @@ export function LegalPage({
           {sections.map((section) => (
             <article
               key={section.title}
-              className="rounded-3xl border border-slate-200 bg-white/95 p-6 shadow-sm"
+              className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
             >
               <h2 className="text-xl font-semibold tracking-tight text-slate-950">
                 {section.title}
@@ -78,7 +76,7 @@ export function LegalPage({
           ))}
         </div>
 
-        <div className="mt-8 rounded-3xl border border-blue-100 bg-blue-50/60 p-6 shadow-sm">
+        <div className="mt-8 rounded-3xl border border-blue-100 bg-white p-6 shadow-sm">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
             {contactTitle}
           </p>

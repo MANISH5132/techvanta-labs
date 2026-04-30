@@ -155,8 +155,8 @@ export default function AboutPage() {
     <>
       <AboutSlider />
 
-      <main className="bg-white text-slate-950">
-        <section className="border-b border-blue-100 bg-white py-10 sm:py-12 lg:py-14">
+      <div className="bg-white text-slate-950">
+        <section className="bg-white py-10 sm:py-12 lg:py-14">
           <Container>
             <div className="max-w-5xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
@@ -180,7 +180,7 @@ export default function AboutPage() {
               {highlights.map((item) => (
                 <article
                   key={item.title}
-                  className="group rounded-[1.5rem] border border-slate-200 bg-[linear-gradient(180deg,#ffffff_0%,#f7fbff_100%)] p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_14px_32px_rgba(37,99,235,0.08)]"
+                  className="group rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_14px_32px_rgba(37,99,235,0.08)]"
                 >
                   <div className="inline-flex rounded-xl bg-white p-3 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
                     <AboutIcon kind={item.icon} />
@@ -193,7 +193,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="border-b border-blue-100 bg-[linear-gradient(180deg,#fbfdff_0%,#ffffff_100%)] py-12 sm:py-14 lg:py-16">
+        <section className="bg-white py-12 sm:py-14 lg:py-16">
           <Container>
             <div className="grid gap-6 lg:grid-cols-2">
               <article className="group rounded-[2rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(37,99,235,0.12)]">
@@ -225,7 +225,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="border-b border-blue-100 bg-white py-12 sm:py-14 lg:py-16">
+        <section className="bg-white py-12 sm:py-14 lg:py-16">
           <Container>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
@@ -258,7 +258,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="border-b border-blue-100 bg-[linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)] py-12 sm:py-14 lg:py-16">
+        <section className="bg-white py-12 sm:py-14 lg:py-16">
           <Container>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">Values</p>
@@ -287,7 +287,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="border-b border-blue-100 bg-white py-12 sm:py-14 lg:py-16">
+        <section className="bg-white py-12 sm:py-14 lg:py-16">
           <Container>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
@@ -342,7 +342,7 @@ export default function AboutPage() {
             </div>
           </Container>
         </section>
-      </main>
+      </div>
     </>
   );
 }

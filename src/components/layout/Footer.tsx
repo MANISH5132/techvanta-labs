@@ -191,7 +191,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
   return (
     <Link
       href={href}
-      className="text-[15px] leading-7 text-slate-600 transition-all duration-200 hover:-translate-x-0.5 hover:text-blue-700 hover:underline underline-offset-4"
+      className="text-[15px] leading-7 text-slate-600 transition-all duration-200 hover:-translate-x-0.5 hover:text-blue-700 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
     >
       {children}
     </Link>
@@ -232,7 +232,6 @@ export function Footer() {
       className="relative overflow-hidden border-t border-blue-100 bg-[linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)] text-slate-900"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.08),transparent_26%),radial-gradient(circle_at_bottom_right,rgba(96,165,250,0.06),transparent_24%)]" />
-
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 md:px-8 lg:px-12 lg:py-16">
         <div className="grid gap-12 lg:grid-cols-2 xl:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr] xl:items-start">
           <div>
@@ -253,7 +252,9 @@ export function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-blue-100 bg-white text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700 hover:shadow-md"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-blue-100 bg-white text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
                 >
                   <Icon className="h-5 w-5" />
                 </Link>
