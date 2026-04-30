@@ -131,7 +131,7 @@ function SectionCard({
             : "bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600"
         }`}
       >
-        <SectionIcon kind={icon} inverse={inverse} />
+        <SectionIcon kind={icon} />
       </div>
       <h3 className={`mt-5 text-xl font-semibold tracking-tight ${inverse ? "text-white" : "text-slate-950"}`}>
         {title}
