@@ -109,7 +109,7 @@ function ContactMethodCard({
   kind: "email" | "phone" | "address";
   label: string;
   value: string;
-  lines?: string[];
+  lines?: readonly string[];
   valueClassName?: string;
   href?: string;
 }) {
