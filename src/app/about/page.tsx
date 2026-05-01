@@ -156,7 +156,7 @@ export default function AboutPage() {
       <AboutSlider />
 
       <div className="bg-white text-slate-950">
-        <section className="bg-white pt-0 pb-16 sm:pt-16 sm:pb-16 lg:py-20">
+        <section className="bg-white pt-0 pb-8 sm:pt-12 sm:pb-14 lg:py-16">
           <Container>
             <div className="max-w-5xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
@@ -193,7 +193,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="bg-white py-16">
+        <section className="bg-white py-8 sm:py-14 lg:py-16">
           <Container>
             <div className="grid gap-6 lg:grid-cols-2">
               <article className="group rounded-[2rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(37,99,235,0.12)]">
@@ -225,7 +225,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="bg-white py-16">
+        <section className="bg-white py-8 sm:py-14 lg:py-16">
           <Container>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
@@ -258,7 +258,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="bg-white py-16">
+        <section className="bg-white py-8 sm:py-14 lg:py-16">
           <Container>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">Values</p>
@@ -287,7 +287,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="bg-white py-16">
+        <section className="bg-white py-8 sm:py-14 lg:py-16">
           <Container>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
@@ -319,29 +319,6 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="bg-white py-12 sm:py-14">
-          <Container>
-            <div className="rounded-[2rem] border border-blue-100 bg-[linear-gradient(180deg,#f8fbff_0%,#ffffff_100%)] p-6 shadow-[0_14px_40px_rgba(37,99,235,0.08)] sm:p-8">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
-                    Client Commitment
-                  </p>
-                  <p className="mt-3 max-w-2xl line-clamp-2 text-base leading-8 text-slate-600">
-                    Quick response, clear communication, business-oriented solutions, and a satisfaction-first approach.
-                  </p>
-                </div>
-                <div className="group rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_12px_28px_rgba(37,99,235,0.08)]">
-                  <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
-                    <AboutIcon kind="Support" />
-                  </div>
-                  <p className="text-sm font-semibold text-slate-950">Support within one hour</p>
-                  <p className="mt-1 text-sm text-slate-600">for urgent client needs</p>
-                </div>
-              </div>
-            </div>
-          </Container>
-        </section>
       </div>
     </>
   );
