@@ -594,7 +594,7 @@ export function Homepage() {
 
   return (
     <div className="bg-white text-slate-950">
-      <section className="relative overflow-hidden bg-white pt-4 pb-16 sm:pt-8 sm:pb-16 lg:pt-4 lg:pb-20">
+      <section className="relative overflow-hidden bg-white pt-4 pb-8 sm:pt-8 sm:pb-16 lg:pt-4 lg:pb-20">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -left-20 top-8 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl animate-blob" />
           <div className="absolute right-0 top-16 h-72 w-72 rounded-full bg-cyan-300/15 blur-3xl animate-blob [animation-delay:-4s]" />
@@ -710,7 +710,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="services" className="bg-white py-16">
+      <section id="services" className="bg-white pt-0 pb-16 sm:pt-16 sm:pb-16 lg:py-20">
         <div className={shell}>
           <Reveal>
             <SectionLabel
