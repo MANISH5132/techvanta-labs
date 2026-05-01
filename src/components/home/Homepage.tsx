@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 
+import { MobileSliderCard } from "@/components/ui/MobileSliderCard";
 import { site } from "@/data/site";
 import { sliderImages } from "@/data/slider-images";
 
@@ -612,27 +613,17 @@ export function Homepage() {
             </div>
           </Reveal>
 
-          <div className="mt-6 flex gap-3 overflow-x-auto pb-1 lg:hidden">
-            {heroSlides.map((item, index) => {
-              const active = index === activeIndex;
-              return (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => setActiveIndex(index)}
-                  className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] transition-all duration-300 ${
-                    active
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "border border-blue-100 bg-white text-slate-500"
-                  }`}
-                >
-                  {String(index + 1).padStart(2, "0")} {item.label}
-                </button>
-              );
-            })}
-          </div>
+          <MobileSliderCard
+            title={slide.heading}
+            description={slide.description}
+            image={slide.image}
+            imageAlt={slide.imageAlt}
+            slides={heroSlides}
+            activeIndex={activeIndex}
+            onSelect={setActiveIndex}
+          />
 
-          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] landscape:mt-5 landscape:gap-6">
+          <div className="mt-8 hidden grid items-center gap-10 md:grid lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] landscape:mt-5 landscape:gap-6">
             <Reveal className="relative hidden lg:block">
               <div className="absolute left-7 top-3 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-blue-200 via-blue-400 to-blue-200" />
               <div className="space-y-4">
@@ -734,7 +725,7 @@ export function Homepage() {
               <Reveal key={service.title} delay={index * 60} className="h-full">
                 <article className="group flex h-full flex-col rounded-[24px] border border-blue-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(37,99,235,0.12)]">
                   <div className="flex items-center justify-between">
-                    <div className="rounded-2xl border border-blue-100 bg-white p-3 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
+                    <div className="mobile-card-icon rounded-2xl border border-blue-100 bg-white p-3 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
                       <HeroIcon kind={service.icon} />
                     </div>
                     <span className="text-blue-600 transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -787,7 +778,7 @@ export function Homepage() {
       <section className="bg-white py-16">
         <div className={shell}>
           <Reveal>
-            <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
+            <div className="grid gap-8 md:grid-cols-[1.05fr_0.95fr] md:items-stretch">
               <div>
                 <SectionLabel
                   eyebrow={site.home.aboutPreview.eyebrow}
@@ -870,7 +861,7 @@ export function Homepage() {
               {steps.map((step, index) => (
                 <Reveal key={step.title} delay={index * 70}>
                   <article className="group relative rounded-[24px] border border-blue-100 bg-white p-5 pl-14 shadow-sm transition-all duration-300 hover:-translate-y-1 md:pl-5">
-                    <div className="absolute left-3 top-5 flex h-8 w-8 items-center justify-center rounded-full border border-blue-200 bg-white text-xs font-semibold text-blue-700 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white md:static md:mb-4 md:h-10 md:w-10">
+                    <div className="mobile-card-icon absolute left-3 top-5 flex h-8 w-8 items-center justify-center rounded-full border border-blue-200 bg-white text-xs font-semibold text-blue-700 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white md:static md:mb-4 md:h-10 md:w-10">
                       {String(index + 1).padStart(2, "0")}
                     </div>
                     <p className="text-lg font-semibold text-slate-950">{step.title}</p>
@@ -899,7 +890,7 @@ export function Homepage() {
                 <article className="group flex h-full flex-col justify-between rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(37,99,235,0.12)]">
                   <div>
                     <div className="flex items-start justify-between gap-4">
-                      <div className="rounded-2xl border border-blue-100 bg-blue-50 p-3 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
+                      <div className="mobile-card-icon rounded-2xl border border-blue-100 bg-blue-50 p-3 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
                         <ExpertIcon kind={item.icon} />
                       </div>
                     </div>
@@ -938,7 +929,7 @@ export function Homepage() {
               <Reveal key={proof.title} delay={index * 70}>
                 <article className="group flex h-full flex-col rounded-[24px] border border-blue-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(37,99,235,0.12)]">
                   <div className="flex items-center justify-between">
-                    <div className="rounded-2xl border border-blue-100 bg-white p-3 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
+                    <div className="mobile-card-icon rounded-2xl border border-blue-100 bg-white p-3 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
                       <ProofIcon kind={proof.icon} />
                     </div>
                     <span className="rounded-2xl px-3 py-1 text-4xl font-semibold tracking-tight text-blue-100 transition-all duration-300 group-hover:bg-blue-50 group-hover:text-blue-600 group-hover:shadow-[0_0_0_6px_rgba(37,99,235,0.08)]">
@@ -994,7 +985,7 @@ export function Homepage() {
         <div className={shell}>
           <Reveal>
             <div className="overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#0b57d0_0%,#1664e4_45%,#2d7ff9_100%)] p-6 text-white shadow-[0_24px_80px_rgba(37,99,235,0.28)] lg:p-8">
-              <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+              <div className="grid gap-6 md:grid-cols-[1.1fr_0.9fr] md:items-center">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.34em] text-white/80">Ready to move</p>
                   <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">

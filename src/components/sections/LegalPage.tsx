@@ -31,7 +31,7 @@ export function LegalPage({
   return (
     <section className="relative overflow-hidden bg-white py-16 lg:py-20">
       <Container className="relative">
-        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <div className="grid gap-6 md:grid-cols-[1.1fr_0.9fr] md:items-end">
           <div>
             <SectionHeading eyebrow={eyebrow} title={title} description={updated} />
           </div>

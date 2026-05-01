@@ -83,3 +83,15 @@ body {
     transition: none;
   }
 }
+
+@media (max-width: 767px) {
+  .mobile-card-icon {
+    background: #2563eb !important;
+    border-color: #2563eb !important;
+    color: #ffffff !important;
+  }
+
+  .mobile-card-icon svg {
+    color: #ffffff !important;
+  }
+}

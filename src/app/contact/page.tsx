@@ -87,7 +87,7 @@ function ExpectationCard({
 }) {
   return (
     <article className="group rounded-[1.5rem] border border-blue-100 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]">
-      <div className="inline-flex rounded-xl bg-blue-50 p-2 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+      <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-2 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
         <ExpectationIcon kind={kind} />
       </div>
       <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em] text-blue-600 transition-colors duration-300 group-hover:text-blue-700">
@@ -115,7 +115,7 @@ function ContactMethodCard({
 }) {
   const inner = (
     <>
-      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
+      <div className="mobile-card-icon flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
         <ContactIcon kind={kind} />
       </div>
       <div className="min-w-0 flex-1">
@@ -123,7 +123,7 @@ function ContactMethodCard({
         {lines?.length ? (
           <div className="mt-2 space-y-1 text-sm leading-6 text-slate-600">
             {lines.map((line) => (
-              <p key={line} className="whitespace-nowrap break-keep">
+              <p key={line} className="break-words">
                 {line}
               </p>
             ))}
@@ -194,7 +194,7 @@ export default function ContactPage() {
             description="We’re ready to help you with intelligent, scalable, and user-focused digital solutions."
           />
 
-          <div className="mt-8 grid gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch">
+          <div className="mt-8 grid gap-6 md:grid-cols-[1.08fr_0.92fr] md:items-stretch">
             <div className="flex h-full flex-col rounded-[2.25rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_58%,#ffffff_100%)] p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
                 What You Can Expect

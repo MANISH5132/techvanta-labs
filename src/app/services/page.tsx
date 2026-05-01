@@ -127,8 +127,8 @@ function SectionCard({
       <div
         className={`inline-flex rounded-2xl p-3 shadow-sm ring-1 ring-inset transition-colors duration-300 [&>svg]:h-6 [&>svg]:w-6 ${
           inverse
-            ? "bg-white/10 text-slate-300 ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
-            : "bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600"
+                    ? "mobile-card-icon bg-white/10 text-slate-300 ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
+                    : "mobile-card-icon bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600"
         }`}
       >
         <SectionIcon kind={icon} />
@@ -324,7 +324,7 @@ export default function ServicesPage() {
                 className="group rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)]"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <div className="rounded-2xl bg-white p-4 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 [&>svg]:h-6 [&>svg]:w-6 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
+                  <div className="mobile-card-icon rounded-2xl bg-white p-4 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 [&>svg]:h-6 [&>svg]:w-6 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
                     <ServiceIcon kind={item.icon} />
                   </div>
                 </div>

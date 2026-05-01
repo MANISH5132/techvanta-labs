@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 
+import { MobileSliderCard } from "@/components/ui/MobileSliderCard";
 import { sliderImages } from "@/data/slider-images";
 
 function Reveal({ children }: { children: ReactNode }) {
@@ -94,7 +95,7 @@ export function ProductsSlider() {
             </div>
           </Reveal>
 
-          <div className="mt-6 flex gap-3 overflow-x-auto pb-1 lg:hidden">
+          <div className="hidden">
             {slides.map((item, index) => {
               const active = index === safeIndex;
               return (
@@ -114,7 +115,17 @@ export function ProductsSlider() {
             })}
           </div>
 
-          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] landscape:mt-5 landscape:gap-6">
+          <MobileSliderCard
+            title={slide.heading}
+            description={slide.description}
+            image={slide.image}
+            imageAlt={slide.imageAlt}
+            slides={slides}
+            activeIndex={safeIndex}
+            onSelect={setActiveIndex}
+          />
+
+          <div className="mt-8 hidden grid items-center gap-10 md:grid lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] landscape:mt-5 landscape:gap-6">
             <Reveal>
               <div className="relative hidden lg:block">
               <div className="absolute left-7 top-3 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-blue-200 via-blue-400 to-blue-200" />

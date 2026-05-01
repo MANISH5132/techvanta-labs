@@ -182,7 +182,7 @@ export default function AboutPage() {
                   key={item.title}
                   className="group rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_14px_32px_rgba(37,99,235,0.08)]"
                 >
-                  <div className="inline-flex rounded-xl bg-white p-3 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
+                  <div className="mobile-card-icon inline-flex rounded-xl bg-white p-3 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
                     <AboutIcon kind={item.icon} />
                   </div>
                   <p className="mt-4 text-sm font-semibold text-slate-950">{item.title}</p>
@@ -197,7 +197,7 @@ export default function AboutPage() {
           <Container>
             <div className="grid gap-6 lg:grid-cols-2">
               <article className="group rounded-[2rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(37,99,235,0.12)]">
-                <div className="inline-flex rounded-xl bg-white p-3 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
+                <div className="mobile-card-icon inline-flex rounded-xl bg-white p-3 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
                   <AboutIcon kind="Mission" />
                 </div>
                 <p className="mt-4 text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">Mission</p>
@@ -210,7 +210,7 @@ export default function AboutPage() {
               </article>
 
               <article className="group rounded-[2rem] border border-slate-200 bg-slate-950 p-6 text-white shadow-[0_18px_50px_rgba(15,23,42,0.14)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(15,23,42,0.18)]">
-                <div className="inline-flex rounded-xl bg-white/10 p-3 shadow-sm ring-1 ring-inset ring-white/10 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
+                <div className="mobile-card-icon inline-flex rounded-xl bg-white/10 p-3 shadow-sm ring-1 ring-inset ring-white/10 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
                   <AboutIcon kind="Vision" className="text-slate-300 group-hover:text-white" />
                 </div>
                 <p className="mt-4 text-xs font-semibold uppercase tracking-[0.3em] text-blue-200">Vision</p>
@@ -246,7 +246,7 @@ export default function AboutPage() {
                   key={item.title}
                   className="group rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_36px_rgba(37,99,235,0.08)]"
                 >
-                  <div className="inline-flex rounded-xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
+                  <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
                     <AboutIcon kind={item.icon} />
                   </div>
                   <p className="mt-4 text-xs font-semibold uppercase tracking-[0.28em] text-blue-600">{item.step}</p>
@@ -276,7 +276,7 @@ export default function AboutPage() {
                   key={item.title}
                   className="group rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_36px_rgba(37,99,235,0.08)]"
                 >
-                  <div className="inline-flex rounded-xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
+                  <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
                     <AboutIcon kind={item.icon} />
                   </div>
                   <h3 className="mt-4 text-lg font-semibold tracking-tight text-slate-950">{item.title}</h3>
@@ -308,7 +308,7 @@ export default function AboutPage() {
                   key={item.title}
                   className="group rounded-[1.75rem] border border-slate-200 bg-[linear-gradient(180deg,#ffffff_0%,#f7fbff_100%)] p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_36px_rgba(37,99,235,0.08)]"
                 >
-                  <div className="inline-flex rounded-xl bg-white p-3 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
+                  <div className="mobile-card-icon inline-flex rounded-xl bg-white p-3 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
                     <AboutIcon kind={item.icon} />
                   </div>
                   <h3 className="mt-4 text-base font-semibold tracking-tight text-slate-950">{item.title}</h3>
@@ -332,7 +332,7 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <div className="group rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_12px_28px_rgba(37,99,235,0.08)]">
-                  <div className="inline-flex rounded-xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
+                  <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
                     <AboutIcon kind="Support" />
                   </div>
                   <p className="text-sm font-semibold text-slate-950">Support within one hour</p>

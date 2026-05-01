@@ -225,6 +225,37 @@ function FooterColumn({
   );
 }
 
+function FooterAccordion({
+  title,
+  links,
+}: {
+  title: string;
+  links: Array<{ label: string; href: string }>;
+}) {
+  return (
+    <details className="group border-b border-blue-100 py-4 last:border-b-0">
+      <summary className="relative flex cursor-pointer list-none items-center rounded-xl py-1 pr-11 text-[15px] font-semibold uppercase tracking-[0.18em] text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4">
+        <span className="absolute inset-x-0 text-center">{title}</span>
+        <span className="absolute right-0 grid h-8 w-8 place-items-center rounded-full bg-blue-600 text-white transition-transform duration-200 group-open:rotate-45">
+          <svg viewBox="0 0 20 20" aria-hidden="true" className="h-4 w-4">
+            <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+        </span>
+      </summary>
+      <div className="mt-3 flex flex-col items-center gap-3 pb-1">
+        {links.map((link) => (
+          <FooterLink key={link.label} href={link.href}>
+            <span className="inline-flex items-center gap-2">
+              <FooterNavIcon label={link.label} className="h-4 w-4 shrink-0" />
+              <span>{link.label}</span>
+            </span>
+          </FooterLink>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 export function Footer() {
   return (
     <footer
@@ -232,21 +263,17 @@ export function Footer() {
       className="relative overflow-hidden border-t border-blue-100 bg-[linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)] text-slate-900"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.08),transparent_26%),radial-gradient(circle_at_bottom_right,rgba(96,165,250,0.06),transparent_24%)]" />
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 md:px-8 lg:px-12 lg:py-16">
-        <div className="grid gap-12 lg:grid-cols-2 xl:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr] xl:items-start">
+      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 md:px-8 lg:px-12 lg:py-16">
+        <div className="md:hidden">
           <div>
-            <p className="text-4xl font-light tracking-[-0.05em] text-slate-950 sm:text-5xl">
+            <p className="text-center text-2xl font-semibold tracking-[-0.04em] text-slate-950">
               {site.companyInfo.name}
             </p>
-            <p className="mt-6 max-w-md text-[16px] leading-8 text-slate-600">
+            <p className="mt-3 text-center text-sm leading-6 text-slate-600">
               {site.footer.tagline}
-              {" "}
-              From planning and building to designing, developing, and launching, we offer comprehensive services to meet your unique needs.
             </p>
 
-            <div className="mt-10 h-px w-full max-w-[86%] bg-blue-200" />
-
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
               {socialLinks.map(({ label, href, icon: Icon }) => (
                 <Link
                   key={label}
@@ -254,25 +281,70 @@ export function Footer() {
                   aria-label={label}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-blue-100 bg-white text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-blue-100 bg-white text-slate-700 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon className="h-4 w-4" />
                 </Link>
               ))}
             </div>
           </div>
 
-          {footerColumns.map((column) => (
-            <FooterColumn key={column.title} title={column.title} links={column.links} />
-          ))}
-        </div>
+          <div className="mt-8 rounded-2xl border border-blue-100 bg-white/70 px-4 shadow-sm backdrop-blur">
+            {footerColumns.map((column) => (
+              <FooterAccordion key={column.title} title={column.title} links={column.links} />
+            ))}
+          </div>
 
-        <div className="mt-12 border-t border-blue-100 pt-6 sm:mt-14">
-          <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
-            <p className="text-sm text-slate-600">{site.footer.copyright}</p>
-            <p className="text-sm text-slate-600">
+          <div className="mt-8 border-t border-blue-100 pt-5 text-center text-sm text-slate-600">
+            <p>{site.footer.copyright}</p>
+            <p className="mt-2">
               TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.
             </p>
+          </div>
+        </div>
+
+        <div className="hidden md:block">
+          <div className="grid gap-12 lg:grid-cols-2 xl:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr] xl:items-start">
+            <div>
+              <p className="text-4xl font-light tracking-[-0.05em] text-slate-950 sm:text-5xl">
+                {site.companyInfo.name}
+              </p>
+              <p className="mt-6 max-w-md text-[16px] leading-8 text-slate-600">
+                {site.footer.tagline}
+                {" "}
+                From planning and building to designing, developing, and launching, we offer comprehensive services to meet your unique needs.
+              </p>
+
+              <div className="mt-10 h-px w-full max-w-[86%] bg-blue-200" />
+
+              <div className="mt-8 flex flex-wrap gap-4">
+                {socialLinks.map(({ label, href, icon: Icon }) => (
+                <Link
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-blue-100 bg-white text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {footerColumns.map((column) => (
+              <FooterColumn key={column.title} title={column.title} links={column.links} />
+            ))}
+          </div>
+
+          <div className="mt-12 border-t border-blue-100 pt-6 sm:mt-14">
+            <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
+              <p className="text-sm text-slate-600">{site.footer.copyright}</p>
+              <p className="text-sm text-slate-600">
+                TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.
+              </p>
+            </div>
           </div>
         </div>
       </div>

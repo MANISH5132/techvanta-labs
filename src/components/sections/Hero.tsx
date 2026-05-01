@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 import { site } from "@/data/site";
+import { MobileSliderCard } from "@/components/ui/MobileSliderCard";
 
 export function Hero() {
   const slides = site.home.heroSlider.slides;
@@ -51,30 +52,17 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="mt-8 md:hidden">
-          <div className="flex gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {slides.map((slide, index) => {
-              const isActive = index === activeIndex;
+        <MobileSliderCard
+          title={activeSlide.heading}
+          description={activeSlide.description}
+          image={activeSlide.image}
+          imageAlt={activeSlide.imageAlt}
+          slides={slides}
+          activeIndex={activeIndex}
+          onSelect={setActiveIndex}
+        />
 
-              return (
-                <button
-                  key={slide.label}
-                  type="button"
-                  onClick={() => setActiveIndex(index)}
-                  className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 ${
-                    isActive
-                      ? "border-blue-200 bg-blue-50 text-blue-700 shadow-sm"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-blue-100 hover:text-blue-700"
-                  }`}
-                >
-                  {slide.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="mt-6 grid items-center gap-8 md:grid-cols-2 lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] lg:gap-8 landscape:mt-4 landscape:gap-6">
+        <div className="mt-6 hidden grid items-center gap-8 md:grid-cols-2 lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] lg:gap-8 landscape:mt-4 landscape:gap-6">
           <aside className="hidden lg:block">
             <div className="relative pl-6">
               <div className="absolute left-0 top-1 h-[calc(100%-0.5rem)] w-px bg-slate-200" />

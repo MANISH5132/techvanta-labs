@@ -73,7 +73,7 @@ export function ExpertisePreview() {
               key={item.title}
               className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)]"
             >
-              <div className="inline-flex rounded-2xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors group-hover:bg-blue-100">
+              <div className="mobile-card-icon inline-flex rounded-2xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors group-hover:bg-blue-100">
                 <ExpertiseIcon kind={item.icon} />
               </div>
 
