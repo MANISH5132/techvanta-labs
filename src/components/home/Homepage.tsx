@@ -963,15 +963,15 @@ export function Homepage() {
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label={`Visit ${client.name} website`}
-                  className="group block rounded-[28px] bg-white p-1 transition-all duration-300 hover:-translate-y-1"
+                  className="group block rounded-[28px] border border-slate-200 bg-[linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)] p-2 shadow-[0_10px_30px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_44px_rgba(37,99,235,0.12)]"
                 >
-                  <div className="flex min-h-[180px] items-center justify-center rounded-[22px] bg-white p-5 transition-colors duration-300 group-hover:bg-white">
+                  <div className="flex min-h-[150px] items-center justify-center rounded-[22px] border border-blue-100 bg-white p-5 transition-colors duration-300 group-hover:border-blue-200 group-hover:bg-white sm:min-h-[180px]">
                     <Image
                       src={client.logo}
                       alt={client.alt}
                       width={360}
                       height={160}
-                      className="max-h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                      className="max-h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-24"
                     />
                   </div>
                 </a>
