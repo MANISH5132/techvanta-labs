@@ -219,39 +219,67 @@ export const site = {
     eyebrow: "Product Spotlight",
     title: "Products",
     description:
-      "Selected product concepts shaped around industry-specific workflows and operational needs.",
+      "Selected product solutions designed to simplify specific business processes and improve day-to-day oversight.",
     intro:
-      "Each product is designed to simplify a specific business process and improve day-to-day oversight.",
+      "Each product is shaped around a real operational use case so businesses can work with more clarity, control, and efficiency.",
     items: [
       {
+        icon: "Medicine",
         title: "MeDio",
-        description: "Medicine inventory monitoring for pharmacies and medicine stores.",
+        description:
+          "Medicine inventory monitoring for pharmacies and medicine stores.",
         features: [
-          "Inventory tracking and stock movement visibility",
+          "Efficient drug stock management",
           "Customer billing and balance tracking",
           "Sales returns and receipt generation",
           "Daily and monthly sales reporting",
         ],
       },
       {
+        icon: "Finance",
         title: "FinEdge",
-        description: "A lead management platform for financial services teams.",
+        description:
+          "A unified lead management platform for financial services teams.",
         features: [
-          "Lead pipeline and follow-up management",
-          "Centralized status visibility",
-          "Client communication support",
-          "Reporting for team oversight",
+          "Centralized lead intake with complete client and product details",
+          "Automated lead assignment based on expertise and rules",
+          "Full follow-up history with callbacks and status updates",
+          "Dashboards and quick search for real-time visibility",
         ],
       },
       {
+        icon: "Government",
         title: "Civica Core",
-        description: "An ERP concept for government and public-sector operations.",
+        description:
+          "An integrated ERP system for government and public-sector operations.",
         features: [
-          "Structured departmental workflows",
-          "Approval and task tracking",
-          "Operational oversight and transparency",
-          "Integration-friendly architecture",
+          "Centralized management of HR, Finance, Procurement, Legal, and File Tracking",
+          "Automated workflows with role-based access, audit trails, and secure data handling",
+          "Real-time dashboards and reporting",
+          "Seamless inter-departmental data exchange",
         ],
+      },
+    ],
+    commitments: [
+      {
+        icon: "Support",
+        title: "Quick response",
+        description: "Emergency support within one hour when it matters most.",
+      },
+      {
+        icon: "Briefcase",
+        title: "Business-oriented",
+        description: "Recommendations grounded in clear business benefits.",
+      },
+      {
+        icon: "Message",
+        title: "Clear communication",
+        description: "Plain-English support, without the technical jargon.",
+      },
+      {
+        icon: "Shield",
+        title: "Satisfaction guarantee",
+        description: "We aim for complete client satisfaction and no hassles.",
       },
     ],
   },
@@ -259,34 +287,65 @@ export const site = {
     eyebrow: "Our Expertise",
     title: "Expertise",
     description:
-      "We bring deep domain expertise across modern technologies that help organizations innovate and scale.",
+      "We bring deep domain expertise across modern digital technologies that help organizations innovate, optimize operations, and scale effectively.",
     intro:
-      "Our expertise spans analytics, cloud, security, and application development, with each discipline supporting better operations and stronger outcomes.",
+      "Our solutions are built to empower businesses with stronger insights, enhanced security, and future-ready digital capabilities.",
     items: [
       {
         icon: "Chart",
         title: "Business Intelligence",
-        description: "Dashboards, visual analytics, and reporting that support better decisions.",
+        description:
+          "We transform raw data into meaningful insights through intuitive dashboards, visual analytics, and automated reporting.",
       },
       {
         icon: "Cloud",
         title: "Cloud Computing",
-        description: "Secure, scalable cloud environments built around operational needs.",
+        description:
+          "We design and implement secure, scalable cloud environments tailored to your operational needs.",
       },
       {
         icon: "Shield",
         title: "Cyber Security",
-        description: "Security frameworks that protect systems, data, and business continuity.",
+        description:
+          "We strengthen your digital ecosystem with robust security frameworks that safeguard systems, data, and applications.",
       },
       {
         icon: "Analytics",
         title: "Business Analytics",
-        description: "Predictive and descriptive analysis that improves planning and performance.",
+        description:
+          "We help organizations make smarter decisions through advanced analytics, predictive modeling, and data interpretation.",
       },
       {
         icon: "App",
         title: "App Development",
-        description: "High-quality mobile and web applications designed for usability and scale.",
+        description:
+          "We build high-quality mobile and web applications tailored to your business needs.",
+      },
+    ],
+    reasons: [
+      {
+        icon: "Team",
+        title: "Experienced & Dedicated Team",
+        description:
+          "Our staff are seasoned professionals who regularly update their skills to stay current with the latest technologies.",
+      },
+      {
+        icon: "Tailored",
+        title: "Tailored Solutions",
+        description:
+          "We don’t do one-size-fits-all; we build software tailored specifically to your needs while keeping budgets and timelines realistic.",
+      },
+      {
+        icon: "Scale",
+        title: "Scalable & Reliable Delivery",
+        description:
+          "We’re equipped to deliver on time and within budget, regardless of the project’s scale.",
+      },
+      {
+        icon: "Support",
+        title: "Client-Centric Support",
+        description:
+          "We prioritize timely support, clear communication in plain English or Hindi, and remote issue resolution when possible.",
       },
     ],
   },
@@ -294,29 +353,29 @@ export const site = {
     eyebrow: "Why Choose Us",
     title: "Why TechVanta Labs",
     description:
-      "Clients choose us for practical thinking, reliable delivery, and support that stays close to the work.",
+      "We understand that your software systems are critical to your business. Our solutions are crafted with your growth in mind, designed to support expansion while remaining reliable, scalable, and efficient.",
     intro:
-      "We focus on outcomes that matter to growing businesses: clarity, accountability, and solutions that can scale with demand.",
+      "We develop custom online software for small and growing companies, tailoring solutions to specific business requirements. In addition to development, we offer ongoing technical support to ensure smooth operation.",
     items: [
       {
-        title: "Experienced & Dedicated Team",
+        title: "Expert Team",
         description:
-          "Seasoned professionals who stay current with modern technologies and implementation practices.",
+          "Our team combines practical experience with continuous learning, so every project is handled with current skills, clear ownership, and steady delivery.",
       },
       {
         title: "Tailored Solutions",
         description:
-          "We take time to understand your requirements and build around your specific needs.",
+          "We build around your business requirements, shaping software that fits real workflows and stays realistic for budgets and timelines.",
       },
       {
-        title: "Scalable & Reliable Delivery",
+        title: "Reliable Delivery",
         description:
-          "Our delivery approach is built to stay on time, on budget, and ready for growth.",
+          "We design solutions that stay reliable as you grow, with delivery that remains efficient, stable, and easy to expand.",
       },
       {
-        title: "Client-Centric Support",
+        title: "Client Support",
         description:
-          "We prioritize timely support, clear communication, and remote issue resolution when possible.",
+          "We stay close after launch with timely support, plain communication, and remote issue resolution whenever you need it.",
       },
     ],
   },

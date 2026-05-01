@@ -1,28 +1,189 @@
 import type { Metadata } from "next";
 
+import { WhyChooseUsSlider } from "@/components/why-choose-us/WhyChooseUsSlider";
+import { WhyChooseUsVisual } from "@/components/why-choose-us/WhyChooseUsVisual";
 import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Why Choose Us | TechVanta Labs",
-  description: "Why Choose Us page coming soon.",
+  description: site.whyChooseUsPage.description,
 };
 
+function WhyChooseUsIcon({ kind }: { kind: string }) {
+  const common = "h-5 w-5 transition-all duration-300";
+
+  switch (kind) {
+    case "Team":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <circle cx="9" cy="8.5" r="3" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="16.5" cy="9.5" r="2.25" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M4.5 19c.8-3.2 3-4.7 4.5-4.7s3.7 1.5 4.5 4.7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M13 19c.5-2 1.8-3 3.5-3s3 1 3.5 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    case "Tailored":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M5 7h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M5 12h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M5 17h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="9" cy="7" r="1.9" fill="white" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="15" cy="12" r="1.9" fill="white" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="11" cy="17" r="1.9" fill="white" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+      );
+    case "Scale":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M5 17 17 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M8.5 5H17v8.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "Support":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M12 3a8.5 8.5 0 0 0-8.5 8.5v3A2.5 2.5 0 0 0 6 17h1v-5H5.7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12 3a8.5 8.5 0 0 1 8.5 8.5v3A2.5 2.5 0 0 1 18 17h-1v-5h1.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M10 19h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+      );
+  }
+}
+
+function WhyChooseUsMiniIcon({ kind }: { kind: "Reliable" | "Tailored" | "Supported" }) {
+  const common = "h-4 w-4 transition-all duration-300";
+
+  switch (kind) {
+    case "Reliable":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M12 3 5 6v5c0 4.4 2.7 8.5 7 10 4.3-1.5 7-5.6 7-10V6l-7-3Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="m9.5 12 1.9 1.9L15 10.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "Tailored":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M5 7h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M5 12h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M5 17h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="9" cy="7" r="1.5" fill="white" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="15" cy="12" r="1.5" fill="white" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="11" cy="17" r="1.5" fill="white" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+      );
+    case "Supported":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M12 3a8.5 8.5 0 0 0-8.5 8.5v3A2.5 2.5 0 0 0 6 17h1v-4.5H5.7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12 3a8.5 8.5 0 0 1 8.5 8.5v3A2.5 2.5 0 0 1 18 17h-1v-4.5h1.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M10 19h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+  }
+}
+
 export default function WhyChooseUsPage() {
+  const summaryCards = [
+    {
+      kind: "Reliable" as const,
+      title: "Reliable",
+      description: "Designed to support expansion without losing stability.",
+    },
+    {
+      kind: "Tailored" as const,
+      title: "Tailored",
+      description: "Built around specific business requirements.",
+    },
+    {
+      kind: "Supported" as const,
+      title: "Supported",
+      description: "Ongoing technical support that keeps work moving.",
+    },
+  ];
+
   return (
-    <section className="flex min-h-[60vh] items-center bg-white py-12 sm:py-16 landscape:py-8">
-      <Container>
-        <div className="mx-auto max-w-3xl rounded-[2rem] border border-blue-100 bg-white px-4 py-12 text-center shadow-sm sm:px-8 sm:py-16 landscape:px-6 landscape:py-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.34em] text-blue-600">
-            Why Choose Us
-          </p>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 text-balance sm:text-5xl landscape:text-4xl">
-            Content Coming Soon
-          </h1>
-          <p className="mt-4 text-base leading-8 text-slate-600">
-            We are preparing this page and will share the full reasons to choose us here soon.
-          </p>
-        </div>
-      </Container>
-    </section>
+    <div className="bg-white text-slate-950">
+      <WhyChooseUsSlider />
+
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <Container>
+          <SectionHeading
+            eyebrow={site.whyChooseUsPage.eyebrow}
+            title={site.whyChooseUsPage.title}
+            description={site.whyChooseUsPage.description}
+          />
+
+          <div className="mt-8 grid gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch">
+            <div className="flex h-full flex-col rounded-[2.25rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_58%,#ffffff_100%)] p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
+                What We Do
+              </p>
+              <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+                {site.whyChooseUsPage.intro}
+              </p>
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-3">
+                {summaryCards.map((card) => (
+                  <div
+                    key={card.title}
+                    className="group rounded-2xl bg-white p-4 shadow-sm ring-1 ring-blue-100 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]"
+                  >
+                    <div className="inline-flex rounded-xl bg-blue-50 p-2.5 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                      <WhyChooseUsMiniIcon kind={card.kind} />
+                    </div>
+                    <p className="mt-4 text-xs font-semibold uppercase tracking-[0.22em] text-blue-600 transition-colors duration-300 group-hover:text-blue-700">
+                      {card.title}
+                    </p>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{card.description}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 rounded-2xl bg-slate-950 p-5 text-white shadow-[0_18px_40px_rgba(15,23,42,0.12)]">
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-blue-200">
+                  Support Focus
+                </p>
+                <p className="mt-2 text-sm leading-7 text-slate-200">
+                  We stay close to the work with ongoing technical support, clear communication,
+                  and practical delivery.
+                </p>
+              </div>
+            </div>
+
+            <WhyChooseUsVisual />
+          </div>
+
+          <div className="mt-8 grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {site.whyChooseUsPage.items.map((item) => (
+              <article
+                key={item.title}
+                className="group flex h-full min-h-[18rem] flex-col rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]"
+              >
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                  <WhyChooseUsIcon kind={item.title.includes("Team") ? "Team" : item.title.includes("Tailored") ? "Tailored" : item.title.includes("Scalable") ? "Scale" : "Support"} />
+                </div>
+                <h3 className="mt-4 min-h-[3rem] text-lg font-semibold leading-6 tracking-tight text-slate-950">
+                  {item.title}
+                </h3>
+                <p className="mt-3 min-h-[5.25rem] text-sm leading-7 text-slate-600">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+
+        </Container>
+      </section>
+    </div>
   );
 }
