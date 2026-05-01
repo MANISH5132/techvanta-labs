@@ -270,7 +270,7 @@ function BulletList({ items }: { items: string[] }) {
 export default function TermsPage() {
   return (
     <div className="bg-white text-slate-950">
-      <section className="bg-white py-12 sm:py-14 lg:py-16">
+      <section className="bg-white py-6 sm:py-14 lg:py-16">
         <Container>
           <div className="max-w-4xl">
             <SectionHeading

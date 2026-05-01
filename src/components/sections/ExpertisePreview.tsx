@@ -59,7 +59,7 @@ function ExpertiseIcon({ kind }: { kind: string }) {
 
 export function ExpertisePreview() {
   return (
-    <section id="expertise" className="bg-white py-16 lg:py-20">
+    <section id="expertise" className="bg-white py-6 sm:py-14 lg:py-16">
       <Container>
         <SectionHeading
           eyebrow={site.expertisePage.eyebrow}

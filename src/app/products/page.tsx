@@ -93,7 +93,7 @@ export default function ProductsPage() {
     <div className="bg-white text-slate-950">
       <ProductsSlider />
 
-      <section className="bg-white pt-0 pb-16 sm:pt-16 sm:pb-16 lg:py-20">
+      <section className="bg-white pt-0 pb-6 sm:pt-12 sm:pb-14 lg:py-16">
         <Container>
           <SectionHeading
             eyebrow={site.productsPage.eyebrow}
@@ -154,7 +154,7 @@ export default function ProductsPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-6 sm:py-14 lg:py-16">
         <Container>
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">

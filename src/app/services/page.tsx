@@ -302,7 +302,7 @@ export default function ServicesPage() {
     <div className="bg-white text-slate-950">
       <ServicesSlider />
 
-      <section className="bg-white pt-0 pb-16 sm:pt-16 sm:pb-16 lg:py-20">
+      <section className="bg-white pt-0 pb-6 sm:pt-12 sm:pb-14 lg:py-16">
         <Container>
           <div className="max-w-3xl">
             <AccentPill label={site.servicesPage.eyebrow} />
@@ -348,7 +348,7 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-6 sm:py-14 lg:py-16">
         <Container>
           <div className="max-w-3xl">
             <AccentPill label="Client Commitment & Support" />
@@ -374,7 +374,7 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-6 sm:py-14 lg:py-16">
         <Container>
           <div className="max-w-3xl">
             <AccentPill label="Our Expertise" />
@@ -400,7 +400,7 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-6 sm:py-14 lg:py-16">
         <Container>
           <div className="max-w-3xl">
             <AccentPill label="Why TechVanta Labs" />

@@ -594,7 +594,7 @@ export function Homepage() {
 
   return (
     <div className="bg-white text-slate-950">
-      <section className="relative overflow-hidden bg-white pt-4 pb-8 sm:pt-8 sm:pb-16 lg:pt-4 lg:pb-20">
+      <section className="relative overflow-hidden bg-white pt-2 pb-4 sm:pt-8 sm:pb-16 lg:pt-4 lg:pb-20">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -left-20 top-8 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl animate-blob" />
           <div className="absolute right-0 top-16 h-72 w-72 rounded-full bg-cyan-300/15 blur-3xl animate-blob [animation-delay:-4s]" />
@@ -710,7 +710,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="services" className="bg-white pt-0 pb-16 sm:pt-16 sm:pb-16 lg:py-20">
+      <section id="services" className="bg-white pt-0 pb-6 sm:pt-12 sm:pb-14 lg:py-16">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -753,7 +753,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="products" className="bg-white py-16">
+      <section id="products" className="bg-white py-6 sm:py-14 lg:py-16">
         <div className={shell}>
           <Reveal>
             <div className="max-w-2xl">
@@ -775,7 +775,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-6 sm:py-14 lg:py-16">
         <div className={shell}>
           <Reveal>
             <div className="grid gap-8 md:grid-cols-[1.05fr_0.95fr] md:items-stretch">
@@ -843,7 +843,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-6 sm:py-14 lg:py-16">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -874,7 +874,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="expertise" className="bg-white py-16">
+      <section id="expertise" className="bg-white py-6 sm:py-14 lg:py-16">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -914,7 +914,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="why" className="bg-white py-16">
+      <section id="why" className="bg-white py-6 sm:py-14 lg:py-16">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -945,7 +945,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-6 sm:py-14 lg:py-16">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -981,7 +981,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-6 sm:py-14 lg:py-16">
         <div className={shell}>
           <Reveal>
             <div className="overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#0b57d0_0%,#1664e4_45%,#2d7ff9_100%)] p-6 text-white shadow-[0_24px_80px_rgba(37,99,235,0.28)] lg:p-8">
