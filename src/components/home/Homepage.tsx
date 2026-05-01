@@ -963,7 +963,7 @@ export function Homepage() {
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label={`Visit ${client.name} website`}
-                  className="group block rounded-[28px] border border-slate-200 bg-[linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)] p-2 shadow-[0_10px_30px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_44px_rgba(37,99,235,0.12)]"
+                  className="group block rounded-[28px] transition-all duration-300 hover:-translate-y-1"
                 >
                   <div className="flex min-h-[150px] items-center justify-center rounded-[22px] border border-blue-100 bg-white p-5 transition-colors duration-300 group-hover:border-blue-200 group-hover:bg-white sm:min-h-[180px]">
                     <Image
