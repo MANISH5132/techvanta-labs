@@ -1,28 +1,423 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
 import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | TechVanta Labs",
-  description: "Privacy policy page coming soon.",
+  description: "Read how TechVanta Labs collects, uses, stores, shares, and protects personal information.",
 };
+
+function PolicySection({
+  icon,
+  title,
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="group rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)] sm:p-7">
+      <div className="flex items-center gap-3">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-blue-600 transition-all duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+          {icon}
+        </div>
+        <h2 className="text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">{title}</h2>
+      </div>
+      <div className="mt-4 space-y-4 text-sm leading-7 text-slate-600 sm:text-base">{children}</div>
+    </section>
+  );
+}
+
+function IconFrame({ children }: { children: ReactNode }) {
+  return <svg viewBox="0 0 24 24" className="h-5 w-5">{children}</svg>;
+}
+
+function ShieldIcon() {
+  return (
+    <IconFrame>
+      <path d="M12 3 19 6v5c0 5-3.3 8.5-7 10-3.7-1.5-7-5-7-10V6l7-3Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M9.4 12.2 11.3 14l3.3-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </IconFrame>
+  );
+}
+
+function GlobeIcon() {
+  return (
+    <IconFrame>
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M3.5 12h17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M12 3.5c2.4 2.1 3.8 5 3.8 8.5S14.4 18.9 12 21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M12 3.5c-2.4 2.1-3.8 5-3.8 8.5S9.6 18.9 12 21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </IconFrame>
+  );
+}
+
+function CalendarIcon() {
+  return (
+    <IconFrame>
+      <rect x="4" y="5" width="16" height="14" rx="3" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M4 9h16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M8 3.5v3M16 3.5v3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </IconFrame>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <IconFrame>
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M8.8 12.2 11 14.4 15.4 9.8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </IconFrame>
+  );
+}
+
+function MegaphoneIcon() {
+  return (
+    <IconFrame>
+      <path d="M4 13v-2l11-4v10l-11-4Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M15 8.8 19 7v10l-4-1.8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M7 13.8v3.2a1 1 0 0 0 1 1h1" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </IconFrame>
+  );
+}
+
+function ShareIcon() {
+  return (
+    <IconFrame>
+      <circle cx="6" cy="12" r="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="18" cy="7" r="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="18" cy="17" r="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M7.7 11.2 16.1 7.8M7.7 12.8 16.1 16.2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </IconFrame>
+  );
+}
+
+function LockIcon() {
+  return (
+    <IconFrame>
+      <rect x="5" y="11" width="14" height="9" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M8 11V8.8A4 4 0 0 1 12 5a4 4 0 0 1 4 3.8V11" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </IconFrame>
+  );
+}
+
+function ClockIcon() {
+  return (
+    <IconFrame>
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M12 7.5v5l3.5 2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </IconFrame>
+  );
+}
+
+function LinkIcon() {
+  return (
+    <IconFrame>
+      <path d="M9 12a3 3 0 0 1 3-3h2.5a3 3 0 0 1 0 6H12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M15 12a3 3 0 0 1-3 3H9.5a3 3 0 0 1 0-6H12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </IconFrame>
+  );
+}
+
+function UserRightsIcon() {
+  return (
+    <IconFrame>
+      <circle cx="12" cy="8.5" r="3" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M6.5 19a5.5 5.5 0 0 1 11 0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </IconFrame>
+  );
+}
+
+function UpdateIcon() {
+  return (
+    <IconFrame>
+      <path d="M20 12a8 8 0 1 1-2.3-5.7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M20 5v5h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </IconFrame>
+  );
+}
+
+function ContactIcon() {
+  return (
+    <IconFrame>
+      <path d="M4.5 6.5h15v11h-15z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="m6 8 6 4 6-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </IconFrame>
+  );
+}
+
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-2">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3">
+          <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function PrivacyPage() {
   return (
-    <section className="flex min-h-[60vh] items-center bg-white py-12 sm:py-16 landscape:py-8">
-      <Container>
-        <div className="mx-auto max-w-3xl rounded-[2rem] border border-blue-100 bg-white px-4 py-12 text-center shadow-sm sm:px-8 sm:py-16 landscape:px-6 landscape:py-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.34em] text-blue-600">
-            Privacy Policy
-          </p>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 text-balance sm:text-5xl landscape:text-4xl">
-            Content Coming Soon
-          </h1>
-          <p className="mt-4 text-base leading-8 text-slate-600">
-            We are preparing this page and will share our privacy policy here soon.
-          </p>
-        </div>
-      </Container>
-    </section>
+    <div className="bg-white text-slate-950">
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <Container>
+          <div className="max-w-4xl">
+            <SectionHeading
+              eyebrow="Privacy Policy"
+              title="Privacy Policy"
+              description="This policy explains how TechVanta Labs collects, uses, stores, discloses, and protects your information when you use our website or related services."
+            />
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="group rounded-[1.5rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]">
+              <div className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600 transition-all duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                  <ShieldIcon />
+                </div>
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">Entity</p>
+              </div>
+              <p className="mt-2 text-sm font-semibold text-slate-950">TechVanta Labs Pvt Ltd</p>
+            </div>
+            <div className="group rounded-[1.5rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]">
+              <div className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600 transition-all duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                  <GlobeIcon />
+                </div>
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">Website</p>
+              </div>
+              <p className="mt-2 break-all text-sm font-semibold text-slate-950">
+                {site.contactInfo.website}
+              </p>
+            </div>
+            <div className="group rounded-[1.5rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]">
+              <div className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600 transition-all duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                  <CalendarIcon />
+                </div>
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">
+                  Last Updated
+                </p>
+              </div>
+              <p className="mt-2 text-sm font-semibold text-slate-950">27/11/2025</p>
+            </div>
+            <div className="group rounded-[1.5rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]">
+              <div className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600 transition-all duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                  <CheckIcon />
+                </div>
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">Consent</p>
+              </div>
+              <p className="mt-2 text-sm font-semibold text-slate-950">Use of the Service implies consent</p>
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-6">
+            <PolicySection icon={<ShieldIcon />} title="1. Overview">
+              <p>
+                TechVanta Labs ({`"`}we{`"`}, {`"`}our{`"`}, or {`"`}the Company{`"`}) is committed to
+                protecting the privacy and security of your personal information.
+              </p>
+              <p>
+                This Privacy Policy explains how we collect, use, store, disclose, and safeguard
+                information when you visit or interact with our website and associated services
+                ({`"`}Service{`"`}).
+              </p>
+              <p>By using the Service, you consent to the data practices described in this policy.</p>
+            </PolicySection>
+
+            <PolicySection icon={<GlobeIcon />} title="2. Information We Collect">
+              <p>We may collect information in the following categories.</p>
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
+                    Information provided directly by users
+                  </h3>
+                  <BulletList
+                    items={[
+                      "Name, email address, phone number, and organization details",
+                      "Information submitted through contact forms, registration forms, surveys, or service inquiries",
+                      "Any communication shared with us via email, chat, or other channels",
+                    ]}
+                  />
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
+                    Automatically collected information
+                  </h3>
+                  <BulletList
+                    items={[
+                      "IP address, browser type, device information, and operating system",
+                      "Pages visited, time spent, clicks, and referring URLs",
+                      "Search engines or keywords used to reach our website",
+                    ]}
+                  />
+                  <p className="mt-3">
+                    These details help us analyze usage trends and improve service performance.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
+                    Cookies and tracking technologies
+                  </h3>
+                  <p>
+                    We may store cookies and similar technologies to enhance user experience, track
+                    preferences, and personalize content.
+                  </p>
+                  <p>
+                    Users may disable cookies in their browser settings; however, some website
+                    features may not function smoothly.
+                  </p>
+                  <p className="font-semibold text-slate-950">
+                    Important: We do not use cookies to store sensitive personal information.
+                  </p>
+                </div>
+              </div>
+            </PolicySection>
+
+            <PolicySection icon={<UpdateIcon />} title="3. How We Use Your Information">
+              <p>TechVanta Labs may use collected data for the following purposes:</p>
+              <BulletList
+                items={[
+                  "To respond to inquiries, service requests, and support needs",
+                  "To improve website functionality, user experience, and system performance",
+                  "To personalize content and tailor communication",
+                  "For marketing, product updates, service announcements, and promotional material",
+                  "For statistical analysis, research, and business insights",
+                  "To enhance security, monitor usage, and prevent fraudulent activity",
+                ]}
+              />
+              <p className="font-semibold text-slate-950">
+                We do not sell, rent, or trade your personal information with third-party marketing
+                organizations.
+              </p>
+            </PolicySection>
+
+            <PolicySection icon={<MegaphoneIcon />} title="4. Communications and User Contact Rights">
+              <p>TechVanta Labs may contact users for:</p>
+              <BulletList
+                items={[
+                  "Service-related updates",
+                  "Product announcements and new feature releases",
+                  "Important notifications regarding security or policy changes",
+                ]}
+              />
+              <p>
+                Users may opt out of marketing emails at any time through the unsubscribe link
+                provided in our communications.
+              </p>
+            </PolicySection>
+
+            <PolicySection icon={<ShareIcon />} title="5. Data Sharing and Disclosure">
+              <p>We may share personal data only under the following circumstances:</p>
+              <BulletList
+                items={[
+                  "With trusted service providers who support hosting, analytics, or security activities",
+                  "When required by law, regulatory obligations, or legal proceedings",
+                  "To protect our rights, property, users, or public safety",
+                  "With user consent, when applicable",
+                ]}
+              />
+              <p className="font-semibold text-slate-950">
+                We do not share personally identifiable information with third parties for unrelated
+                commercial purposes.
+              </p>
+            </PolicySection>
+
+            <PolicySection icon={<LockIcon />} title="6. Data Security">
+              <p>
+                We implement industry-standard security measures to protect your information,
+                including:
+              </p>
+              <BulletList
+                items={[
+                  "Encryption of sensitive data during transmission",
+                  "Role-based access controls within our organization",
+                  "Regular system audits, security assessments, and monitoring",
+                  "Secure server infrastructure and compliance-oriented practices",
+                ]}
+              />
+              <p>
+                All employees handling personal information are required to maintain strict
+                confidentiality and follow internal data protection guidelines.
+              </p>
+              <p>
+                Despite our efforts, no digital system is completely secure. Users share information
+                at their own risk.
+              </p>
+            </PolicySection>
+
+            <PolicySection icon={<ClockIcon />} title="7. Data Retention">
+              <p>We retain personal data only for as long as necessary to:</p>
+              <BulletList
+                items={[
+                  "Fulfill the purposes outlined in this policy",
+                  "Meet legal, regulatory, or contractual obligations",
+                  "Maintain operational and security records",
+                ]}
+              />
+              <p>
+                Once data is no longer required, it is securely deleted or anonymized.
+              </p>
+            </PolicySection>
+
+            <PolicySection icon={<LinkIcon />} title="8. Third-Party Websites and External Links">
+              <p>
+                Our website may contain links to external platforms or partner websites.
+              </p>
+              <p>
+                TechVanta Labs does not control, endorse, or take responsibility for the privacy
+                practices or content of third-party sites.
+              </p>
+              <p>
+                Users are encouraged to review the privacy policies of all external websites they
+                visit.
+              </p>
+            </PolicySection>
+
+            <PolicySection icon={<UserRightsIcon />} title="9. User Rights and Choices">
+              <p>Depending on applicable laws, users may have the right to:</p>
+              <BulletList
+                items={[
+                  "Request access to their personal data",
+                  "Request correction or updates",
+                  "Request deletion, where legally permissible",
+                  "Withdraw consent for specific data uses",
+                  "Restrict or object to certain processing activities",
+                ]}
+              />
+              <p>
+                To exercise these rights, contact us at {site.contactInfo.email}.
+              </p>
+            </PolicySection>
+
+            <PolicySection icon={<UpdateIcon />} title="10. Changes to This Privacy Policy">
+              <p>TechVanta Labs may update this Privacy Policy at any time.</p>
+              <p>Any changes will be posted on this page with the updated date.</p>
+              <p>
+                Continued use of the Service after changes indicates acceptance of the updated
+                policy.
+              </p>
+            </PolicySection>
+
+            <PolicySection icon={<ContactIcon />} title="11. Contact Information">
+              <p>For questions or concerns regarding this Privacy Policy, please contact:</p>
+              <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5 text-sm leading-7 text-slate-600">
+                <p className="font-semibold text-slate-950">{site.contactInfo.company}</p>
+                <p>Email: {site.contactInfo.email}</p>
+                <p>Address: {site.contactInfo.address}</p>
+              </div>
+            </PolicySection>
+          </div>
+        </Container>
+      </section>
+    </div>
   );
 }

@@ -1,28 +1,453 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
 import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions | TechVanta Labs",
-  description: "Terms and conditions page coming soon.",
+  description:
+    "Read the Terms & Conditions that govern access to and use of TechVanta Labs' website, services, products, and platforms.",
 };
+
+function IconFrame({ children }: { children: ReactNode }) {
+  return <svg viewBox="0 0 24 24" className="h-5 w-5">{children}</svg>;
+}
+
+function ShieldIcon() {
+  return (
+    <IconFrame>
+      <path
+        d="M12 3 19 6v5c0 5-3.3 8.5-7 10-3.7-1.5-7-5-7-10V6l7-3Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9.4 12.2 11.3 14l3.3-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </IconFrame>
+  );
+}
+
+function DocumentIcon() {
+  return (
+    <IconFrame>
+      <path
+        d="M7 3.5h6l4 4v13H7z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path d="M13 3.5v4h4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M9.5 12h5M9.5 15h5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </IconFrame>
+  );
+}
+
+function UseIcon() {
+  return (
+    <IconFrame>
+      <path
+        d="M5.5 12a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <path d="M9 12h6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M12 9v6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </IconFrame>
+  );
+}
+
+function CalendarIcon() {
+  return (
+    <IconFrame>
+      <rect x="4" y="5" width="16" height="14" rx="3" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M4 9h16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M8 3.5v3M16 3.5v3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </IconFrame>
+  );
+}
+
+function AdviceIcon() {
+  return (
+    <IconFrame>
+      <path
+        d="M12 3a8.5 8.5 0 0 0-5.9 14.6L5 21l3.2-1.1A8.5 8.5 0 1 0 12 3Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path d="M12 8v4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="12" cy="15.5" r="0.9" fill="currentColor" />
+    </IconFrame>
+  );
+}
+
+function LockIcon() {
+  return (
+    <IconFrame>
+      <rect x="5" y="11" width="14" height="9" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path
+        d="M8 11V8.8A4 4 0 0 1 12 5a4 4 0 0 1 4 3.8V11"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </IconFrame>
+  );
+}
+
+function WarningIcon() {
+  return (
+    <IconFrame>
+      <path
+        d="M12 4 21 19H3L12 4Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path d="M12 9v4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="12" cy="16" r="0.9" fill="currentColor" />
+    </IconFrame>
+  );
+}
+
+function ScaleIcon() {
+  return (
+    <IconFrame>
+      <path d="M12 4v16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M6 7h12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M8 7 5 12h6L8 7Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M16 7 13 12h6l-3-5Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+    </IconFrame>
+  );
+}
+
+function LinkIcon() {
+  return (
+    <IconFrame>
+      <path
+        d="M9 12a3 3 0 0 1 3-3h2.5a3 3 0 0 1 0 6H12"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M15 12a3 3 0 0 1-3 3H9.5a3 3 0 0 1 0-6H12"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </IconFrame>
+  );
+}
+
+function StopIcon() {
+  return (
+    <IconFrame>
+      <path
+        d="M7 7h10v10H7z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path d="M9 9l6 6M15 9l-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </IconFrame>
+  );
+}
+
+function UpdateIcon() {
+  return (
+    <IconFrame>
+      <path
+        d="M20 12a8 8 0 1 1-2.3-5.7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path d="M20 5v5h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </IconFrame>
+  );
+}
+
+function GavelIcon() {
+  return (
+    <IconFrame>
+      <path d="M14 5.5 18.5 10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M8 11.5 12.5 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M10 9.5 14.5 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M7 17h10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M5 19h14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </IconFrame>
+  );
+}
+
+function GlobeIcon() {
+  return (
+    <IconFrame>
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M3.5 12h17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M12 3.5c2.4 2.1 3.8 5 3.8 8.5S14.4 18.9 12 21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M12 3.5c-2.4 2.1-3.8 5-3.8 8.5S9.6 18.9 12 21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </IconFrame>
+  );
+}
+
+function InfoCard({
+  icon,
+  label,
+  value,
+}: {
+  icon: ReactNode;
+  label: string;
+  value: string;
+}) {
+  return (
+    <div className="group rounded-[1.5rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]">
+      <div className="flex items-center gap-2">
+        <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600 transition-all duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+          {icon}
+        </div>
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">{label}</p>
+      </div>
+      <p className="mt-2 text-sm font-semibold text-slate-950">{value}</p>
+    </div>
+  );
+}
+
+function TermsSection({
+  icon,
+  title,
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="group rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)] sm:p-7">
+      <div className="flex items-center gap-3">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-blue-600 transition-all duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+          {icon}
+        </div>
+        <h2 className="text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">{title}</h2>
+      </div>
+      <div className="mt-4 space-y-4 text-sm leading-7 text-slate-600 sm:text-base">{children}</div>
+    </section>
+  );
+}
+
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-2">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3">
+          <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function TermsPage() {
   return (
-    <section className="flex min-h-[60vh] items-center bg-white py-12 sm:py-16 landscape:py-8">
-      <Container>
-        <div className="mx-auto max-w-3xl rounded-[2rem] border border-blue-100 bg-white px-4 py-12 text-center shadow-sm sm:px-8 sm:py-16 landscape:px-6 landscape:py-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.34em] text-blue-600">
-            Terms & Conditions
-          </p>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 text-balance sm:text-5xl landscape:text-4xl">
-            Content Coming Soon
-          </h1>
-          <p className="mt-4 text-base leading-8 text-slate-600">
-            We are preparing this page and will share the terms and conditions here soon.
-          </p>
-        </div>
-      </Container>
-    </section>
+    <div className="bg-white text-slate-950">
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <Container>
+          <div className="max-w-4xl">
+            <SectionHeading
+              eyebrow="Terms & Conditions"
+              title="Terms & Conditions"
+              description="These Terms & Conditions govern how you access and use TechVanta Labs' website, platforms, products, and services."
+            />
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <InfoCard icon={<DocumentIcon />} label="Document" value="TechVanta Labs Terms" />
+            <InfoCard icon={<GlobeIcon />} label="Website" value={site.contactInfo.website} />
+            <InfoCard icon={<CalendarIcon />} label="Last Updated" value="27/11/2025" />
+            <InfoCard icon={<ScaleIcon />} label="Jurisdiction" value="Bhopal, Madhya Pradesh, India" />
+          </div>
+
+          <div className="mt-8 grid gap-6">
+            <TermsSection icon={<ShieldIcon />} title="1. Agreement to Terms">
+              <p>
+                These Terms & Conditions govern your access to and use of the website{" "}
+                <span className="font-medium text-slate-950">https://www.techvantalabs.com</span>{" "}
+                and any associated platforms, applications, products, or services operated by TechVanta Labs
+                ({`"`}we{`"`}, {`"`}our{`"`}, or {`"`}the Company{`"`}).
+              </p>
+              <p>
+                By accessing, browsing, or using this website or any of our services ({`"`}Service{`"`}),
+                you acknowledge that you have read, understood, and agree to be legally bound by these Terms.
+              </p>
+              <p>If you do not agree, please discontinue use of the Service immediately.</p>
+            </TermsSection>
+
+            <TermsSection icon={<DocumentIcon />} title="2. Ownership & Intellectual Property Rights">
+              <p>
+                All content available through the Service, including software, text, graphics, images,
+                video, trademarks, logos, and other materials, is the exclusive property of TechVanta Labs or
+                its licensors and is protected under applicable copyright, trademark, and intellectual
+                property laws.
+              </p>
+              <p>You may not:</p>
+              <BulletList
+                items={[
+                  "Copy, reproduce, modify, distribute, or display any content without prior written permission.",
+                  "Remove, obscure, or alter any copyright or proprietary notices.",
+                  "Use any Company trademarks without authorization.",
+                ]}
+              />
+              <p className="font-semibold text-slate-950">
+                Any unauthorized use of the Service or its content is strictly prohibited.
+              </p>
+            </TermsSection>
+
+            <TermsSection icon={<UseIcon />} title="3. Permitted Use">
+              <p>You agree to use the Service solely for lawful and legitimate purposes.</p>
+              <p>You must not:</p>
+              <BulletList
+                items={[
+                  "Interfere with the Service’s security features or infrastructure",
+                  "Attempt to gain unauthorized access to Company systems",
+                  "Use automated tools (bots, crawlers, scripts) to access or extract data",
+                  "Upload or transmit harmful or malicious code",
+                ]}
+              />
+              <p>
+                Violation of these obligations may result in immediate termination of access and potential
+                legal action.
+              </p>
+            </TermsSection>
+
+            <TermsSection icon={<AdviceIcon />} title="4. No Offer, Solicitation, or Professional Advice">
+              <p>The information on this website is provided for general informational purposes only.</p>
+              <p>Nothing displayed here constitutes:</p>
+              <BulletList
+                items={[
+                  "A professional recommendation",
+                  "A contractual offer",
+                  "A solicitation to purchase any product or service",
+                ]}
+              />
+              <p className="font-semibold text-slate-950">
+                All service engagements require a formal proposal, contract, or Master Service Agreement (MSA).
+              </p>
+            </TermsSection>
+
+            <TermsSection icon={<LockIcon />} title="5. Privacy & Data Protection">
+              <p>
+                Your use of the Service is also governed by our Privacy Policy, which outlines how we
+                collect, use, store, and protect your information.
+              </p>
+              <p>By using the website, you consent to the data practices described in our Privacy Policy.</p>
+            </TermsSection>
+
+            <TermsSection icon={<WarningIcon />} title="6. Disclaimers">
+              <p>
+                The Service and all associated content are provided {`"`}as is{`"`} and {`"`}as available{`"`} without
+                warranties of any kind, express or implied.
+              </p>
+              <p>TechVanta Labs does not guarantee that:</p>
+              <BulletList
+                items={[
+                  "The Service will be uninterrupted, secure, or error-free",
+                  "The content will be accurate, complete, or up to date",
+                  "Any defects will be corrected",
+                ]}
+              />
+              <p>
+                To the maximum extent permitted by law, we disclaim all warranties, including implied
+                warranties of merchantability, fitness for a particular purpose, and non-infringement.
+              </p>
+            </TermsSection>
+
+            <TermsSection icon={<ScaleIcon />} title="7. Limitation of Liability">
+              <p>To the fullest extent permitted by applicable law:</p>
+              <BulletList
+                items={[
+                  "TechVanta Labs shall not be liable for any direct, indirect, incidental, consequential, special, punitive, or exemplary damages arising from your use of the Service.",
+                  "Our total liability shall not exceed the amount you have paid to TechVanta Labs for using the Service (if any).",
+                  "This limitation applies whether claims arise in contract, tort, negligence, strict liability, or otherwise.",
+                ]}
+              />
+            </TermsSection>
+
+            <TermsSection icon={<UpdateIcon />} title="8. Changes, Corrections & Updates">
+              <p>TechVanta Labs may revise or update the Service, its content, or these Terms at any time without prior notice.</p>
+              <p>We do not guarantee that the content is free from errors or omissions.</p>
+              <p>Continued use of the Service after changes are posted constitutes acceptance of the updated Terms.</p>
+            </TermsSection>
+
+            <TermsSection icon={<LinkIcon />} title="9. Third-Party Links & External Websites">
+              <p>
+                The Service may contain links to third-party websites or services for your convenience.
+              </p>
+              <p>TechVanta Labs:</p>
+              <BulletList
+                items={[
+                  "Does not control or endorse these third-party platforms",
+                  "Is not responsible for the accuracy, content, or practices of external sites",
+                  "Shall not be liable for any damages or issues arising from third-party use",
+                ]}
+              />
+              <p>Use of third-party sites is at your own risk.</p>
+            </TermsSection>
+
+            <TermsSection icon={<StopIcon />} title="10. Termination of Access">
+              <p>
+                We may suspend or terminate your access to the Service at our sole discretion, without prior
+                notice, if we believe you have violated these Terms or engaged in unlawful activity.
+              </p>
+              <p>Upon termination, your right to use the Service will cease immediately.</p>
+            </TermsSection>
+
+            <TermsSection icon={<GavelIcon />} title="11. Governing Law & Jurisdiction">
+              <p>
+                These Terms shall be governed by and interpreted in accordance with the laws of India,
+                without regard to its conflict-of-law rules.
+              </p>
+              <p>Any disputes shall be subject to the exclusive jurisdiction of the courts in Bhopal, Madhya Pradesh.</p>
+            </TermsSection>
+
+            <TermsSection icon={<DocumentIcon />} title="12. Entire Agreement">
+              <p>
+                These Terms, together with our Privacy Policy and any applicable agreements or service
+                contracts, constitute the entire agreement between you and TechVanta Labs regarding your use
+                of the Service.
+              </p>
+            </TermsSection>
+
+            <TermsSection icon={<ShieldIcon />} title="13. Contact Information">
+              <p>For questions regarding these Terms, please contact:</p>
+              <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5 text-sm leading-7 text-slate-600">
+                <p className="font-semibold text-slate-950">{site.contactInfo.company}</p>
+                <p>Email: {site.contactInfo.email}</p>
+                <p>Address: {site.contactInfo.address}</p>
+              </div>
+            </TermsSection>
+          </div>
+        </Container>
+      </section>
+    </div>
   );
 }

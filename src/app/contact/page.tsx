@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
+import { ClientBriefForm } from "@/components/contact/ClientBriefForm";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/data/site";
@@ -14,168 +15,249 @@ function ContactIcon({ kind }: { kind: "email" | "phone" | "address" }) {
   switch (kind) {
     case "email":
       return (
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-5 w-5">
-          <path
-            d="M4 5.5h12v9H4v-9Z"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-          <path d="m4.5 6 5.5 4 5.5-4" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 transition-colors duration-300">
+          <path d="M5 7h14v10H5V7Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="m6 8 6 4.5L18 8" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
         </svg>
       );
     case "phone":
       return (
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-5 w-5">
-          <path
-            d="M6 3.8h1.4c.4 0 .8.2 1 .6l1.2 2.7c.2.5.1 1-.2 1.4l-1 1.1c.9 1.8 2.4 3.3 4.2 4.2l1.1-1c.4-.4.9-.4 1.4-.2l2.7 1.2c.4.2.6.5.6 1V14c0 1-1 1.8-2 1.8C8.8 15.8 4.2 11.2 4.2 5.8c0-1 .8-2 1.8-2Z"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 transition-colors duration-300">
+          <path d="M8 5.5h1.4l1.1 3-1.2 1.1c1 2 2.7 3.7 4.7 4.7l1.1-1.2 3 1.1V16a2 2 0 0 1-2 2C10.4 18 6 13.6 6 8a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
         </svg>
       );
     case "address":
       return (
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-5 w-5">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 transition-colors duration-300">
           <path
-            d="M10 17s4.5-4.1 4.5-8.2A4.5 4.5 0 1 0 5.5 8.8C5.5 12.9 10 17 10 17Z"
+            d="M12 20s5-4.6 5-9.1a5 5 0 1 0-10 0C7 15.4 12 20 12 20Z"
             stroke="currentColor"
-            strokeWidth="1.6"
+            strokeWidth="1.8"
             strokeLinejoin="round"
           />
-          <circle cx="10" cy="8.8" r="1.4" fill="currentColor" />
+          <circle cx="12" cy="10.9" r="1.5" fill="currentColor" />
         </svg>
       );
   }
 }
 
-function ContactDetailCard({
+function ExpectationIcon({ kind }: { kind: "Fast" | "Practical" | "Supportive" }) {
+  const common = "h-5 w-5 transition-colors duration-300";
+
+  switch (kind) {
+    case "Fast":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={common}>
+          <path d="M12 4v5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="m15.8 8.2 3.5-1.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="m16 12.5 4.4.9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="m11 12 2.5 2.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M12 20a8 8 0 1 0-8-8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    case "Practical":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={common}>
+          <path d="M7 7h10v10H7V7Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M9 12h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M12 9v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    case "Supportive":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={common}>
+          <path d="M4.8 14a7.2 7.2 0 0 1 14.4 0" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M4.8 14v1.8A2.2 2.2 0 0 0 7 18h1.2v-4H7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M19.2 14v1.8A2.2 2.2 0 0 1 17 18h-1.2v-4H17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M10.8 18.1h2.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M17.4 15.2h1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+  }
+}
+
+function ExpectationCard({
+  kind,
+  title,
+  description,
+}: {
+  kind: "Fast" | "Practical" | "Supportive";
+  title: string;
+  description: string;
+}) {
+  return (
+    <article className="group rounded-[1.5rem] border border-blue-100 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]">
+      <div className="inline-flex rounded-xl bg-blue-50 p-2 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+        <ExpectationIcon kind={kind} />
+      </div>
+      <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em] text-blue-600 transition-colors duration-300 group-hover:text-blue-700">
+        {title}
+      </p>
+      <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+    </article>
+  );
+}
+
+function ContactMethodCard({
   kind,
   label,
   value,
+  lines,
+  valueClassName,
   href,
 }: {
   kind: "email" | "phone" | "address";
   label: string;
   value: string;
+  lines?: string[];
+  valueClassName?: string;
   href?: string;
 }) {
-  const content = (
-    <div className="flex items-start gap-4">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 ring-1 ring-blue-100">
+  const inner = (
+    <>
+      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
         <ContactIcon kind={kind} />
       </div>
-      <div>
+      <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-slate-950">{label}</p>
-        <p className="mt-1 text-sm leading-7 text-slate-600">{value}</p>
+        {lines?.length ? (
+          <div className="mt-2 space-y-1 text-sm leading-6 text-slate-600">
+            {lines.map((line) => (
+              <p key={line} className="whitespace-nowrap break-keep">
+                {line}
+              </p>
+            ))}
+          </div>
+        ) : (
+          <p className={`mt-2 text-sm leading-6 text-slate-600 ${valueClassName ?? ""}`.trim()}>
+            {value}
+          </p>
+        )}
       </div>
-    </div>
+    </>
   );
 
-  if (!href) return content;
+  const className =
+    "group flex h-full items-center gap-4 rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]";
+
+  if (!href) {
+    return <div className={className}>{inner}</div>;
+  }
 
   return (
-    <Link
-      href={href}
-      className="block rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_45px_rgba(37,99,235,0.10)]"
-    >
-      {content}
+    <Link href={href} className={className}>
+      {inner}
     </Link>
+  );
+}
+
+function InfoPanel({
+  title,
+  description,
+  eyebrow,
+  inverse = false,
+}: {
+  title: string;
+  description: string;
+  eyebrow: string;
+  inverse?: boolean;
+}) {
+  return (
+    <article
+      className={`rounded-[2rem] border p-6 shadow-sm transition-all duration-300 ${
+        inverse
+          ? "border-slate-200 bg-slate-950 text-white shadow-[0_18px_50px_rgba(15,23,42,0.12)]"
+          : "border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] shadow-[0_18px_50px_rgba(37,99,235,0.08)]"
+      }`}
+    >
+      <p className={`text-xs font-semibold uppercase tracking-[0.3em] ${inverse ? "text-blue-200" : "text-blue-600"}`}>
+        {eyebrow}
+      </p>
+      <h3 className={`mt-3 text-2xl font-semibold tracking-tight ${inverse ? "text-white" : "text-slate-950"}`}>
+        {title}
+      </h3>
+      <p className={`mt-4 text-sm leading-7 sm:text-base ${inverse ? "text-slate-300" : "text-slate-600"}`}>
+        {description}
+      </p>
+    </article>
   );
 }
 
 export default function ContactPage() {
   return (
-    <section className="bg-white py-16 lg:py-20">
-      <Container>
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+    <div className="bg-white text-slate-950">
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <Container>
           <SectionHeading
             eyebrow="Contact"
             title="Contact TechVanta Labs"
             description="We’re ready to help you with intelligent, scalable, and user-focused digital solutions."
           />
 
-          <div className="rounded-[2rem] border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-6 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-blue-600">
-              What You Can Expect
-            </p>
-            <p className="mt-3 text-sm leading-7 text-slate-600">
-              We deliver custom software, modern websites, mobile apps, and enterprise platforms
-              with transparent communication, dedicated support, and a client-first approach.
-            </p>
-            <p className="mt-4 text-sm leading-7 text-slate-600">
-              Based in {site.companyInfo.location}, we serve clients across India and help teams
-              streamline operations, strengthen their brand, and accelerate growth.
-            </p>
-          </div>
-        </div>
+          <div className="mt-8 grid gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch">
+            <div className="flex h-full flex-col rounded-[2.25rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_58%,#ffffff_100%)] p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
+                What You Can Expect
+              </p>
+              <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+                We deliver custom software, modern websites, mobile apps, and enterprise platforms
+                with transparent communication, dedicated support, and a client-first approach.
+              </p>
+              <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+                Based in {site.companyInfo.location}, we serve clients across India and help teams
+                streamline operations, strengthen their brand, and accelerate growth.
+              </p>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          <ContactDetailCard
-            kind="email"
-            label="Email"
-            value={site.contactInfo.email}
-            href={`mailto:${site.contactInfo.email}`}
-          />
-          <ContactDetailCard
-            kind="phone"
-            label="Phone"
-            value={site.contactInfo.phones.join(" • ")}
-            href={`tel:${site.contactInfo.phones[0].replace(/[^+\d]/g, "")}`}
-          />
-          <ContactDetailCard
-            kind="address"
-            label="Office"
-            value={site.contactInfo.address}
-          />
-        </div>
+              <div className="mt-8 grid gap-4 sm:grid-cols-3">
+                <ExpectationCard
+                  kind="Fast"
+                  title="Fast"
+                  description="Clear next steps and quick replies."
+                />
+                <ExpectationCard
+                  kind="Practical"
+                  title="Practical"
+                  description="Advice grounded in your goals."
+                />
+                <ExpectationCard
+                  kind="Supportive"
+                  title="Supportive"
+                  description="Communication that stays with the project."
+                />
+              </div>
+            </div>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-[0.95fr_1.05fr]">
-          <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-blue-600">
-              Company Details
-            </p>
-            <div className="mt-4 space-y-3 text-sm leading-7 text-slate-600">
-              <p className="font-semibold text-slate-950">{site.contactInfo.company}</p>
-              <p>{site.contactInfo.website}</p>
-              <p>{site.contactInfo.address}</p>
-              <p>{site.contactInfo.email}</p>
+            <div className="grid gap-4">
+              <InfoPanel
+                eyebrow="Contact Snapshot"
+                title="Clear channels. Fast response. Human support."
+                description="Use the details below to reach the right person quickly. We keep the process simple so it is easy to start a conversation."
+              />
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <ContactMethodCard
+                  kind="email"
+                  label="Email"
+                  value={site.contactInfo.email}
+                  href={`mailto:${site.contactInfo.email}`}
+                />
+                <ContactMethodCard
+                  kind="phone"
+                  label="Phone"
+                  value={site.contactInfo.phones.join(" • ")}
+                  lines={site.contactInfo.phones}
+                  href={`tel:${site.contactInfo.phones[0].replace(/[^+\d]/g, "")}`}
+                />
+              </div>
+
+              <ContactMethodCard kind="address" label="Office" value={site.contactInfo.address} />
             </div>
           </div>
 
-          <div className="rounded-[2rem] border border-blue-100 bg-blue-600 p-6 text-white shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-blue-100">
-              Support Promise
-            </p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight">
-              Backed by transparent communication and dedicated support.
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-blue-50">
-              From software and apps to websites and digital marketing, every solution we create
-              is driven by a deep understanding of your business goals.
-            </p>
-            <p className="mt-4 text-sm leading-7 text-blue-50">
-              Our team blends technical expertise with innovative thinking to deliver reliable,
-              future-ready systems that help you streamline operations and accelerate growth.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href={`mailto:${site.contactInfo.email}`}
-                className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-lg"
-              >
-                Email Us
-              </Link>
-              <Link
-                href={`tel:${site.contactInfo.phones[0].replace(/[^+\d]/g, "")}`}
-                className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20"
-              >
-                Call Now
-              </Link>
-            </div>
-          </div>
-        </div>
-      </Container>
-    </section>
+          <ClientBriefForm />
+
+        </Container>
+      </section>
+    </div>
   );
 }
