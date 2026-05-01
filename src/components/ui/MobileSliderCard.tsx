@@ -32,7 +32,7 @@ export function MobileSliderCard({
   onSelect,
 }: MobileSliderCardProps) {
   return (
-    <div className="md:hidden">
+    <div className="mt-6 md:hidden">
       <div className="border border-slate-300 bg-white px-4 py-4 shadow-none">
         <div className="relative h-[240px] overflow-hidden bg-slate-100">
           <Image src={image} alt={imageAlt} fill sizes="100vw" className="object-cover" />
