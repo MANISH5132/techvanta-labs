@@ -44,7 +44,7 @@ export function Hero() {
           <p className="text-sm font-semibold uppercase tracking-[0.28em] text-blue-600">
             TECHVANTA LABS
           </p>
-          <h1 className="mt-4 text-[clamp(2.5rem,6vw,4.5rem)] font-bold tracking-tight text-slate-950 text-balance landscape:mt-3 landscape:text-[clamp(2rem,4.5vw,3.5rem)]">
+          <h1 className="mt-4 hidden text-[clamp(2.5rem,6vw,4.5rem)] font-bold tracking-tight text-slate-950 text-balance sm:block landscape:mt-3 landscape:text-[clamp(2rem,4.5vw,3.5rem)]">
             {activeSlide.heading}
           </h1>
           <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600 lg:text-lg">

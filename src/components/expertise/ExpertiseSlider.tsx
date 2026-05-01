@@ -89,7 +89,7 @@ export function ExpertiseSlider() {
                 <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
                 TECHVANTA LABS
               </div>
-              <h1 className="mt-6 text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[0.95] tracking-tight text-slate-950 text-balance landscape:mt-4 landscape:text-[clamp(2rem,4.5vw,3.5rem)]">
+              <h1 className="mt-6 hidden text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[0.95] tracking-tight text-slate-950 text-balance sm:block landscape:mt-4 landscape:text-[clamp(2rem,4.5vw,3.5rem)]">
                 {slide.heading}
               </h1>
             </div>
