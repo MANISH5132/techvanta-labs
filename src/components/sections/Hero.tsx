@@ -42,7 +42,7 @@ export function Hero() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10 landscape:py-6">
         <div className="max-w-4xl">
           <p className="text-sm font-semibold uppercase tracking-[0.28em] text-blue-600">
-            TECHVANTA LABS
+            Home
           </p>
           <h1 className="mt-4 hidden text-[clamp(2.5rem,6vw,4.5rem)] font-bold tracking-tight text-slate-950 text-balance sm:block landscape:mt-3 landscape:text-[clamp(2rem,4.5vw,3.5rem)]">
             {activeSlide.heading}

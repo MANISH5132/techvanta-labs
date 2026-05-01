@@ -75,7 +75,7 @@ export function AboutSlider() {
 
   return (
     <section className="bg-white text-slate-950">
-      <section className="relative overflow-hidden bg-white py-12 sm:py-14 lg:py-16 landscape:py-8">
+      <section className="relative overflow-hidden bg-white pt-4 pb-16 sm:pt-8 sm:pb-16 lg:pt-4 lg:pb-20">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -left-20 top-8 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl animate-blob" />
           <div className="absolute right-0 top-16 h-72 w-72 rounded-full bg-cyan-300/15 blur-3xl animate-blob [animation-delay:-4s]" />
@@ -86,7 +86,7 @@ export function AboutSlider() {
             <div className="max-w-5xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-blue-700 shadow-sm backdrop-blur">
                 <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
-                TECHVANTA LABS
+                About
               </div>
               <h1 className="mt-6 hidden text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[0.95] tracking-tight text-slate-950 text-balance sm:block landscape:mt-4 landscape:text-[clamp(2rem,4.5vw,3.5rem)]">
                 {slide.heading}
