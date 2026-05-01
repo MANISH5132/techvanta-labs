@@ -1,28 +1,186 @@
 import type { Metadata } from "next";
 
+import { ProductsSlider } from "@/components/products/ProductsSlider";
 import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { site } from "@/data/site";
+
+function ProductIcon({ kind }: { kind: string }) {
+  const common = "h-6 w-6 transition-all duration-300";
+
+  switch (kind) {
+    case "Medicine":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M8 4h8v16H8z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M10 8h4M10 12h4M10 16h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M12 6v10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    case "Finance":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M5 19V5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M5 19h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M8 15l3-4 3 2 4-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "Government":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M4 19h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M6 10h12L12 5 6 10Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M8 10v6M12 10v6M16 10v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+      );
+  }
+}
+
+function CommitmentIcon({ kind }: { kind: string }) {
+  const common = "h-5 w-5 transition-all duration-300";
+
+  switch (kind) {
+    case "Support":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M12 3a8.5 8.5 0 0 0-8.5 8.5v3A2.5 2.5 0 0 0 6 17h1v-5H5.7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12 3a8.5 8.5 0 0 1 8.5 8.5v3A2.5 2.5 0 0 1 18 17h-1v-5h1.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "Briefcase":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <rect x="4" y="7" width="16" height="11" rx="2" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M9 7V5.8A1.8 1.8 0 0 1 10.8 4h2.4A1.8 1.8 0 0 1 15 5.8V7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M4 12h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    case "Message":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M6 6h12v8H8.5L6 17V6Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M9 10h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    case "Shield":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M12 3l7 4v5c0 4.8-3.2 8.2-7 9.7-3.8-1.5-7-4.9-7-9.7V7l7-4Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+      );
+  }
+}
 
 export const metadata: Metadata = {
   title: "Products | TechVanta Labs",
-  description: "Products page coming soon.",
+  description: "Product spotlight for MeDio, FinEdge, and Civica Core by TechVanta Labs.",
 };
 
 export default function ProductsPage() {
   return (
-    <section className="flex min-h-[60vh] items-center bg-white py-12 sm:py-16 landscape:py-8">
-      <Container>
-        <div className="mx-auto max-w-3xl rounded-[2rem] border border-blue-100 bg-white px-4 py-12 text-center shadow-sm sm:px-8 sm:py-16 landscape:px-6 landscape:py-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.34em] text-blue-600">
-            Products
+    <div className="bg-white text-slate-950">
+      <ProductsSlider />
+
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <Container>
+          <SectionHeading
+            eyebrow={site.productsPage.eyebrow}
+            title={site.productsPage.title}
+            description={site.productsPage.description}
+          />
+          <p className="mt-5 max-w-4xl text-base leading-8 text-slate-600">
+            {site.productsPage.intro}
           </p>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 text-balance sm:text-5xl landscape:text-4xl">
-            Content Coming Soon
-          </h1>
-          <p className="mt-4 text-base leading-8 text-slate-600">
-            We are preparing this page and will share the full products details here soon.
-          </p>
-        </div>
-      </Container>
-    </section>
+
+          <div className="mt-8 grid gap-5 lg:grid-cols-3">
+            {site.productsPage.items.map((product, index) => (
+              <article
+                key={product.title}
+                className={`group rounded-[1.6rem] border p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)] ${
+                  index === 1
+                    ? "border-slate-200 bg-slate-950 text-white hover:border-blue-400 hover:shadow-[0_24px_60px_rgba(37,99,235,0.22)]"
+                    : "border-blue-100 bg-white hover:border-blue-200"
+                }`}
+              >
+                <div
+                  className={`inline-flex rounded-2xl p-3 ring-1 ring-inset transition-all duration-300 ${
+                    index === 1
+                      ? "bg-white/10 text-slate-200 ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-500 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.14)]"
+                      : "bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
+                  }`}
+                >
+                  <ProductIcon kind={product.icon} />
+                </div>
+                <h3 className={`mt-4 text-2xl font-semibold tracking-tight ${index === 1 ? "text-white" : "text-slate-950"}`}>
+                  {product.title}
+                </h3>
+                <p className={`mt-3 text-sm leading-7 ${index === 1 ? "text-slate-300" : "text-slate-600"}`}>
+                  {product.description}
+                </p>
+                <ul className="mt-5 space-y-3">
+                  {product.features.slice(0, 3).map((feature) => (
+                    <li
+                      key={feature}
+                      className={`flex items-start gap-3 text-sm leading-6 ${
+                        index === 1 ? "text-slate-300" : "text-slate-600"
+                      }`}
+                    >
+                      <span
+                        className={`mt-2 h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
+                          index === 1
+                            ? "bg-blue-300 group-hover:bg-white"
+                            : "bg-blue-600 group-hover:bg-blue-500"
+                        }`}
+                      />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <Container>
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
+              Client Commitment
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+              What TechVanta Labs stands for
+            </h2>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {site.productsPage.commitments.map((item) => (
+              <article
+                key={item.title}
+                className="group rounded-[1.4rem] border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]"
+              >
+                <div className="inline-flex rounded-2xl bg-white p-3 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                  <CommitmentIcon kind={item.icon} />
+                </div>
+                <p className="mt-4 text-sm font-semibold text-slate-950">{item.title}</p>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+    </div>
   );
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { site } from "@/data/site";
+import { sliderImages } from "@/data/slider-images";
 
 type Slide = {
   label: string;
@@ -68,8 +69,7 @@ const heroSlides: Slide[] = [
     title: "Technology You Can Trust",
     rightTitle: "Technology You Can Trust",
     description: "We build secure digital systems that help teams work faster, make better decisions, and scale with confidence.",
-    image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
+    image: sliderImages.home.strategy,
     imageAlt: "Modern workspace with sleek screens and software dashboards",
     metric: "4 week",
     metricLabel: "Discovery sprint",
@@ -80,8 +80,7 @@ const heroSlides: Slide[] = [
     title: "Built Around Your Business",
     rightTitle: "Built Around Your Business",
     description: "From ERP and CRM to custom platforms, we shape clean interfaces and reliable workflows around real operations.",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
+    image: sliderImages.home.engineering,
     imageAlt: "Developer working with a clean software interface on a laptop",
     metric: "99%",
     metricLabel: "Process clarity",
@@ -92,8 +91,7 @@ const heroSlides: Slide[] = [
     title: "Digital Products That Grow",
     rightTitle: "Digital Products That Grow",
     description: "We create responsive web and mobile experiences that feel premium, perform smoothly, and support daily use.",
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80",
+    image: sliderImages.home.innovation,
     imageAlt: "Team collaboration around digital product planning",
     metric: "24/7",
     metricLabel: "Visibility",
@@ -104,8 +102,7 @@ const heroSlides: Slide[] = [
     title: "Secure, Insightful, Reliable",
     rightTitle: "Secure, Insightful, Reliable",
     description: "Governance, analytics, and resilient architecture come together to keep your business informed and protected.",
-    image:
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80",
+    image: sliderImages.home.security,
     imageAlt: "Analyst reviewing secure data dashboards",
     metric: "Blue",
     metricLabel: "By design",
@@ -798,7 +795,7 @@ export function Homepage() {
                   description={site.home.aboutPreview.description}
                 />
 
-                <div className="mt-7 rounded-[28px] border border-blue-100 bg-white p-4 shadow-sm sm:p-5">
+                <div className="mt-7">
                   <div className="grid gap-4 sm:grid-cols-2">
                     {aboutPoints.map((point, index) => (
                       <div

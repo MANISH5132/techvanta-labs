@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 
+import { sliderImages } from "@/data/slider-images";
+
 function Reveal({ children }: { children: ReactNode }) {
   return <div className="opacity-100 transition-all duration-700">{children}</div>;
 }
@@ -24,8 +26,7 @@ const slides: Slide[] = [
     rightTitle: "Services Built for Growth",
     description:
       "Custom software, websites, apps, branding, and marketing tailored to real business goals.",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80",
+    image: sliderImages.services.overview,
     imageAlt: "Team reviewing service strategy and analytics on a large screen",
   },
   {
@@ -33,8 +34,7 @@ const slides: Slide[] = [
     heading: "Custom Software Development",
     rightTitle: "Custom Software That Fits",
     description: "Web and desktop software aligned with your workflows and operations.",
-    image:
-      "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=80",
+    image: sliderImages.services.software,
     imageAlt: "Developer building a custom software solution on a laptop",
   },
   {
@@ -43,8 +43,7 @@ const slides: Slide[] = [
     rightTitle: "Web and Mobile Delivery",
     description:
       "Responsive websites and practical mobile apps built for daily use.",
-    image:
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1600&q=80",
+    image: sliderImages.services.webMobile,
     imageAlt: "Team collaborating on a website and app interface design",
   },
   {
@@ -53,8 +52,7 @@ const slides: Slide[] = [
     rightTitle: "Branding That Converts",
     description:
       "Graphic design, branding, and digital marketing that help attract leads.",
-    image:
-      "https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&w=1600&q=80",
+    image: sliderImages.services.growth,
     imageAlt: "Marketing team planning branding and digital growth campaigns",
   },
 ];

@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 
+import { sliderImages } from "@/data/slider-images";
+
 function Reveal({ children }: { children: ReactNode }) {
   return <div className="opacity-100 transition-all duration-700">{children}</div>;
 }
@@ -24,8 +26,7 @@ const slides: Slide[] = [
     rightTitle: "About TechVanta Labs",
     description:
       "TechVanta Labs is a Bhopal-based technology partner serving clients across India with practical digital solutions.",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
+    image: sliderImages.about.aboutUs,
     imageAlt: "Developer reviewing a clean software interface on a laptop",
   },
   {
@@ -34,8 +35,7 @@ const slides: Slide[] = [
     rightTitle: "Our Mission",
     description:
       "To empower organizations with intelligent, scalable digital solutions that simplify complexity and support growth.",
-    image:
-      "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1600&q=80",
+    image: sliderImages.about.mission,
     imageAlt: "Team planning a digital product strategy in a modern workspace",
   },
   {
@@ -44,8 +44,7 @@ const slides: Slide[] = [
     rightTitle: "Our Vision",
     description:
       "To be a trusted partner for a digital-first world that organizations can rely on long term.",
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80",
+    image: sliderImages.about.vision,
     imageAlt: "Collaboration around a technology dashboard on a large screen",
   },
   {
@@ -54,8 +53,7 @@ const slides: Slide[] = [
     rightTitle: "Our Values",
     description:
       "Purpose, trust, practicality, security, and collaboration guide every project we deliver.",
-    image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
+    image: sliderImages.about.values,
     imageAlt: "Modern office setup showing software work and collaboration",
   },
 ];
