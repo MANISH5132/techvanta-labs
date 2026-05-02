@@ -3,22 +3,71 @@ import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 
+const siteUrl = new URL("https://techvanta-labs.vercel.app");
+
 export const metadata: Metadata = {
   title: {
     default: "TechVanta Labs",
     template: "%s | TechVanta Labs",
   },
-  description: "Premium digital solutions for modern businesses.",
+  description:
+    "TechVanta Labs builds custom software, websites, mobile apps, ERP, CRM, LMS, and digital solutions for growing businesses.",
   applicationName: "TechVanta Labs",
+  metadataBase: siteUrl,
   keywords: [
     "TechVanta Labs",
     "custom software",
     "web development",
     "mobile apps",
+    "ERP development",
+    "CRM development",
+    "LMS development",
     "digital solutions",
   ],
   creator: "TechVanta Labs",
   publisher: "TechVanta Labs",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "TechVanta Labs",
+    title: "TechVanta Labs",
+    description:
+      "Custom software, websites, mobile apps, and enterprise solutions built for modern business growth.",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "TechVanta Labs",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TechVanta Labs",
+    description:
+      "Custom software, websites, mobile apps, and enterprise solutions built for modern business growth.",
+    images: ["/twitter-image"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+  },
   formatDetection: {
     telephone: false,
     email: false,

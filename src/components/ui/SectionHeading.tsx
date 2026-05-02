@@ -14,15 +14,15 @@ export function SectionHeading({
   return (
     <div className="reveal-enter max-w-4xl">
       {eyebrow ? (
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-blue-600">
+        <p className="text-sm font-medium uppercase tracking-[0.24em] text-blue-600">
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="mt-2 text-3xl font-semibold tracking-tight text-black text-balance sm:text-4xl lg:text-5xl">
+      <h2 className="mt-2 text-3xl font-semibold leading-[1.04] tracking-[-0.04em] text-slate-950 text-balance sm:text-4xl lg:text-5xl">
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">
+        <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
           {description}
         </p>
       ) : null}
