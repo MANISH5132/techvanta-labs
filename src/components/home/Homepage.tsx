@@ -845,7 +845,7 @@ export function Homepage() {
       <section className="bg-white py-6 sm:py-14 lg:py-16">
         <div className={shell}>
           <Reveal>
-            <div className="grid gap-8 md:grid-cols-[1.05fr_0.95fr] md:items-stretch">
+            <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
               <div>
                 <SectionLabel
                   eyebrow={site.home.aboutPreview.eyebrow}
@@ -922,13 +922,13 @@ export function Homepage() {
 
           <div className="relative mt-8">
             <div className="absolute left-5 top-0 h-full w-px bg-gradient-to-b from-blue-200 via-blue-500 to-blue-200 md:hidden" />
-            <div className="absolute left-0 top-8 hidden h-px w-full bg-gradient-to-r from-blue-200 via-blue-500 to-blue-200 md:block" />
+            <div className="absolute left-0 top-8 hidden h-px w-full bg-gradient-to-r from-blue-200 via-blue-500 to-blue-200 lg:block" />
 
-            <div className="grid gap-4 md:grid-cols-5">
+            <div className="grid gap-4 lg:grid-cols-5">
               {steps.map((step, index) => (
                 <Reveal key={step.title} delay={index * 70}>
-                  <article className="group relative rounded-[24px] border border-blue-100 bg-white p-5 pl-14 shadow-sm transition-all duration-300 hover:-translate-y-1 md:pl-5">
-                    <div className="mobile-card-icon absolute left-3 top-5 flex h-8 w-8 items-center justify-center rounded-full border border-blue-200 bg-white text-xs font-semibold text-blue-700 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white md:static md:mb-4 md:h-10 md:w-10">
+                  <article className="group relative rounded-[24px] border border-blue-100 bg-white p-5 pl-14 shadow-sm transition-all duration-300 hover:-translate-y-1 lg:pl-5">
+                    <div className="mobile-card-icon absolute left-3 top-5 flex h-8 w-8 items-center justify-center rounded-full border border-blue-200 bg-white text-xs font-semibold text-blue-700 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white lg:static lg:mb-4 lg:h-10 lg:w-10">
                       {String(index + 1).padStart(2, "0")}
                     </div>
                     <p className="text-lg font-semibold text-slate-950">{step.title}</p>
@@ -1052,7 +1052,7 @@ export function Homepage() {
         <div className={shell}>
           <Reveal>
             <div className="overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#0b57d0_0%,#1664e4_45%,#2d7ff9_100%)] p-6 text-white shadow-[0_24px_80px_rgba(37,99,235,0.28)] lg:p-8">
-              <div className="grid gap-6 md:grid-cols-[1.1fr_0.9fr] md:items-center">
+              <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.34em] text-white/80">Ready to move</p>
                   <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">

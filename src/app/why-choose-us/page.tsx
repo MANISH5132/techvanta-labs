@@ -123,7 +123,7 @@ export default function WhyChooseUsPage() {
             description={site.whyChooseUsPage.description}
           />
 
-          <div className="mt-8 grid gap-6 md:grid-cols-[1.08fr_0.92fr] md:items-stretch">
+          <div className="mt-8 grid gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch">
             <div className="flex h-full flex-col rounded-[2.25rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_58%,#ffffff_100%)] p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
                 What We Do
