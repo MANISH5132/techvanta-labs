@@ -62,8 +62,8 @@ export function Hero() {
           onSelect={setActiveIndex}
         />
 
-        <div className="mt-6 hidden grid items-center gap-8 md:grid-cols-2 lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] lg:gap-8 landscape:mt-4 landscape:gap-6">
-          <aside className="hidden lg:block">
+        <div className="mt-6 hidden grid items-center gap-8 xl:grid xl:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] xl:gap-8 landscape:mt-4 landscape:gap-6">
+          <aside className="hidden xl:block">
             <div className="relative pl-6">
               <div className="absolute left-0 top-1 h-[calc(100%-0.5rem)] w-px bg-slate-200" />
               <div className="space-y-5">
@@ -194,7 +194,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="w-full lg:self-center">
+          <div className="w-full xl:self-center">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">
               {activeSlide.label}
             </p>

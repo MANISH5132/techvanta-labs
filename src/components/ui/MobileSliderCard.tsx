@@ -32,22 +32,22 @@ export function MobileSliderCard({
   onSelect,
 }: MobileSliderCardProps) {
   return (
-    <div className="mt-6 md:hidden">
-      <div className="border border-slate-300 bg-white px-4 py-4 shadow-none">
-        <div className="relative h-[240px] overflow-hidden bg-slate-100">
+    <div className="mt-6 xl:hidden">
+      <div className="border border-slate-300 bg-white px-4 py-4 shadow-none sm:px-5 sm:py-5">
+        <div className="relative h-[clamp(240px,28vw,340px)] overflow-hidden bg-slate-100">
           <Image src={image} alt={imageAlt} fill sizes="100vw" className="object-cover" />
         </div>
 
         <div className="flex min-h-[108px] flex-col items-center justify-start px-2 py-4 text-center">
           <h2
             style={twoLineClamp}
-            className="w-full max-w-[15rem] text-[1.15rem] font-semibold leading-[1.22] tracking-[-0.03em] text-slate-950"
+            className="w-full max-w-[15rem] text-[1.15rem] font-semibold leading-[1.22] tracking-[-0.03em] text-slate-950 sm:max-w-[18rem] sm:text-[1.25rem]"
           >
             {title}
           </h2>
           <p
             style={twoLineClamp}
-            className="mt-3 w-full max-w-[15rem] text-[13px] leading-[1.45] text-slate-600"
+            className="mt-3 w-full max-w-[15rem] text-[13px] leading-[1.45] text-slate-600 sm:max-w-[18rem] sm:text-[14px]"
           >
             {description}
           </p>

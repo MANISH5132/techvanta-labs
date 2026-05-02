@@ -124,9 +124,9 @@ export function WhyChooseUsSlider() {
             onSelect={setActiveIndex}
           />
 
-          <div className="mt-8 hidden grid items-center gap-10 md:grid lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] landscape:mt-5 landscape:gap-6">
+          <div className="mt-8 hidden grid items-center gap-10 xl:grid lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] landscape:mt-5 landscape:gap-6">
             <Reveal>
-              <div className="relative hidden lg:block">
+              <div className="relative hidden xl:block">
                 <div className="absolute left-7 top-3 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-blue-200 via-blue-400 to-blue-200" />
                 <div className="space-y-4">
                   {slides.map((item, index) => {

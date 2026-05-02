@@ -112,7 +112,7 @@ export function Navbar() {
           {site.companyInfo.name}
         </Link>
 
-        <nav className="hidden flex-1 items-center justify-center gap-6 lg:gap-8 lg:flex">
+        <nav className="hidden flex-1 items-center justify-center gap-6 xl:gap-8 xl:flex">
           {site.navLinks.map((link) => {
             const active = pathname === link.href;
 
@@ -139,7 +139,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden shrink-0 lg:block">
+        <div className="hidden shrink-0 xl:block">
           <Link
             href="/contact"
             className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
@@ -160,7 +160,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setIsOpen((open) => !open)}
-          className="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition-colors hover:border-blue-200 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 lg:hidden"
+          className="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition-colors hover:border-blue-200 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 xl:hidden"
           aria-label="Toggle navigation menu"
           aria-expanded={isOpen}
         >
@@ -173,7 +173,7 @@ export function Navbar() {
       </div>
 
       <div
-        className={`border-t border-slate-200 bg-white lg:hidden ${
+        className={`border-t border-slate-200 bg-white xl:hidden ${
           isOpen ? "block" : "hidden"
         }`}
       >
