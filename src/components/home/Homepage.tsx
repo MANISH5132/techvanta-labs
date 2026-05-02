@@ -299,8 +299,8 @@ const clients = [
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
     <div
-      className={`opacity-100 transition-all duration-700 ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
+      className={`reveal-enter ${className}`}
+      style={{ animationDelay: `${delay}ms` }}
     >
       {children}
     </div>

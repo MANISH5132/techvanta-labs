@@ -40,6 +40,17 @@ body {
   }
 }
 
+@keyframes reveal-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .animate-float-slow {
   animation: float-slow 8s ease-in-out infinite;
 }
@@ -50,6 +61,13 @@ body {
 
 .animate-shimmer {
   animation: shimmer 6s linear infinite;
+}
+
+.reveal-enter {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  animation: reveal-up 0.7s ease-out both;
+  will-change: opacity, transform;
 }
 
 .no-scrollbar {
@@ -90,6 +108,13 @@ body {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .reveal-enter {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    will-change: auto;
   }
 }
 

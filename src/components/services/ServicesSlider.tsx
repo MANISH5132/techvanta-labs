@@ -8,7 +8,7 @@ import { MobileSliderCard } from "@/components/ui/MobileSliderCard";
 import { sliderImages } from "@/data/slider-images";
 
 function Reveal({ children }: { children: ReactNode }) {
-  return <div className="opacity-100 transition-all duration-700">{children}</div>;
+  return <div className="reveal-enter">{children}</div>;
 }
 
 type Slide = {

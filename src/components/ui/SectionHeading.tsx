@@ -12,7 +12,7 @@ export function SectionHeading({
   description,
 }: SectionHeadingProps) {
   return (
-    <div className="max-w-4xl">
+    <div className="reveal-enter max-w-4xl">
       {eyebrow ? (
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-blue-600">
           {eyebrow}
