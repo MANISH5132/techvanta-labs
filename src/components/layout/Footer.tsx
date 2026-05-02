@@ -303,7 +303,54 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="hidden md:block">
+        <div className="hidden md:block xl:hidden">
+          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+            <div>
+              <p className="text-3xl font-semibold tracking-[-0.05em] text-slate-950 sm:text-4xl">
+                {site.companyInfo.name}
+              </p>
+              <p className="mt-5 max-w-xl text-[15px] leading-7 text-slate-600 sm:text-[16px] sm:leading-8">
+                {site.footer.tagline} From planning and building to designing, developing, and launching, we offer comprehensive services to meet your unique needs.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                {socialLinks.map(({ label, href, icon: Icon }) => (
+                  <Link
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-blue-100 bg-white text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </Link>
+                ))}
+              </div>
+
+              <div className="mt-8 rounded-[1.5rem] border border-blue-100 bg-white/70 p-4 shadow-sm backdrop-blur-sm">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-blue-700">
+                  Contact
+                </p>
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+              {footerColumns.map((column) => (
+                <FooterColumn key={column.title} title={column.title} links={column.links} />
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-10 border-t border-blue-100 pt-5">
+            <p className="text-center text-sm text-slate-600">{site.footer.copyright}</p>
+          </div>
+        </div>
+
+        <div className="hidden xl:block">
           <div className="grid gap-12 lg:grid-cols-2 xl:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr] xl:items-start">
             <div>
               <p className="text-4xl font-light tracking-[-0.05em] text-slate-950 sm:text-5xl">
@@ -319,7 +366,7 @@ export function Footer() {
 
               <div className="mt-8 flex flex-wrap gap-4">
                 {socialLinks.map(({ label, href, icon: Icon }) => (
-                <Link
+                  <Link
                     key={label}
                     href={href}
                     aria-label={label}
