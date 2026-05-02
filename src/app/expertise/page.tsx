@@ -114,7 +114,7 @@ export default function ExpertisePage() {
     <div className="bg-white text-slate-950">
       <ExpertiseSlider />
 
-      <section className="bg-white pt-0 pb-6 sm:pt-12 sm:pb-14 lg:py-16">
+      <section className="bg-white pt-0 pb-6 sm:pt-8 sm:pb-10 lg:py-16">
         <Container>
           <div className="max-w-4xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
@@ -150,7 +150,7 @@ export default function ExpertisePage() {
         </Container>
       </section>
 
-      <section className="bg-white py-6 sm:py-14 lg:py-16">
+      <section className="bg-white py-6 sm:py-10 lg:py-16">
         <Container>
           <div className="max-w-4xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">

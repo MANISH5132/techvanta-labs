@@ -115,7 +115,7 @@ export default function WhyChooseUsPage() {
     <div className="bg-white text-slate-950">
       <WhyChooseUsSlider />
 
-      <section className="bg-white pt-0 pb-8 sm:pt-12 sm:pb-14 lg:py-16">
+      <section className="bg-white pt-0 pb-8 sm:pt-8 sm:pb-10 lg:py-16">
         <Container>
           <SectionHeading
             eyebrow={site.whyChooseUsPage.eyebrow}

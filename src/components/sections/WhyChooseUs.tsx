@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 
 export function WhyChooseUs() {
   return (
-    <section className="bg-white py-6 sm:py-14 lg:py-16">
+    <section className="bg-white py-6 sm:py-10 lg:py-16">
       <Container>
         <SectionHeading
           eyebrow={site.home.whyChooseUsPreview.eyebrow}

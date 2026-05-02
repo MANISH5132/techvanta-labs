@@ -186,7 +186,7 @@ function InfoPanel({
 export default function ContactPage() {
   return (
     <div className="bg-white text-slate-950">
-      <section className="bg-white py-6 sm:py-14 lg:py-16">
+      <section className="bg-white py-6 sm:py-10 lg:py-16">
         <Container>
           <SectionHeading
             eyebrow="Contact"
