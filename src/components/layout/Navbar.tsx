@@ -177,42 +177,56 @@ export function Navbar() {
           isOpen ? "block" : "hidden"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-2 px-4 py-5 sm:px-6 md:px-8 lg:px-12 landscape:max-h-[calc(100svh-60px)] landscape:overflow-y-auto landscape:py-3 landscape:gap-1">
-          {site.navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
-              aria-current={pathname === link.href ? "page" : undefined}
-              className={`group flex w-full max-w-sm items-center justify-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 landscape:py-2 landscape:text-[13px] ${
-                pathname === link.href ? "bg-blue-50 text-blue-700" : "text-slate-700 hover:bg-blue-50 hover:text-blue-700"
-              }`}
-            >
-              <NavIcon
-                label={link.label}
-                className="h-4 w-4 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110"
-              />
-              <span className="inline-block whitespace-nowrap transition-transform duration-300 group-hover:-rotate-2 group-hover:translate-x-0.5">
-                {link.label}
-              </span>
-            </Link>
-          ))}
-          <Link
-            href="/contact"
-            onClick={() => setIsOpen(false)}
-            className="mt-2 inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 landscape:mt-1 landscape:py-2.5"
-          >
-            Get Started
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
-              <path
-                d="M4 10h9m0 0-4-4m4 4-4 4"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 md:px-8 lg:px-12">
+          <div className="rounded-[1.5rem] border border-slate-200 bg-white/95 p-3 shadow-[0_16px_40px_rgba(15,23,42,0.08)] backdrop-blur-sm sm:p-4 md:p-5">
+            <div className="grid gap-2 sm:gap-3 md:grid-cols-2 lg:grid-cols-3 landscape:max-h-[calc(100svh-72px)] landscape:overflow-y-auto">
+              {site.navLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className={`group flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 landscape:py-2.5 landscape:text-[13px] ${
+                    pathname === link.href
+                      ? "border-blue-200 bg-blue-50 text-blue-700 shadow-sm"
+                      : "border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-100 hover:bg-blue-50 hover:text-blue-700"
+                  }`}
+                >
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-colors duration-300 ${
+                      pathname === link.href
+                        ? "border-blue-200 bg-white text-blue-700"
+                        : "border-transparent bg-white text-slate-500 group-hover:border-blue-100 group-hover:text-blue-700"
+                    }`}
+                  >
+                    <NavIcon
+                      label={link.label}
+                      className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
+                    />
+                  </span>
+                  <span className="inline-block whitespace-nowrap transition-transform duration-300 group-hover:translate-x-0.5">
+                    {link.label}
+                  </span>
+                </Link>
+              ))}
+              <Link
+                href="/contact"
+                onClick={() => setIsOpen(false)}
+                className="mt-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 md:col-span-2 lg:col-span-3"
+              >
+                Get Started
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
+                  <path
+                    d="M4 10h9m0 0-4-4m4 4-4 4"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </header>
