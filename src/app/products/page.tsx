@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { ProductsSlider } from "@/components/products/ProductsSlider";
 import { Container } from "@/components/ui/Container";
@@ -83,6 +84,81 @@ function CommitmentIcon({ kind }: { kind: string }) {
   }
 }
 
+function SpotlightCard({
+  product,
+  index,
+}: {
+  product: (typeof site.productsPage.items)[number];
+  index: number;
+}) {
+  const isDark = index === 1;
+
+  return (
+    <article
+      className={`group relative flex min-h-[360px] w-[82vw] max-w-[330px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[1.6rem] border p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)] md:hidden ${
+        isDark
+          ? "border-slate-200 bg-slate-950 text-white hover:border-blue-400 hover:shadow-[0_24px_60px_rgba(37,99,235,0.22)]"
+          : "border-blue-100 bg-white hover:border-blue-200"
+      }`}
+    >
+      <div
+        className={`absolute inset-0 ${
+          isDark
+            ? "bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.16),transparent_38%),linear-gradient(180deg,rgba(8,15,35,0.02),rgba(8,15,35,0.1))]"
+            : "bg-[radial-gradient(circle_at_top_left,rgba(96,165,250,0.14),transparent_38%),linear-gradient(180deg,rgba(255,255,255,0.32),rgba(255,255,255,0))]"
+        }`}
+      />
+
+      <div className="relative flex h-full flex-col">
+        <div>
+          <div
+            className={`inline-flex rounded-2xl p-3 ring-1 ring-inset transition-all duration-300 ${
+              isDark
+                ? "mobile-card-icon bg-white/10 text-slate-200 ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-500 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.14)]"
+                : "mobile-card-icon bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
+            }`}
+          >
+            <ProductIcon kind={product.icon} />
+          </div>
+      <h3 className={`mt-4 text-2xl font-semibold tracking-tight ${isDark ? "text-white" : "text-slate-950"}`}>
+        {product.title}
+      </h3>
+      <p className={`mt-3 text-sm leading-7 ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+        {product.description}
+      </p>
+      <p className={`mt-4 text-sm leading-7 ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+        {product.summary}
+      </p>
+      <ul className="mt-5 space-y-3">
+        {product.features.slice(0, 3).map((feature) => (
+          <li
+                key={feature}
+                className={`flex items-start gap-3 text-sm leading-6 ${isDark ? "text-slate-300" : "text-slate-600"}`}
+              >
+                <span
+                  className={`mt-2 h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
+                    isDark ? "bg-blue-300 group-hover:bg-white" : "bg-blue-600 group-hover:bg-blue-500"
+                  }`}
+                />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <Link
+          href="/products"
+          className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold transition-transform duration-300 group-hover:translate-x-1 ${
+            isDark ? "text-blue-300" : "text-blue-700"
+          }`}
+        >
+          View Product <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </article>
+  );
+}
+
 export const metadata: Metadata = {
   title: "Products | TechVanta Labs",
   description: "Product spotlight for MeDio, FinEdge, and Civica Core by TechVanta Labs.",
@@ -104,7 +180,26 @@ export default function ProductsPage() {
             {site.productsPage.intro}
           </p>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-8 md:hidden">
+            <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pr-1">
+              {site.productsPage.items.map((product, index) => (
+                <SpotlightCard key={product.title} product={product} index={index} />
+              ))}
+            </div>
+
+            <div className="mt-4 flex items-center justify-between px-1">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">
+                Swipe to browse
+              </p>
+              <div className="flex gap-1.5">
+                {site.productsPage.items.map((product) => (
+                  <span key={product.title} className="h-1.5 w-6 rounded-full bg-slate-200" />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
             {site.productsPage.items.map((product, index) => (
               <article
                 key={product.title}
@@ -128,6 +223,12 @@ export default function ProductsPage() {
                 </h3>
                 <p className={`mt-3 text-sm leading-7 ${index === 1 ? "text-slate-300" : "text-slate-600"}`}>
                   {product.description}
+                </p>
+                <p className={`mt-4 text-sm leading-7 ${index === 1 ? "text-slate-300" : "text-slate-600"}`}>
+                  {product.summary}
+                </p>
+                <p className={`mt-4 text-sm leading-7 ${index === 1 ? "text-slate-300" : "text-slate-600"}`}>
+                  {product.spotlight}
                 </p>
                 <ul className="mt-5 space-y-3">
                   {product.features.slice(0, 3).map((feature) => (

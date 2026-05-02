@@ -228,6 +228,10 @@ export const site = {
         title: "MeDio",
         description:
           "Medicine inventory monitoring for pharmacies and medicine stores.",
+        summary:
+          "With MeDio, inventory control becomes streamlined and less error-prone, enabling better business oversight and decision-making.",
+        spotlight:
+          "Efficient stock tracking, sale processing, returns, receipts, and reporting stay connected in one workflow.",
         features: [
           "Efficient drug stock management",
           "Customer billing and balance tracking",
@@ -240,6 +244,10 @@ export const site = {
         title: "FinEdge",
         description:
           "A unified lead management platform for financial services teams.",
+        summary:
+          "This CRM system strengthens operational efficiency, customer engagement, and reliable lead lifecycle management.",
+        spotlight:
+          "Lead intake, assignment, follow-ups, quick search, reporting, and audit trails work together in one platform.",
         features: [
           "Centralized lead intake with complete client and product details",
           "Automated lead assignment based on expertise and rules",
@@ -252,6 +260,10 @@ export const site = {
         title: "Civica Core",
         description:
           "An integrated ERP system for government and public-sector operations.",
+        summary:
+          "This ERP system is designed to modernize governance, strengthen accountability, and deliver efficient, transparent public administration.",
+        spotlight:
+          "HR, Finance, Procurement, Legal, File Tracking, RTI, dashboards, and reporting are unified for day-to-day control.",
         features: [
           "Centralized management of HR, Finance, Procurement, Legal, and File Tracking",
           "Automated workflows with role-based access, audit trails, and secure data handling",
