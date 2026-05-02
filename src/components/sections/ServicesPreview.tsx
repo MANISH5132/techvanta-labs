@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 
 export function ServicesPreview() {
   return (
-    <section id="services" className="bg-white py-6 sm:py-10 lg:py-16">
+    <section id="services" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
       <Container>
         <SectionHeading
           eyebrow={site.home.servicesPreview.eyebrow}

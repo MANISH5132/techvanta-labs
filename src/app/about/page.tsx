@@ -156,7 +156,7 @@ export default function AboutPage() {
       <AboutSlider />
 
       <div className="bg-white text-slate-950">
-        <section className="bg-white pt-0 pb-6 sm:pt-8 sm:pb-10 lg:py-16">
+        <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-16">
           <Container>
             <div className="max-w-5xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
@@ -193,7 +193,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="bg-white py-6 sm:py-10 lg:py-16">
+        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
           <Container>
             <div className="grid gap-6 lg:grid-cols-2">
               <article className="group rounded-[2rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(37,99,235,0.12)]">
@@ -225,7 +225,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="bg-white py-6 sm:py-10 lg:py-16">
+        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
           <Container>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
@@ -258,7 +258,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="bg-white py-6 sm:py-10 lg:py-16">
+        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
           <Container>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">Values</p>
@@ -287,7 +287,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="bg-white py-6 sm:py-10 lg:py-16">
+        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
           <Container>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">

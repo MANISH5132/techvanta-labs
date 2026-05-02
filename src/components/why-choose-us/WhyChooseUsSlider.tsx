@@ -75,7 +75,7 @@ export function WhyChooseUsSlider() {
 
   return (
     <section className="bg-white text-slate-950">
-      <section className="relative overflow-hidden bg-white pt-2 pb-4 sm:pt-8 sm:pb-16 lg:pt-4 lg:pb-20">
+      <section className="relative overflow-hidden bg-white pt-2 pb-4 sm:pt-6 sm:pb-10 lg:pt-4 lg:pb-20">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -left-20 top-8 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl animate-blob" />
           <div className="absolute right-0 top-16 h-72 w-72 rounded-full bg-cyan-300/15 blur-3xl animate-blob [animation-delay:-4s]" />
