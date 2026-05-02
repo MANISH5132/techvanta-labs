@@ -304,16 +304,16 @@ export function Footer() {
         </div>
 
         <div className="hidden md:block xl:hidden">
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+          <div className="grid gap-8 md:grid-cols-[0.95fr_1.05fr] md:items-start">
             <div>
-              <p className="text-3xl font-semibold tracking-[-0.05em] text-slate-950 sm:text-4xl">
+              <p className="text-2xl font-semibold tracking-[-0.05em] text-slate-950 sm:text-3xl">
                 {site.companyInfo.name}
               </p>
-              <p className="mt-5 max-w-xl text-[15px] leading-7 text-slate-600 sm:text-[16px] sm:leading-8">
+              <p className="mt-4 max-w-lg text-[14px] leading-7 text-slate-600 sm:text-[15px] sm:leading-7">
                 {site.footer.tagline} From planning and building to designing, developing, and launching, we offer comprehensive services to meet your unique needs.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-2.5">
                 {socialLinks.map(({ label, href, icon: Icon }) => (
                   <Link
                     key={label}
@@ -321,32 +321,32 @@ export function Footer() {
                     aria-label={label}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-blue-100 bg-white text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-blue-100 bg-white text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
                   >
-                    <Icon className="h-5 w-5" />
+                    <Icon className="h-4 w-4" />
                   </Link>
                 ))}
               </div>
 
-              <div className="mt-8 rounded-[1.5rem] border border-blue-100 bg-white/70 p-4 shadow-sm backdrop-blur-sm">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-blue-700">
+              <div className="mt-6 rounded-[1.5rem] border border-blue-100 bg-white/70 p-4 shadow-sm backdrop-blur-sm">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-700">
                   Contact
                 </p>
-                <p className="mt-3 text-sm leading-7 text-slate-600">
+                <p className="mt-2.5 text-sm leading-6 text-slate-600">
                   TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.
                 </p>
               </div>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
               {footerColumns.map((column) => (
                 <FooterColumn key={column.title} title={column.title} links={column.links} />
               ))}
             </div>
           </div>
 
-          <div className="mt-10 border-t border-blue-100 pt-5">
-            <p className="text-center text-sm text-slate-600">{site.footer.copyright}</p>
+          <div className="mt-8 border-t border-blue-100 pt-4">
+            <p className="text-center text-xs text-slate-500 sm:text-sm">{site.footer.copyright}</p>
           </div>
         </div>
 
