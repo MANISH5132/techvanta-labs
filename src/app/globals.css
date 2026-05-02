@@ -93,7 +93,7 @@ body {
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   .mobile-card-icon {
     background: #2563eb !important;
     border-color: #2563eb !important;
