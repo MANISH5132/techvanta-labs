@@ -86,12 +86,10 @@ function CommitmentIcon({ kind }: { kind: string }) {
 
 function SpotlightCard({
   product,
-  index,
 }: {
   product: (typeof site.productsPage.items)[number];
-  index: number;
 }) {
-  const isDark = index === 1;
+  const isDark = product.title === "FinEdge";
 
   return (
     <article
@@ -185,8 +183,8 @@ export default function ProductsPage() {
 
           <div className="mt-8 md:hidden">
             <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pr-1">
-              {site.productsPage.items.map((product, index) => (
-                <SpotlightCard key={product.title} product={product} index={index} />
+              {site.productsPage.items.map((product) => (
+                <SpotlightCard key={product.title} product={product} />
               ))}
             </div>
 
@@ -203,57 +201,57 @@ export default function ProductsPage() {
           </div>
 
           <div className={`mt-8 hidden gap-5 md:grid md:grid-cols-2 ${spotlightGridCols}`}>
-            {products.map((product, index) => (
-              <article
-                key={product.title}
-                className={`group rounded-[1.6rem] border p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)] ${
-                  product.title === "FinEdge"
-                    ? "border-slate-200 bg-slate-950 text-white hover:border-blue-400 hover:shadow-[0_24px_60px_rgba(37,99,235,0.22)]"
-                    : "border-blue-100 bg-white hover:border-blue-200"
-                }`}
-              >
-                <div
-                  className={`inline-flex rounded-2xl p-3 ring-1 ring-inset transition-all duration-300 ${
-                    product.title === "FinEdge"
-                    ? "mobile-card-icon bg-white/10 text-slate-200 ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-500 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.14)]"
-                    : "mobile-card-icon bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
+            {products.map((product) => {
+              const isDark = product.title === "FinEdge";
+
+              return (
+                <article
+                  key={product.title}
+                  className={`group rounded-[1.6rem] border p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)] ${
+                    isDark
+                      ? "border-slate-200 bg-slate-950 text-white hover:border-blue-400 hover:shadow-[0_24px_60px_rgba(37,99,235,0.22)]"
+                      : "border-blue-100 bg-white hover:border-blue-200"
                   }`}
                 >
-                  <ProductIcon kind={product.icon} />
-                </div>
-                <h3 className={`mt-4 text-2xl font-semibold tracking-tight ${index === 1 ? "text-white" : "text-slate-950"}`}>
-                  {product.title}
-                </h3>
-                <p className={`mt-3 text-sm leading-7 ${index === 1 ? "text-slate-300" : "text-slate-600"}`}>
-                  {product.description}
-                </p>
-                <p className={`mt-4 text-sm leading-7 ${index === 1 ? "text-slate-300" : "text-slate-600"}`}>
-                  {product.summary}
-                </p>
-                <p className={`mt-4 text-sm leading-7 ${index === 1 ? "text-slate-300" : "text-slate-600"}`}>
-                  {product.spotlight}
-                </p>
-                <ul className="mt-5 space-y-3">
-                  {product.features.slice(0, 3).map((feature) => (
-                    <li
-                      key={feature}
-                      className={`flex items-start gap-3 text-sm leading-6 ${
-                        index === 1 ? "text-slate-300" : "text-slate-600"
-                      }`}
-                    >
-                      <span
-                        className={`mt-2 h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
-                          index === 1
-                            ? "bg-blue-300 group-hover:bg-white"
-                            : "bg-blue-600 group-hover:bg-blue-500"
-                        }`}
-                      />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+                  <div
+                    className={`inline-flex rounded-2xl p-3 ring-1 ring-inset transition-all duration-300 ${
+                      isDark
+                        ? "mobile-card-icon bg-white/10 text-slate-200 ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-500 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.14)]"
+                        : "mobile-card-icon bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
+                    }`}
+                  >
+                    <ProductIcon kind={product.icon} />
+                  </div>
+                  <h3 className={`mt-4 text-2xl font-semibold tracking-tight ${isDark ? "text-white" : "text-slate-950"}`}>
+                    {product.title}
+                  </h3>
+                  <p className={`mt-3 text-sm leading-7 ${isDark ? "text-slate-200" : "text-slate-600"}`}>
+                    {product.description}
+                  </p>
+                  <p className={`mt-4 text-sm leading-7 ${isDark ? "text-slate-200" : "text-slate-600"}`}>
+                    {product.summary}
+                  </p>
+                  <p className={`mt-4 text-sm leading-7 ${isDark ? "text-slate-200" : "text-slate-600"}`}>
+                    {product.spotlight}
+                  </p>
+                  <ul className="mt-5 space-y-3">
+                    {product.features.slice(0, 3).map((feature) => (
+                      <li
+                        key={feature}
+                        className={`flex items-start gap-3 text-sm leading-6 ${isDark ? "text-slate-200" : "text-slate-600"}`}
+                      >
+                        <span
+                          className={`mt-2 h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
+                            isDark ? "bg-blue-300 group-hover:bg-white" : "bg-blue-600 group-hover:bg-blue-500"
+                          }`}
+                        />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
           </div>
         </Container>
       </section>
