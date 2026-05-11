@@ -101,6 +101,7 @@ export const site = {
       description:
         "Our product work focuses on operational clarity, adoption, and measurable business value.",
       items: [
+        { title: "MyMeet", description: "Video meetings with smart attendance tracking." },
         { title: "FinEdge", description: "Lead management for financial teams." },
         { title: "Civica Core", description: "ERP concepts for public-sector operations." },
       ],
@@ -222,6 +223,22 @@ export const site = {
     intro:
       "Each product is shaped around a real operational use case so businesses can work with more clarity, control, and efficiency.",
     items: [
+      {
+        icon: "Video",
+        title: "MyMeet",
+        description:
+          "Video meetings with smart attendance tracking for teams and educators.",
+        summary:
+          "Host HD video meetings, stream live, and track attendance automatically from a clean admin dashboard.",
+        spotlight:
+          "Built for organizations that need reliable meetings, easy joining, and exportable attendance reports.",
+        features: [
+          "HD video meetings with LiveKit/WebRTC",
+          "Smart attendance tracking (join/leave, duration)",
+          "Live streaming and in-meeting chat",
+          "Exportable attendance reports",
+        ],
+      },
       {
         icon: "Finance",
         title: "FinEdge",

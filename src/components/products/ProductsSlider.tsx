@@ -22,6 +22,15 @@ type Slide = {
 
 const slides: Slide[] = [
   {
+    label: "MyMeet",
+    heading: "Video Meetings with Smart Attendance",
+    rightTitle: "MyMeet for Teams and Educators",
+    description:
+      "Host HD video meetings, stream live, and track attendance automatically in one platform.",
+    image: sliderImages.products.mymeet,
+    imageAlt: "Online video meeting with participants and a shared screen",
+  },
+  {
     label: "FinEdge",
     heading: "Financial Services Lead Management",
     rightTitle: "FinEdge for Lead Follow-Up and Oversight",

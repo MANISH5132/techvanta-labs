@@ -155,6 +155,14 @@ const services: Service[] = [
 
 const products: Product[] = [
   {
+    title: "MyMeet",
+    description: "Video meetings with smart attendance tracking and exports.",
+    badge: "Meetings",
+    accent: "indigo",
+    image: "/products/mymeet.svg",
+    imageAlt: "Video meeting product illustration",
+  },
+  {
     title: "FinEdge",
     description: "Lead management flows designed for financial growth teams.",
     badge: "Finance",

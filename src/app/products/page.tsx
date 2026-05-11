@@ -10,6 +10,18 @@ function ProductIcon({ kind }: { kind: string }) {
   const common = "h-6 w-6 transition-all duration-300";
 
   switch (kind) {
+    case "Video":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <rect x="4.5" y="7" width="11" height="10" rx="2.2" stroke="currentColor" strokeWidth="1.8" />
+          <path
+            d="M15.5 10l4-2v8l-4-2v-4Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
     case "Medicine":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
