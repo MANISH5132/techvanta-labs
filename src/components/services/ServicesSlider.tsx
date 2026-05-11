@@ -175,7 +175,7 @@ export function ServicesSlider() {
                     fill
                     priority
                     sizes="(min-width: 1024px) 42vw, 100vw"
-                    className="object-cover"
+                    className="object-contain p-4"
                   />
                 </div>
               </div>
