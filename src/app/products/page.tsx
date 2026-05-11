@@ -154,16 +154,20 @@ function SpotlightCard({
               </li>
             ))}
           </ul>
-        </div>
 
-        <Link
-          href="/products"
-          className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold transition-transform duration-300 group-hover:translate-x-1 ${
-            isDark ? "text-blue-300" : "text-blue-700"
-          }`}
-        >
-          View Product <span aria-hidden="true">→</span>
-        </Link>
+          {"href" in product && typeof product.href === "string" ? (
+            <Link
+              href={product.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold transition-transform duration-300 group-hover:translate-x-1 ${
+                isDark ? "text-blue-300" : "text-blue-700"
+              }`}
+            >
+              Visit Website <span aria-hidden="true">→</span>
+            </Link>
+          ) : null}
+        </div>
       </div>
     </article>
   );
@@ -243,11 +247,11 @@ export default function ProductsPage() {
                   <p className={`mt-4 text-sm leading-7 ${isDark ? "text-slate-200" : "text-slate-600"}`}>
                     {product.summary}
                   </p>
-                  <p className={`mt-4 text-sm leading-7 ${isDark ? "text-slate-200" : "text-slate-600"}`}>
-                    {product.spotlight}
-                  </p>
-                  <ul className="mt-5 space-y-3">
-                    {product.features.slice(0, 3).map((feature) => (
+                <p className={`mt-4 text-sm leading-7 ${isDark ? "text-slate-200" : "text-slate-600"}`}>
+                  {product.spotlight}
+                </p>
+                <ul className="mt-5 space-y-3">
+                  {product.features.slice(0, 3).map((feature) => (
                       <li
                         key={feature}
                         className={`flex items-start gap-3 text-sm leading-6 ${isDark ? "text-slate-200" : "text-slate-600"}`}
@@ -257,12 +261,25 @@ export default function ProductsPage() {
                             isDark ? "bg-blue-300 group-hover:bg-white" : "bg-blue-600 group-hover:bg-blue-500"
                           }`}
                         />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              );
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {"href" in product && typeof product.href === "string" ? (
+                  <Link
+                    href={product.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold transition-transform duration-300 group-hover:translate-x-1 ${
+                      isDark ? "text-blue-300" : "text-blue-700"
+                    }`}
+                  >
+                    Visit Website <span aria-hidden="true">→</span>
+                  </Link>
+                ) : null}
+              </article>
+            );
             })}
           </div>
         </Container>

@@ -228,6 +228,7 @@ export const site = {
         title: "MyMeet",
         description:
           "Video meetings with smart attendance tracking for teams and educators.",
+        href: "https://mymeet.techvantalabs.com",
         summary:
           "Host HD video meetings, stream live, and track attendance automatically from a clean admin dashboard.",
         spotlight:
