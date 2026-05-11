@@ -22,6 +22,35 @@ function ProductIcon({ kind }: { kind: string }) {
           />
         </svg>
       );
+    case "Helpdesk":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path
+            d="M6.5 13.5v-2.2a5.5 5.5 0 0 1 11 0v2.2"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M6.5 13.5a2 2 0 0 0-2 2v.3a2 2 0 0 0 2 2h1v-6.3h-1Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M17.5 13.5h-1V20h1a2 2 0 0 0 2-2v-.5a2 2 0 0 0-2-2Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M10 20h3.8a2.2 2.2 0 0 0 2.2-2.2V16"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
     case "Medicine":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">

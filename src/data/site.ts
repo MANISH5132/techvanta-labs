@@ -102,6 +102,7 @@ export const site = {
         "Our product work focuses on operational clarity, adoption, and measurable business value.",
       items: [
         { title: "MyMeet", description: "Video meetings with smart attendance tracking." },
+        { title: "TicketDesk24", description: "AI-powered helpdesk and ticket management for modern teams." },
         { title: "FinEdge", description: "Lead management for financial teams." },
         { title: "Civica Core", description: "ERP concepts for public-sector operations." },
       ],
@@ -238,6 +239,23 @@ export const site = {
           "Smart attendance tracking (join/leave, duration)",
           "Live streaming and in-meeting chat",
           "Exportable attendance reports",
+        ],
+      },
+      {
+        icon: "Helpdesk",
+        title: "TicketDesk24",
+        description:
+          "AI-powered helpdesk and ticket management SaaS for IT support and operations teams.",
+        href: "https://ticketdesk24.com/about",
+        summary:
+          "Streamline support operations with smart automation, SLA management, and team collaboration in one platform.",
+        spotlight:
+          "Built for teams that need structure at scale: email-to-ticket, Kanban workflows, analytics dashboards, and secure access controls.",
+        features: [
+          "AI-powered ticketing (BYOK) with summaries and auto-categorization",
+          "SLA tracking with escalations",
+          "Kanban board workflow and team collaboration",
+          "Multi-tenant workspaces with RBAC and audit-ready logs",
         ],
       },
       {

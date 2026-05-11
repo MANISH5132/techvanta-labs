@@ -163,6 +163,14 @@ const products: Product[] = [
     imageAlt: "Video meeting product illustration",
   },
   {
+    title: "TicketDesk24",
+    description: "AI-powered helpdesk and ticket management for support teams.",
+    badge: "Helpdesk",
+    accent: "cyan",
+    image: "/products/ticketdesk24.svg",
+    imageAlt: "Helpdesk ticketing product illustration",
+  },
+  {
     title: "FinEdge",
     description: "Lead management flows designed for financial growth teams.",
     badge: "Finance",

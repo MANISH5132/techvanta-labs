@@ -31,6 +31,15 @@ const slides: Slide[] = [
     imageAlt: "Online video meeting with participants and a shared screen",
   },
   {
+    label: "TicketDesk24",
+    heading: "AI-Powered Helpdesk & Ticketing",
+    rightTitle: "TicketDesk24 for Support Operations",
+    description:
+      "A modern helpdesk platform with SLAs, automation, and dashboards for faster resolution.",
+    image: sliderImages.products.ticketDesk24,
+    imageAlt: "Support team using a helpdesk dashboard and customer messages",
+  },
+  {
     label: "FinEdge",
     heading: "Financial Services Lead Management",
     rightTitle: "FinEdge for Lead Follow-Up and Oversight",
