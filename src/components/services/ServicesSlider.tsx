@@ -28,8 +28,8 @@ const slides: Slide[] = [
     rightTitle: "Services Built for Growth",
     description:
       "Custom software, websites, apps, branding, and marketing tailored to real business goals.",
-    image: sliderImages.services.overview,
-    imageAlt: "Team reviewing service strategy and analytics on a large screen",
+    image: sliderImages.home.strategy,
+    imageAlt: "Team collaborating on a services roadmap with laptops and notes",
     imageClassName: "object-cover object-right",
   },
   {
