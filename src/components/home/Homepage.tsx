@@ -272,30 +272,6 @@ const proofs: Proof[] = [
   },
 ];
 
-const clients = [
-  {
-    name: "Selco Lifts",
-    site: "selcolift.com",
-    href: "https://selcolift.com/",
-    logo: "/client-logos/selco-logo.webp",
-    alt: "Selco Lifts logo",
-  },
-  {
-    name: "ARAQ",
-    site: "araq.techvantalabs.com",
-    href: "https://araq.techvantalabs.com/",
-    logo: "/client-logos/araq-logo-black.png",
-    alt: "ARAQ logo",
-  },
-  {
-    name: "Dainik Bhaskar Genius Hunt",
-    site: "dblms.techvantalabs.com",
-    href: "https://dblms.techvantalabs.com/",
-    logo: "/client-logos/genius-hunt.jpeg",
-    alt: "Genius Hunt 2026 Season 2 logo",
-  },
-];
-
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
     <div
@@ -1006,42 +982,6 @@ export function Homepage() {
                   <h3 className="mt-5 text-lg font-semibold tracking-tight text-slate-950">{proof.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{proof.description}</p>
                 </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
-        <div className={shell}>
-          <Reveal>
-            <SectionLabel
-              eyebrow="Our Clients"
-              title="Trusted by brands that value clean execution."
-              description="Live client work, delivered with care and built to last."
-            />
-          </Reveal>
-
-          <div className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 xl:grid-cols-3">
-            {clients.map((client, index) => (
-              <Reveal key={client.name} delay={index * 80}>
-                <a
-                  href={client.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label={`Visit ${client.name} website`}
-                  className="group block rounded-[28px] transition-all duration-300 hover:-translate-y-1"
-                >
-                  <div className="flex min-h-[128px] items-center justify-center rounded-[22px] border border-blue-100 bg-white p-4 transition-colors duration-300 group-hover:border-blue-200 group-hover:bg-white sm:min-h-[180px] sm:p-5">
-                    <Image
-                      src={client.logo}
-                      alt={client.alt}
-                      width={360}
-                      height={160}
-                      className="max-h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-24"
-                    />
-                  </div>
-                </a>
               </Reveal>
             ))}
           </div>
