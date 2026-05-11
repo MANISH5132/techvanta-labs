@@ -257,6 +257,8 @@ function FooterAccordion({
 }
 
 export function Footer() {
+  const copyright = `© ${new Date().getFullYear()} TechVanta Labs Pvt Ltd. All Rights Reserved`;
+
   return (
     <footer
       id="contact"
@@ -296,7 +298,7 @@ export function Footer() {
           </div>
 
           <div className="mt-8 border-t border-blue-100 pt-5 text-center text-sm text-slate-600">
-            <p>{site.footer.copyright}</p>
+            <p>{copyright}</p>
             <p className="mt-2">
               TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.
             </p>
@@ -346,7 +348,7 @@ export function Footer() {
           </div>
 
           <div className="mt-8 border-t border-blue-100 pt-4">
-            <p className="text-center text-xs text-slate-500 sm:text-sm">{site.footer.copyright}</p>
+            <p className="text-center text-xs text-slate-500 sm:text-sm">{copyright}</p>
           </div>
         </div>
 
@@ -387,7 +389,7 @@ export function Footer() {
 
           <div className="mt-12 border-t border-blue-100 pt-6 sm:mt-14">
             <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
-              <p className="text-sm text-slate-600">{site.footer.copyright}</p>
+              <p className="text-sm text-slate-600">{copyright}</p>
               <p className="text-sm text-slate-600">
                 TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.
               </p>
