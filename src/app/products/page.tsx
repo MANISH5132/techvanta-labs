@@ -209,7 +209,7 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
   const products = site.productsPage.items;
-  const spotlightGridCols = products.length > 2 ? "xl:grid-cols-3" : "xl:grid-cols-2";
+  const spotlightGridCols = products.length === 4 ? "xl:grid-cols-2" : products.length > 2 ? "xl:grid-cols-3" : "xl:grid-cols-2";
 
   return (
     <div className="bg-white text-slate-950">

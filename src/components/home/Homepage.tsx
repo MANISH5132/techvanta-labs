@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { MobileSliderCard } from "@/components/ui/MobileSliderCard";
 import { site } from "@/data/site";
@@ -584,6 +584,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
 export function Homepage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeAboutIndex, setActiveAboutIndex] = useState(0);
+  const productsScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -614,6 +615,14 @@ export function Homepage() {
 
   const slide = heroSlides[activeIndex];
   const shell = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
+
+  const scrollProductsBy = (direction: "left" | "right") => {
+    const node = productsScrollRef.current;
+    if (!node) return;
+
+    const delta = Math.max(360, Math.floor(node.clientWidth * 0.9));
+    node.scrollBy({ left: direction === "left" ? -delta : delta, behavior: "smooth" });
+  };
 
   return (
     <div className="bg-white text-slate-950">
@@ -816,12 +825,36 @@ export function Homepage() {
             </Link>
           </div>
 
-          <div className="mt-8 hidden gap-8 md:grid md:grid-cols-2 lg:grid-cols-3">
-            {products.map((product, index) => (
-              <Reveal key={product.title} delay={index * 80}>
-                <ProductPreview product={product} />
-              </Reveal>
-            ))}
+          <div className="mt-8 hidden md:block">
+            <div className="relative">
+              <div
+                ref={productsScrollRef}
+                className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 pr-1"
+              >
+                {products.map((product, index) => (
+                  <Reveal key={product.title} delay={index * 80} className="w-[360px] shrink-0 snap-start">
+                    <ProductPreview product={product} />
+                  </Reveal>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                aria-label="Scroll products left"
+                onClick={() => scrollProductsBy("left")}
+                className="absolute left-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-blue-100 bg-white/90 text-slate-700 shadow-sm backdrop-blur transition-all duration-200 hover:border-blue-200 hover:text-blue-700 hover:shadow-md lg:inline-flex"
+              >
+                <span aria-hidden="true">←</span>
+              </button>
+              <button
+                type="button"
+                aria-label="Scroll products right"
+                onClick={() => scrollProductsBy("right")}
+                className="absolute right-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-blue-100 bg-white/90 text-slate-700 shadow-sm backdrop-blur transition-all duration-200 hover:border-blue-200 hover:text-blue-700 hover:shadow-md lg:inline-flex"
+              >
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
