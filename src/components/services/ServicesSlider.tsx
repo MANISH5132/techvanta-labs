@@ -18,6 +18,7 @@ type Slide = {
   description: string;
   image: string;
   imageAlt: string;
+  imageClassName?: string;
 };
 
 const slides: Slide[] = [
@@ -29,6 +30,7 @@ const slides: Slide[] = [
       "Custom software, websites, apps, branding, and marketing tailored to real business goals.",
     image: sliderImages.services.overview,
     imageAlt: "Team reviewing service strategy and analytics on a large screen",
+    imageClassName: "object-cover object-right",
   },
   {
     label: "Software",
@@ -37,6 +39,7 @@ const slides: Slide[] = [
     description: "Web and desktop software aligned with your workflows and operations.",
     image: sliderImages.services.software,
     imageAlt: "Developer building a custom software solution on a laptop",
+    imageClassName: "object-cover",
   },
   {
     label: "Web & Mobile",
@@ -46,6 +49,7 @@ const slides: Slide[] = [
       "Responsive websites and practical mobile apps built for daily use.",
     image: sliderImages.services.webMobile,
     imageAlt: "Team collaborating on a website and app interface design",
+    imageClassName: "object-cover",
   },
   {
     label: "Growth",
@@ -55,6 +59,7 @@ const slides: Slide[] = [
       "Graphic design, branding, and digital marketing that help attract leads.",
     image: sliderImages.services.growth,
     imageAlt: "Marketing team planning branding and digital growth campaigns",
+    imageClassName: "object-cover",
   },
 ];
 
@@ -71,6 +76,7 @@ export function ServicesSlider() {
 
   const safeIndex = activeIndex >= slides.length ? 0 : activeIndex;
   const slide = slides[safeIndex] ?? slides[0];
+  const slideImageClassName = slide.imageClassName ?? "object-cover";
   const shell = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 
   return (
@@ -175,7 +181,7 @@ export function ServicesSlider() {
                     fill
                     priority
                     sizes="(min-width: 1024px) 42vw, 100vw"
-                    className="object-contain p-4"
+                    className={slideImageClassName}
                   />
                 </div>
               </div>
