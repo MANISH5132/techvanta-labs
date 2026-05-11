@@ -161,10 +161,13 @@ function SpotlightCard({
 
 export const metadata: Metadata = {
   title: "Products | TechVanta Labs",
-  description: "Product spotlight for MeDio, FinEdge, and Civica Core by TechVanta Labs.",
+  description: "Product spotlight for FinEdge and Civica Core by TechVanta Labs.",
 };
 
 export default function ProductsPage() {
+  const products = site.productsPage.items;
+  const spotlightGridCols = products.length > 2 ? "xl:grid-cols-3" : "xl:grid-cols-2";
+
   return (
     <div className="bg-white text-slate-950">
       <ProductsSlider />
@@ -199,19 +202,19 @@ export default function ProductsPage() {
             </div>
           </div>
 
-          <div className="mt-8 hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
-            {site.productsPage.items.map((product, index) => (
+          <div className={`mt-8 hidden gap-5 md:grid md:grid-cols-2 ${spotlightGridCols}`}>
+            {products.map((product, index) => (
               <article
                 key={product.title}
                 className={`group rounded-[1.6rem] border p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)] ${
-                  index === 1
+                  product.title === "FinEdge"
                     ? "border-slate-200 bg-slate-950 text-white hover:border-blue-400 hover:shadow-[0_24px_60px_rgba(37,99,235,0.22)]"
                     : "border-blue-100 bg-white hover:border-blue-200"
                 }`}
               >
                 <div
                   className={`inline-flex rounded-2xl p-3 ring-1 ring-inset transition-all duration-300 ${
-                    index === 1
+                    product.title === "FinEdge"
                     ? "mobile-card-icon bg-white/10 text-slate-200 ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-500 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.14)]"
                     : "mobile-card-icon bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
                   }`}

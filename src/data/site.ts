@@ -101,7 +101,6 @@ export const site = {
       description:
         "Our product work focuses on operational clarity, adoption, and measurable business value.",
       items: [
-        { title: "MeDio", description: "Inventory monitoring for medicine stores." },
         { title: "FinEdge", description: "Lead management for financial teams." },
         { title: "Civica Core", description: "ERP concepts for public-sector operations." },
       ],
@@ -223,22 +222,6 @@ export const site = {
     intro:
       "Each product is shaped around a real operational use case so businesses can work with more clarity, control, and efficiency.",
     items: [
-      {
-        icon: "Medicine",
-        title: "MeDio",
-        description:
-          "Medicine inventory monitoring for pharmacies and medicine stores.",
-        summary:
-          "With MeDio, inventory control becomes streamlined and less error-prone, enabling better business oversight and decision-making.",
-        spotlight:
-          "Efficient stock tracking, sale processing, returns, receipts, and reporting stay connected in one workflow.",
-        features: [
-          "Efficient drug stock management",
-          "Customer billing and balance tracking",
-          "Sales returns and receipt generation",
-          "Daily and monthly sales reporting",
-        ],
-      },
       {
         icon: "Finance",
         title: "FinEdge",

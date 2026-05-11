@@ -22,15 +22,6 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    label: "MeDio",
-    heading: "Medicine Inventory Monitoring System",
-    rightTitle: "MeDio for Pharmacies and Medicine Stores",
-    description:
-      "MeDio streamlines inventory, billing, and reporting for daily pharmacy operations.",
-    image: sliderImages.products.medico,
-    imageAlt: "Pharmacy inventory shelves with a digital workflow on a laptop",
-  },
-  {
     label: "FinEdge",
     heading: "Financial Services Lead Management",
     rightTitle: "FinEdge for Lead Follow-Up and Oversight",

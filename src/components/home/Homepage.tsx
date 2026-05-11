@@ -155,14 +155,6 @@ const services: Service[] = [
 
 const products: Product[] = [
   {
-    title: "MeDio",
-    description: "Inventory control for medicine stores with fast visibility.",
-    badge: "Inventory",
-    accent: "blue",
-    image: "/products/medio.svg",
-    imageAlt: "Pharmacy shelves and inventory management environment",
-  },
-  {
     title: "FinEdge",
     description: "Lead management flows designed for financial growth teams.",
     badge: "Finance",
