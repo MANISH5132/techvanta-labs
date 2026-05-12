@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { site } from "@/data/site";
@@ -268,9 +269,19 @@ export function Footer() {
       <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 md:px-8 lg:px-12 lg:py-16">
         <div className="md:hidden">
           <div>
-            <p className="text-center text-2xl font-semibold tracking-[-0.04em] text-slate-950">
-              {site.companyInfo.name}
-            </p>
+            <div className="flex items-center justify-center gap-2">
+              <Image
+                src="/brand/techvanta-mark.svg"
+                alt=""
+                aria-hidden="true"
+                width={36}
+                height={36}
+                className="h-9 w-9 shrink-0"
+              />
+              <p className="text-center text-2xl font-semibold tracking-[-0.04em] text-slate-950">
+                {site.companyInfo.name}
+              </p>
+            </div>
             <p className="mt-3 text-center text-sm leading-6 text-slate-600">
               {site.footer.tagline}
             </p>
@@ -308,9 +319,19 @@ export function Footer() {
         <div className="hidden md:block xl:hidden">
           <div className="grid gap-8 md:grid-cols-[0.95fr_1.05fr] md:items-start">
             <div>
-              <p className="text-2xl font-semibold tracking-[-0.05em] text-slate-950 sm:text-3xl">
-                {site.companyInfo.name}
-              </p>
+              <div className="flex items-center gap-2">
+                <Image
+                  src="/brand/techvanta-mark.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 shrink-0"
+                />
+                <p className="text-2xl font-semibold tracking-[-0.05em] text-slate-950 sm:text-3xl">
+                  {site.companyInfo.name}
+                </p>
+              </div>
               <p className="mt-4 max-w-lg text-[14px] leading-7 text-slate-600 sm:text-[15px] sm:leading-7">
                 {site.footer.tagline} From planning and building to designing, developing, and launching, we offer comprehensive services to meet your unique needs.
               </p>
@@ -355,9 +376,19 @@ export function Footer() {
         <div className="hidden xl:block">
           <div className="grid gap-12 lg:grid-cols-2 xl:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr] xl:items-start">
             <div>
-              <p className="text-4xl font-light tracking-[-0.05em] text-slate-950 sm:text-5xl">
-                {site.companyInfo.name}
-              </p>
+              <div className="flex items-center gap-3">
+                <Image
+                  src="/brand/techvanta-mark.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width={48}
+                  height={48}
+                  className="h-11 w-11 shrink-0"
+                />
+                <p className="text-4xl font-light tracking-[-0.05em] text-slate-950 sm:text-5xl">
+                  {site.companyInfo.name}
+                </p>
+              </div>
               <p className="mt-6 max-w-md text-[16px] leading-8 text-slate-600">
                 {site.footer.tagline}
                 {" "}
