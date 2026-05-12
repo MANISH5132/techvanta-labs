@@ -546,6 +546,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
 
           <Link
             href={productHref}
+            scroll={false}
             className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
           >
             View Product <span aria-hidden="true">→</span>
@@ -586,6 +587,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
 
           <Link
             href={productHref}
+            scroll={false}
             className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
           >
             View Product <span aria-hidden="true">→</span>

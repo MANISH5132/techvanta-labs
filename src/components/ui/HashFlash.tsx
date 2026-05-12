@@ -9,7 +9,11 @@ function flashTarget(targetId: string, options?: { scroll?: boolean }) {
   if (!target) return;
 
   if (options?.scroll) {
-    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    // Next.js route transitions can apply their own scroll restoration.
+    // Delay slightly to ensure our scroll wins.
+    window.setTimeout(() => {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 50);
   }
 
   const article = target.querySelector("article");
