@@ -2,11 +2,15 @@
 
 import { useEffect } from "react";
 
-function flashTarget(targetId: string) {
+function flashTarget(targetId: string, options?: { scroll?: boolean }) {
   if (!targetId) return;
 
   const target = document.getElementById(targetId);
   if (!target) return;
+
+  if (options?.scroll) {
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 
   const article = target.querySelector("article");
   if (!article) return;
@@ -33,11 +37,11 @@ export function HashFlash() {
   return null;
 }
 
-export function TargetFlash({ targetId }: { targetId?: string }) {
+export function TargetFlash({ targetId, scroll }: { targetId?: string; scroll?: boolean }) {
   useEffect(() => {
     if (!targetId) return;
-    flashTarget(targetId);
-  }, [targetId]);
+    flashTarget(targetId, { scroll });
+  }, [targetId, scroll]);
 
   return null;
 }
