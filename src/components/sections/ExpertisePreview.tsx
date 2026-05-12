@@ -67,11 +67,11 @@ export function ExpertisePreview() {
           description={site.expertisePage.description}
         />
 
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 flex flex-wrap justify-center gap-5">
           {site.expertisePage.items.map((item) => (
             <article
               key={item.title}
-              className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)]"
+              className="group w-full max-w-[24rem] rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)] md:w-[calc(50%-0.625rem)] xl:w-[calc(33.333%-0.9rem)]"
             >
               <div className="mobile-card-icon inline-flex rounded-2xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors group-hover:bg-blue-100">
                 <ExpertiseIcon kind={item.icon} />

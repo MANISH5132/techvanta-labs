@@ -128,11 +128,11 @@ export default function ExpertisePage() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-5">
             {site.expertisePage.items.map((item) => (
               <article
                 key={item.title}
-                className="group rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)]"
+                className="group w-full max-w-[24rem] md:w-[calc(50%-0.625rem)] xl:w-[calc(33.333%-0.9rem)] rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)]"
               >
                 <div className="mobile-card-icon inline-flex rounded-2xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
                   <ExpertiseIcon kind={item.icon} />

@@ -987,9 +987,13 @@ export function Homepage() {
             />
           </Reveal>
 
-          <div className="mt-8 grid gap-6 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-6">
             {expertise.map((item, index) => (
-              <Reveal key={item.title} delay={index * 70}>
+              <Reveal
+                key={item.title}
+                delay={index * 70}
+                className="w-full md:w-[calc(50%-0.75rem)] xl:w-[calc(33.333%-1rem)] max-w-[24rem]"
+              >
                 <article className="group flex h-full flex-col justify-between rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(37,99,235,0.12)]">
                   <div>
                     <div className="flex items-start justify-between gap-4">
