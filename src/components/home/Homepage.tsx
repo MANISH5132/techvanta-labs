@@ -116,7 +116,7 @@ const services: Service[] = [
     title: "Custom Software",
     description: "Purpose-built platforms shaped around the way your team actually works.",
     icon: "Software",
-    href: "/services?slide=Software",
+    href: "/services?slide=Software#custom-software-development",
     image:
       "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80",
     imageAlt: "Developer writing custom software on a laptop in a modern workspace",
@@ -125,7 +125,7 @@ const services: Service[] = [
     title: "Web & Mobile",
     description: "Responsive experiences that feel polished, fast, and easy to trust.",
     icon: "Web",
-    href: "/services?slide=Web%20%26%20Mobile",
+    href: "/services?slide=Web%20%26%20Mobile#website-development",
     image:
       "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80",
     imageAlt: "Business team working around a digital product interface",
@@ -134,7 +134,7 @@ const services: Service[] = [
     title: "ERP / CRM / LMS",
     description: "Operational systems that keep data, workflows, and people aligned.",
     icon: "Platform",
-    href: "/services?slide=Services",
+    href: "/services?slide=Services#custom-software-development",
     image:
       "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
     imageAlt: "Team planning enterprise workflows around a digital platform",

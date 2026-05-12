@@ -327,30 +327,29 @@ export default function ServicesPage({ searchParams }: { searchParams?: { slide?
 
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {site.servicesPage.items.map((item) => (
-              <article
-                key={item.title}
-                className="group rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)]"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="mobile-card-icon rounded-2xl bg-white p-4 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 [&>svg]:h-6 [&>svg]:w-6 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
-                    <ServiceIcon kind={item.icon} />
+              <div key={item.title} id={slugifyAnchor(item.title)} className="anchor-target">
+                <article className="group rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)]">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="mobile-card-icon rounded-2xl bg-white p-4 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 [&>svg]:h-6 [&>svg]:w-6 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
+                      <ServiceIcon kind={item.icon} />
+                    </div>
                   </div>
-                </div>
 
-                <h3 className="mt-6 text-2xl font-semibold tracking-tight text-slate-950">
-                  {item.title}
-                </h3>
-                <p className="mt-4 text-sm leading-7 text-slate-600">{item.description}</p>
+                  <h3 className="mt-6 text-2xl font-semibold tracking-tight text-slate-950">
+                    {item.title}
+                  </h3>
+                  <p className="mt-4 text-sm leading-7 text-slate-600">{item.description}</p>
 
-                <ul className="mt-5 space-y-3">
-                  {item.details.map((detail) => (
-                    <li key={detail} className="flex gap-3 text-sm leading-6 text-slate-600">
-                      <span className="mt-2 h-2 w-2 rounded-full bg-blue-600" aria-hidden="true" />
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+                  <ul className="mt-5 space-y-3">
+                    {item.details.map((detail) => (
+                      <li key={detail} className="flex gap-3 text-sm leading-6 text-slate-600">
+                        <span className="mt-2 h-2 w-2 rounded-full bg-blue-600" aria-hidden="true" />
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </div>
             ))}
           </div>
         </Container>
@@ -397,7 +396,7 @@ export default function ServicesPage({ searchParams }: { searchParams?: { slide?
 
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {expertiseItems.map((item) => (
-              <div key={item.title} id={slugifyAnchor(item.title)}>
+              <div key={item.title} id={slugifyAnchor(item.title)} className="anchor-target">
                 <SectionCard
                   title={item.title}
                   description={item.description}
