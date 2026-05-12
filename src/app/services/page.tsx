@@ -60,6 +60,23 @@ function slugifyAnchor(value: string) {
     .replace(/(^-|-$)/g, "");
 }
 
+const serviceHoverImages: Record<string, string> = {
+  "Custom Software Development":
+    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80",
+  "Website Development":
+    "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1400&q=80",
+  "Mobile App Development":
+    "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=80",
+  "Creative & Branding Services":
+    "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80",
+  "Digital Marketing":
+    "https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&w=1400&q=80",
+};
+
+function getServiceHoverImage(title: string) {
+  return serviceHoverImages[title] ?? serviceHoverImages["Custom Software Development"];
+}
+
 const commitmentItems = [
   {
     icon: "Support",
@@ -334,26 +351,41 @@ export default function ServicesPage({ searchParams }: { searchParams?: { slide?
                 id={slugifyAnchor(item.title)}
                 className="anchor-target w-full max-w-[24rem] md:w-[calc(50%-0.5rem)] xl:w-[calc(33.333%-0.9rem)]"
               >
-                <article className="group h-full rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)]">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="mobile-card-icon rounded-2xl bg-white p-4 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 [&>svg]:h-6 [&>svg]:w-6 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
-                      <ServiceIcon kind={item.icon} />
-                    </div>
+                <article className="group relative h-full overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)]">
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    style={{ backgroundImage: `url(${getServiceHoverImage(item.title)})` }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
                   </div>
 
-                  <h3 className="mt-6 text-2xl font-semibold tracking-tight text-slate-950">
-                    {item.title}
-                  </h3>
-                  <p className="mt-4 text-sm leading-7 text-slate-600">{item.description}</p>
+                  <div className="relative z-10">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="mobile-card-icon rounded-2xl bg-white p-4 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 [&>svg]:h-6 [&>svg]:w-6 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:backdrop-blur-sm">
+                        <ServiceIcon kind={item.icon} />
+                      </div>
+                    </div>
 
-                  <ul className="mt-5 space-y-3">
-                    {item.details.map((detail) => (
-                      <li key={detail} className="flex gap-3 text-sm leading-6 text-slate-600">
-                        <span className="mt-2 h-2 w-2 rounded-full bg-blue-600" aria-hidden="true" />
-                        <span>{detail}</span>
-                      </li>
-                    ))}
-                  </ul>
+                    <h3 className="mt-6 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+                      {item.description}
+                    </p>
+
+                    <ul className="mt-5 space-y-3">
+                      {item.details.map((detail) => (
+                        <li
+                          key={detail}
+                          className="flex gap-3 text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
+                        >
+                          <span className="mt-2 h-2 w-2 rounded-full bg-blue-600 transition-colors duration-300 group-hover:bg-white" aria-hidden="true" />
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </article>
               </div>
             ))}
