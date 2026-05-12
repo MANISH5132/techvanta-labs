@@ -130,54 +130,32 @@ function SpotlightCard({
 }: {
   product: (typeof site.productsPage.items)[number];
 }) {
-  const isDark = product.title === "FinEdge";
-
   return (
     <article
-      className={`group relative flex min-h-[360px] w-[82vw] max-w-[330px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[1.6rem] border p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)] md:hidden ${
-        isDark
-          ? "border-slate-200 bg-slate-950 text-white hover:border-blue-400 hover:shadow-[0_24px_60px_rgba(37,99,235,0.22)]"
-          : "border-blue-100 bg-white hover:border-blue-200"
-      }`}
+      className="group relative flex min-h-[360px] w-[82vw] max-w-[330px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[1.6rem] border border-blue-100 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)] md:hidden"
     >
       <div
-        className={`absolute inset-0 ${
-          isDark
-            ? "bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.16),transparent_38%),linear-gradient(180deg,rgba(8,15,35,0.02),rgba(8,15,35,0.1))]"
-            : "bg-[radial-gradient(circle_at_top_left,rgba(96,165,250,0.14),transparent_38%),linear-gradient(180deg,rgba(255,255,255,0.32),rgba(255,255,255,0))]"
-        }`}
+        className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(96,165,250,0.14),transparent_38%),linear-gradient(180deg,rgba(255,255,255,0.32),rgba(255,255,255,0))]"
       />
 
       <div className="relative flex h-full flex-col">
         <div>
           <div
-            className={`inline-flex rounded-2xl p-3 ring-1 ring-inset transition-all duration-300 ${
-              isDark
-                ? "mobile-card-icon bg-white/10 text-slate-200 ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-500 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.14)]"
-                : "mobile-card-icon bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
-            }`}
+            className="mobile-card-icon inline-flex rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
           >
             <ProductIcon kind={product.icon} />
           </div>
-      <h3 className={`mt-4 text-2xl font-semibold tracking-tight ${isDark ? "text-white" : "text-slate-950"}`}>
-        {product.title}
-      </h3>
-      <p className={`mt-3 text-sm leading-7 ${isDark ? "text-slate-300" : "text-slate-600"}`}>
-        {product.description}
-      </p>
-      <p className={`mt-4 text-sm leading-7 ${isDark ? "text-slate-300" : "text-slate-600"}`}>
-        {product.summary}
-      </p>
+      <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">{product.title}</h3>
+      <p className="mt-3 text-sm leading-7 text-slate-600">{product.description}</p>
+      <p className="mt-4 text-sm leading-7 text-slate-600">{product.summary}</p>
       <ul className="mt-5 space-y-3">
         {product.features.slice(0, 3).map((feature) => (
           <li
                 key={feature}
-                className={`flex items-start gap-3 text-sm leading-6 ${isDark ? "text-slate-300" : "text-slate-600"}`}
+                className="flex items-start gap-3 text-sm leading-6 text-slate-600"
               >
                 <span
-                  className={`mt-2 h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
-                    isDark ? "bg-blue-300 group-hover:bg-white" : "bg-blue-600 group-hover:bg-blue-500"
-                  }`}
+                  className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-all duration-300 group-hover:bg-blue-500"
                 />
                 <span>{feature}</span>
               </li>
@@ -189,9 +167,7 @@ function SpotlightCard({
               href={product.href}
               target="_blank"
               rel="noreferrer noopener"
-              className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold transition-transform duration-300 group-hover:translate-x-1 ${
-                isDark ? "text-blue-300" : "text-blue-700"
-              }`}
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
             >
               Visit Website <span aria-hidden="true">→</span>
             </Link>
@@ -246,50 +222,22 @@ export default function ProductsPage() {
           </div>
 
           <div className={`mt-8 hidden gap-5 md:grid md:grid-cols-2 ${spotlightGridCols}`}>
-            {products.map((product) => {
-              const isDark = product.title === "FinEdge";
-
-              return (
-                <article
-                  key={product.title}
-                  className={`group rounded-[1.6rem] border p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)] ${
-                    isDark
-                      ? "border-slate-200 bg-slate-950 text-white hover:border-blue-400 hover:shadow-[0_24px_60px_rgba(37,99,235,0.22)]"
-                      : "border-blue-100 bg-white hover:border-blue-200"
-                  }`}
-                >
-                  <div
-                    className={`inline-flex rounded-2xl p-3 ring-1 ring-inset transition-all duration-300 ${
-                      isDark
-                        ? "mobile-card-icon bg-white/10 text-slate-200 ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-500 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.14)]"
-                        : "mobile-card-icon bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
-                    }`}
-                  >
-                    <ProductIcon kind={product.icon} />
-                  </div>
-                  <h3 className={`mt-4 text-2xl font-semibold tracking-tight ${isDark ? "text-white" : "text-slate-950"}`}>
-                    {product.title}
-                  </h3>
-                  <p className={`mt-3 text-sm leading-7 ${isDark ? "text-slate-200" : "text-slate-600"}`}>
-                    {product.description}
-                  </p>
-                  <p className={`mt-4 text-sm leading-7 ${isDark ? "text-slate-200" : "text-slate-600"}`}>
-                    {product.summary}
-                  </p>
-                <p className={`mt-4 text-sm leading-7 ${isDark ? "text-slate-200" : "text-slate-600"}`}>
-                  {product.spotlight}
-                </p>
+            {products.map((product) => (
+              <article
+                key={product.title}
+                className="group rounded-[1.6rem] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)]"
+              >
+                <div className="mobile-card-icon inline-flex rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                  <ProductIcon kind={product.icon} />
+                </div>
+                <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">{product.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{product.description}</p>
+                <p className="mt-4 text-sm leading-7 text-slate-600">{product.summary}</p>
+                <p className="mt-4 text-sm leading-7 text-slate-600">{product.spotlight}</p>
                 <ul className="mt-5 space-y-3">
                   {product.features.slice(0, 3).map((feature) => (
-                      <li
-                        key={feature}
-                        className={`flex items-start gap-3 text-sm leading-6 ${isDark ? "text-slate-200" : "text-slate-600"}`}
-                      >
-                        <span
-                          className={`mt-2 h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
-                            isDark ? "bg-blue-300 group-hover:bg-white" : "bg-blue-600 group-hover:bg-blue-500"
-                          }`}
-                        />
+                    <li key={feature} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
+                      <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-all duration-300 group-hover:bg-blue-500" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -300,16 +248,13 @@ export default function ProductsPage() {
                     href={product.href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold transition-transform duration-300 group-hover:translate-x-1 ${
-                      isDark ? "text-blue-300" : "text-blue-700"
-                    }`}
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
                   >
                     Visit Website <span aria-hidden="true">→</span>
                   </Link>
                 ) : null}
               </article>
-            );
-            })}
+            ))}
           </div>
         </Container>
       </section>
