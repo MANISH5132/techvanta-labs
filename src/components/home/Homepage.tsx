@@ -259,6 +259,23 @@ const expertise: Expert[] = [
   },
 ];
 
+const expertiseHoverImages: Record<string, string> = {
+  "Business Intelligence":
+    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+  "Cloud Computing":
+    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
+  "Cyber Security":
+    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
+  "Business Analytics":
+    "https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&w=1400&q=80",
+  "App Development":
+    "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=80",
+};
+
+function getExpertiseHoverImage(title: string) {
+  return expertiseHoverImages[title] ?? expertiseHoverImages["Business Intelligence"];
+}
+
 const proofs: Proof[] = [
   {
     number: "01",
@@ -991,9 +1008,12 @@ export function Homepage() {
                 className="w-full md:w-[calc(50%-0.75rem)] xl:w-[calc(33.333%-1rem)] max-w-[24rem]"
               >
                 <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(37,99,235,0.12)]">
-                  <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.30),transparent_55%),radial-gradient(circle_at_bottom_right,rgba(14,165,233,0.26),transparent_60%),linear-gradient(135deg,rgba(15,23,42,0.96),rgba(2,6,23,0.96))]" />
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(255,255,255,0.08),transparent_45%),radial-gradient(circle_at_80%_70%,rgba(59,130,246,0.16),transparent_50%)] mix-blend-screen" />
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    style={{ backgroundImage: `url(${getExpertiseHoverImage(item.title)})` }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-white/10 to-slate-950/60" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(255,255,255,0.20),transparent_55%)]" />
                   </div>
 
                   <div className="relative z-10">
