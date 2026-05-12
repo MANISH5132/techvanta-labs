@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { ProductsSlider } from "@/components/products/ProductsSlider";
 import { Container } from "@/components/ui/Container";
-import { HashFlash } from "@/components/ui/HashFlash";
+import { TargetFlash } from "@/components/ui/HashFlash";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/data/site";
 
@@ -192,13 +192,13 @@ export const metadata: Metadata = {
   description: "Product spotlight for FinEdge and Civica Core by TechVanta Labs.",
 };
 
-export default function ProductsPage() {
+export default function ProductsPage({ searchParams }: { searchParams?: { highlight?: string } }) {
   const products = site.productsPage.items;
   const spotlightGridCols = products.length === 4 ? "xl:grid-cols-2" : products.length > 2 ? "xl:grid-cols-3" : "xl:grid-cols-2";
 
   return (
     <div className="bg-white text-slate-950">
-      <HashFlash />
+      <TargetFlash targetId={searchParams?.highlight} />
       <ProductsSlider />
 
       <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-16">

@@ -501,7 +501,7 @@ function slugifyAnchor(value: string) {
 
 function ProductPreview({ product, variant = "desktop" }: { product: Product; variant?: "desktop" | "mobile" }) {
   const accent = accentClasses(product.accent);
-  const productHref = `/products#${slugifyAnchor(product.title)}`;
+  const productHref = `/products?highlight=${encodeURIComponent(slugifyAnchor(product.title))}`;
 
   return (
     <>

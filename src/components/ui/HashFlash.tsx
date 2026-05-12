@@ -32,3 +32,12 @@ export function HashFlash() {
 
   return null;
 }
+
+export function TargetFlash({ targetId }: { targetId?: string }) {
+  useEffect(() => {
+    if (!targetId) return;
+    flashTarget(targetId);
+  }, [targetId]);
+
+  return null;
+}
