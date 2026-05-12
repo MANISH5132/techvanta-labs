@@ -181,7 +181,7 @@ svg {
       0 22px 50px rgba(2, 6, 23, 0.42);
     transform: translateY(-4px);
   }
-  55% {
+  85% {
     background-color: #0b1026;
     border-color: rgba(148, 163, 184, 0.25);
     box-shadow:
@@ -189,12 +189,7 @@ svg {
       0 22px 50px rgba(2, 6, 23, 0.42);
     transform: translateY(-4px);
   }
-  100% {
-    background-color: transparent;
-    border-color: transparent;
-    box-shadow: none;
-    transform: translateY(0);
-  }
+  100% { transform: translateY(-4px); }
 }
 
 .flash-highlight {

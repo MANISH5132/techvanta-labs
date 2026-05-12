@@ -18,7 +18,7 @@ function flashTarget(targetId: string) {
 
   window.setTimeout(() => {
     article.classList.remove("flash-highlight");
-  }, 2800);
+  }, 2200);
 }
 
 export function HashFlash() {
@@ -32,4 +32,3 @@ export function HashFlash() {
 
   return null;
 }
-
