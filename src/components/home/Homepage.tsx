@@ -505,95 +505,91 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
 
   return (
     <>
-      <article
-        className={`group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-blue-100 bg-gradient-to-br ${accent.shell} p-5 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_70px_rgba(37,99,235,0.14)] md:hidden ${
-          variant === "mobile" ? "w-[82vw] max-w-[330px] shrink-0 snap-center" : ""
-        }`}
-      >
-        <div className={`absolute inset-0 bg-gradient-to-br ${accent.glow} opacity-60`} />
-        <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-blue-200/25 blur-3xl transition-transform duration-300 group-hover:scale-110" />
-        <div className="relative flex h-full flex-col">
-          <div className="flex items-start justify-between gap-3">
-            <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100">
-              {product.badge}
-            </span>
-            <span className="text-blue-600 transition-transform duration-300 group-hover:translate-x-1">
-              →
-            </span>
-          </div>
-
-          <div className="mt-5 flex-1">
-            <h3 className="text-[1.15rem] font-semibold tracking-tight text-slate-950">
-              {product.title}
-            </h3>
-            <p className="mt-2 max-w-[16rem] text-sm leading-6 text-slate-600">
-              {product.description}
-            </p>
-          </div>
-
-          <div className="mt-4 overflow-hidden rounded-[18px] border border-blue-100 bg-white shadow-sm h-32">
-            <div className="relative h-full w-full">
-              <Image
-                src={product.image}
-                alt={product.imageAlt}
-                fill
-                sizes="(max-width: 767px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-blue-950/10 to-transparent" />
-            </div>
-          </div>
-
-          <Link
-            href={productHref}
-            scroll={false}
-            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
-          >
-            View Product <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </article>
-
-      <article
-        className={`group relative hidden h-full flex-col overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br ${accent.shell} p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_70px_rgba(37,99,235,0.14)] md:flex`}
-      >
-          <div className={`absolute inset-0 bg-gradient-to-br ${accent.glow} opacity-0 transition-opacity duration-300 group-hover:opacity-100`} />
-        <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-blue-200/25 blur-3xl transition-transform duration-300 group-hover:scale-110" />
-
-        <div className="relative flex h-full flex-col">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100">
+      <Link href={productHref} scroll={false} className="block h-full md:hidden">
+        <article
+          className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[24px] border border-blue-100 bg-gradient-to-br ${accent.shell} p-5 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_70px_rgba(37,99,235,0.14)] ${
+            variant === "mobile" ? "w-[82vw] max-w-[330px] shrink-0 snap-center" : ""
+          }`}
+        >
+          <div className={`absolute inset-0 bg-gradient-to-br ${accent.glow} opacity-60`} />
+          <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-blue-200/25 blur-3xl transition-transform duration-300 group-hover:scale-110" />
+          <div className="relative flex h-full flex-col">
+            <div className="flex items-start justify-between gap-3">
+              <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100">
                 {product.badge}
               </span>
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">
+              <span className="text-blue-600 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+                →
+              </span>
+            </div>
+
+            <div className="mt-5 flex-1">
+              <h3 className="text-[1.15rem] font-semibold tracking-tight text-slate-950">
                 {product.title}
               </h3>
-              <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">{product.description}</p>
+              <p className="mt-2 max-w-[16rem] text-sm leading-6 text-slate-600">
+                {product.description}
+              </p>
             </div>
-          </div>
 
-          <div className="mt-6 overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm">
-            <div className="relative h-40">
-              <Image
-                src={product.image}
-                alt={product.imageAlt}
-                fill
-                sizes="(min-width: 1024px) 33vw, 100vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
+            <div className="mt-4 h-32 overflow-hidden rounded-[18px] border border-blue-100 bg-white shadow-sm">
+              <div className="relative h-full w-full">
+                <Image
+                  src={product.image}
+                  alt={product.imageAlt}
+                  fill
+                  sizes="(max-width: 767px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-blue-950/10 to-transparent" />
+              </div>
             </div>
-          </div>
 
-          <Link
-            href={productHref}
-            scroll={false}
-            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
-          >
-            View Product <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </article>
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1">
+              View Product <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </article>
+      </Link>
+
+      <Link href={productHref} scroll={false} className="hidden h-full md:block">
+        <article
+          className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br ${accent.shell} p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_70px_rgba(37,99,235,0.14)]`}
+        >
+          <div className={`absolute inset-0 bg-gradient-to-br ${accent.glow} opacity-0 transition-opacity duration-300 group-hover:opacity-100`} />
+          <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-blue-200/25 blur-3xl transition-transform duration-300 group-hover:scale-110" />
+
+          <div className="relative flex h-full flex-col">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100">
+                  {product.badge}
+                </span>
+                <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">
+                  {product.title}
+                </h3>
+                <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">{product.description}</p>
+              </div>
+            </div>
+
+            <div className="mt-6 overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm">
+              <div className="relative h-40">
+                <Image
+                  src={product.image}
+                  alt={product.imageAlt}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            </div>
+
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1">
+              View Product <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </article>
+      </Link>
     </>
   );
 }

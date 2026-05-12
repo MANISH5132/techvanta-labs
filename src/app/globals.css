@@ -203,3 +203,20 @@ svg {
   color: #ffffff !important;
   box-shadow: none !important;
 }
+
+.selected-highlight {
+  background-color: #0b1026;
+  border-color: rgba(148, 163, 184, 0.25);
+  box-shadow: 0 18px 46px rgba(2, 6, 23, 0.35);
+}
+
+.selected-highlight :where(h1, h2, h3, h4, p, span, li, a, svg) {
+  color: #ffffff;
+}
+
+.selected-highlight .mobile-card-icon {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
