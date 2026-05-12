@@ -4,6 +4,23 @@ import { ExpertiseSlider } from "@/components/expertise/ExpertiseSlider";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/data/site";
 
+const expertiseHoverImages: Record<string, string> = {
+  "Business Intelligence":
+    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+  "Cloud Computing":
+    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
+  "Cyber Security":
+    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
+  "Business Analytics":
+    "https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&w=1400&q=80",
+  "App Development":
+    "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=80",
+};
+
+function getExpertiseHoverImage(title: string) {
+  return expertiseHoverImages[title] ?? expertiseHoverImages["Business Intelligence"];
+}
+
 function ExpertiseIcon({ kind }: { kind: string }) {
   const common = "h-6 w-6 transition-all duration-300";
 
@@ -132,18 +149,28 @@ export default function ExpertisePage() {
             {site.expertisePage.items.map((item) => (
               <article
                 key={item.title}
-                className="group w-full max-w-[24rem] md:w-[calc(50%-0.625rem)] xl:w-[calc(33.333%-0.9rem)] rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)]"
+                className="group relative w-full max-w-[24rem] overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)] md:w-[calc(50%-0.625rem)] xl:w-[calc(33.333%-0.9rem)]"
               >
-                <div className="mobile-card-icon inline-flex rounded-2xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
-                  <ExpertiseIcon kind={item.icon} />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  style={{ backgroundImage: `url(${getExpertiseHoverImage(item.title)})` }}
+                >
+                  <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
                 </div>
-                <h3 className="mt-5 text-xl font-semibold tracking-tight text-slate-950">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600">
-                  {item.description}
-                </p>
-                <div className="mt-6 h-px w-16 bg-gradient-to-r from-blue-600 to-transparent" />
+
+                <div className="relative z-10">
+                  <div className="mobile-card-icon inline-flex rounded-2xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:backdrop-blur-sm">
+                    <ExpertiseIcon kind={item.icon} />
+                  </div>
+                  <h3 className="mt-5 text-xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+                    {item.description}
+                  </p>
+                  <div className="mt-6 h-px w-16 bg-gradient-to-r from-blue-600 to-transparent opacity-100 transition-opacity duration-300 group-hover:opacity-80" />
+                </div>
               </article>
             ))}
           </div>
