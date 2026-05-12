@@ -136,16 +136,12 @@ function CommitmentIcon({ kind }: { kind: string }) {
 
 function SpotlightCard({
   product,
-  isSelected,
 }: {
   product: (typeof site.productsPage.items)[number];
-  isSelected?: boolean;
 }) {
   return (
     <article
-      className={`group relative flex min-h-[360px] w-[82vw] max-w-[330px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[1.6rem] border border-blue-100 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)] md:hidden ${
-        isSelected ? "selected-highlight" : ""
-      }`}
+      className="group relative flex min-h-[360px] w-[82vw] max-w-[330px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[1.6rem] border border-blue-100 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)] md:hidden"
     >
       <div
         className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(96,165,250,0.14),transparent_38%),linear-gradient(180deg,rgba(255,255,255,0.32),rgba(255,255,255,0))]"
@@ -197,7 +193,6 @@ export const metadata: Metadata = {
 export default function ProductsPage({ searchParams }: { searchParams?: { highlight?: string } }) {
   const products = site.productsPage.items;
   const spotlightGridCols = products.length === 4 ? "xl:grid-cols-2" : products.length > 2 ? "xl:grid-cols-3" : "xl:grid-cols-2";
-  const selectedId = typeof searchParams?.highlight === "string" ? searchParams.highlight : undefined;
 
   return (
     <div className="bg-white text-slate-950">
@@ -219,7 +214,7 @@ export default function ProductsPage({ searchParams }: { searchParams?: { highli
             <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pr-1">
               {site.productsPage.items.map((product) => (
                 <div key={product.title} id={slugifyAnchor(product.title)} className="anchor-target">
-                  <SpotlightCard product={product} isSelected={selectedId === slugifyAnchor(product.title)} />
+                  <SpotlightCard product={product} />
                 </div>
               ))}
             </div>
@@ -239,11 +234,7 @@ export default function ProductsPage({ searchParams }: { searchParams?: { highli
           <div className={`mt-8 hidden gap-5 md:grid md:auto-rows-fr md:grid-cols-2 ${spotlightGridCols}`}>
             {products.map((product) => (
               <div key={product.title} id={slugifyAnchor(product.title)} className="anchor-target h-full">
-                <article
-                  className={`group flex h-full flex-col rounded-[1.6rem] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)] ${
-                    selectedId === slugifyAnchor(product.title) ? "selected-highlight" : ""
-                  }`}
-                >
+                <article className="group flex h-full flex-col rounded-[1.6rem] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)]">
                   <div className="mobile-card-icon inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
                     <ProductIcon kind={product.icon} />
                   </div>
