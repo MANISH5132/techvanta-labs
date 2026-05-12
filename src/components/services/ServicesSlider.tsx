@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { MobileSliderCard } from "@/components/ui/MobileSliderCard";
@@ -65,6 +66,18 @@ const slides: Slide[] = [
 
 export function ServicesSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const slideParam = searchParams.get("slide");
+    if (!slideParam) return;
+
+    const index = slides.findIndex((item) => item.label.toLowerCase() === slideParam.toLowerCase());
+    if (index < 0) return;
+
+    const timeoutId = window.setTimeout(() => setActiveIndex(index), 0);
+    return () => window.clearTimeout(timeoutId);
+  }, [searchParams]);
 
   useEffect(() => {
     const interval = window.setInterval(() => {

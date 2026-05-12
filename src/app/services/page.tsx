@@ -51,6 +51,14 @@ const expertiseItems = [
   },
 ];
 
+function slugifyAnchor(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
 const commitmentItems = [
   {
     icon: "Support",
@@ -389,12 +397,13 @@ export default function ServicesPage() {
 
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {expertiseItems.map((item) => (
-              <SectionCard
-                key={item.title}
-                title={item.title}
-                description={item.description}
-                icon={item.icon}
-              />
+              <div key={item.title} id={slugifyAnchor(item.title)}>
+                <SectionCard
+                  title={item.title}
+                  description={item.description}
+                  icon={item.icon}
+                />
+              </div>
             ))}
           </div>
         </Container>

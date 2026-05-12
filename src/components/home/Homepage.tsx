@@ -24,6 +24,7 @@ type Service = {
   title: string;
   description: string;
   icon: "Software" | "Web" | "Platform" | "Analytics" | "Security";
+  href: string;
   image?: string;
   imageAlt?: string;
 };
@@ -115,6 +116,7 @@ const services: Service[] = [
     title: "Custom Software",
     description: "Purpose-built platforms shaped around the way your team actually works.",
     icon: "Software",
+    href: "/services?slide=Software",
     image:
       "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80",
     imageAlt: "Developer writing custom software on a laptop in a modern workspace",
@@ -123,6 +125,7 @@ const services: Service[] = [
     title: "Web & Mobile",
     description: "Responsive experiences that feel polished, fast, and easy to trust.",
     icon: "Web",
+    href: "/services?slide=Web%20%26%20Mobile",
     image:
       "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80",
     imageAlt: "Business team working around a digital product interface",
@@ -131,6 +134,7 @@ const services: Service[] = [
     title: "ERP / CRM / LMS",
     description: "Operational systems that keep data, workflows, and people aligned.",
     icon: "Platform",
+    href: "/services?slide=Services",
     image:
       "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
     imageAlt: "Team planning enterprise workflows around a digital platform",
@@ -139,6 +143,7 @@ const services: Service[] = [
     title: "Business Intelligence",
     description: "Clear dashboards and reporting layers for better day-to-day decisions.",
     icon: "Analytics",
+    href: "/services#business-intelligence",
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
     imageAlt: "Analytics dashboard on a large display",
@@ -147,6 +152,7 @@ const services: Service[] = [
     title: "Cloud & Security",
     description: "Safer foundations, better performance, and cleaner scaling paths.",
     icon: "Security",
+    href: "/services#cloud-computing",
     image:
       "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
     imageAlt: "Cloud infrastructure and secure server hardware in a data center",
@@ -755,30 +761,32 @@ export function Homepage() {
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
             {services.map((service, index) => (
               <Reveal key={service.title} delay={index * 60} className="h-full">
-                <article className="group flex h-full flex-col rounded-[24px] border border-blue-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(37,99,235,0.12)]">
-                  <div className="flex items-center justify-between">
-                    <div className="mobile-card-icon rounded-2xl border border-blue-100 bg-white p-3 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
-                      <HeroIcon kind={service.icon} />
-                    </div>
-                    <span className="text-blue-600 transition-transform duration-300 group-hover:translate-x-1">→</span>
-                  </div>
-                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-slate-950">{service.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{service.description}</p>
-                  {service.image ? (
-                    <div className="mt-4 overflow-hidden rounded-xl border border-blue-100">
-                      <div className="relative h-24">
-                        <Image
-                          src={service.image}
-                          alt={service.imageAlt ?? service.title}
-                          fill
-                          sizes="(min-width: 1280px) 20vw, 50vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-blue-950/10 to-transparent" />
+                <Link href={service.href} className="block h-full">
+                  <article className="group flex h-full flex-col rounded-[24px] border border-blue-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(37,99,235,0.12)]">
+                    <div className="flex items-center justify-between">
+                      <div className="mobile-card-icon rounded-2xl border border-blue-100 bg-white p-3 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
+                        <HeroIcon kind={service.icon} />
                       </div>
+                      <span className="text-blue-600 transition-transform duration-300 group-hover:translate-x-1">→</span>
                     </div>
-                  ) : null}
-                </article>
+                    <h3 className="mt-5 text-lg font-semibold tracking-tight text-slate-950">{service.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{service.description}</p>
+                    {service.image ? (
+                      <div className="mt-4 overflow-hidden rounded-xl border border-blue-100">
+                        <div className="relative h-24">
+                          <Image
+                            src={service.image}
+                            alt={service.imageAlt ?? service.title}
+                            fill
+                            sizes="(min-width: 1280px) 20vw, 50vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-blue-950/10 to-transparent" />
+                        </div>
+                      </div>
+                    ) : null}
+                  </article>
+                </Link>
               </Reveal>
             ))}
           </div>
