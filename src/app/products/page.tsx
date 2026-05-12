@@ -15,6 +15,21 @@ function slugifyAnchor(value: string) {
     .replace(/(^-|-$)/g, "");
 }
 
+const productHoverImages: Record<string, string> = {
+  MyMeet:
+    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80",
+  TicketDesk24:
+    "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=80",
+  FinEdge:
+    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+  "Civica Core":
+    "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80",
+};
+
+function getProductHoverImage(title: string) {
+  return productHoverImages[title] ?? productHoverImages.MyMeet;
+}
+
 function ProductIcon({ kind }: { kind: string }) {
   const common = "h-6 w-6 transition-all duration-300";
 
@@ -144,6 +159,14 @@ function SpotlightCard({
       className="group relative flex min-h-[360px] w-[82vw] max-w-[330px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[1.6rem] border border-blue-100 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)] md:hidden"
     >
       <div
+        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{ backgroundImage: `url(${getProductHoverImage(product.title)})` }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
+      </div>
+
+      <div
         className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(96,165,250,0.14),transparent_38%),linear-gradient(180deg,rgba(255,255,255,0.32),rgba(255,255,255,0))]"
       />
 
@@ -152,17 +175,17 @@ function SpotlightCard({
           <div className="mobile-card-icon inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
             <ProductIcon kind={product.icon} />
           </div>
-      <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">{product.title}</h3>
-      <p className="mt-3 text-sm leading-7 text-slate-600">{product.description}</p>
-      <p className="mt-4 text-sm leading-7 text-slate-600">{product.summary}</p>
+      <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">{product.title}</h3>
+      <p className="mt-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{product.description}</p>
+      <p className="mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{product.summary}</p>
       <ul className="mt-5 space-y-3">
         {product.features.slice(0, 3).map((feature) => (
           <li
                 key={feature}
-                className="flex items-start gap-3 text-sm leading-6 text-slate-600"
+                className="flex items-start gap-3 text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
               >
                 <span
-                  className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-all duration-300 group-hover:bg-blue-500"
+                  className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-all duration-300 group-hover:bg-white"
                 />
                 <span>{feature}</span>
               </li>
@@ -174,7 +197,7 @@ function SpotlightCard({
               href={product.href}
               target="_blank"
               rel="noreferrer noopener"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-white group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
             >
               Visit Website <span aria-hidden="true">→</span>
             </Link>
@@ -234,18 +257,26 @@ export default function ProductsPage({ searchParams }: { searchParams?: { highli
           <div className={`mt-8 hidden gap-5 md:grid md:auto-rows-fr md:grid-cols-2 ${spotlightGridCols}`}>
             {products.map((product) => (
               <div key={product.title} id={slugifyAnchor(product.title)} className="anchor-target h-full">
-                <article className="group flex h-full flex-col rounded-[1.6rem] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)]">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)]">
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    style={{ backgroundImage: `url(${getProductHoverImage(product.title)})` }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
+                  </div>
+
                   <div className="mobile-card-icon inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
                     <ProductIcon kind={product.icon} />
                   </div>
-                  <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">{product.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-600">{product.description}</p>
-                  <p className="mt-4 text-sm leading-7 text-slate-600">{product.summary}</p>
-                  <p className="mt-4 text-sm leading-7 text-slate-600">{product.spotlight}</p>
+                  <h3 className="relative mt-4 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">{product.title}</h3>
+                  <p className="relative mt-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{product.description}</p>
+                  <p className="relative mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{product.summary}</p>
+                  <p className="relative mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{product.spotlight}</p>
                   <ul className="mt-5 space-y-3">
                     {product.features.slice(0, 3).map((feature) => (
-                      <li key={feature} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
-                        <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-all duration-300 group-hover:bg-blue-500" />
+                      <li key={feature} className="flex items-start gap-3 text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+                        <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-all duration-300 group-hover:bg-white" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -256,7 +287,7 @@ export default function ProductsPage({ searchParams }: { searchParams?: { highli
                       href={product.href}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
+                      className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-white group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
                     >
                       Visit Website <span aria-hidden="true">→</span>
                     </Link>
