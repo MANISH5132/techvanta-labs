@@ -400,7 +400,7 @@ export default function ServicesPage({ searchParams }: { searchParams?: { slide?
             </p>
           </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-[repeat(3,minmax(0,380px))] xl:justify-center">
             {expertiseItems.map((item) => (
               <div key={item.title} id={slugifyAnchor(item.title)} className="anchor-target">
                 <SectionCard
