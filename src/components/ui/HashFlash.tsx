@@ -29,6 +29,10 @@ function flashTarget(targetId: string, options?: { scroll?: boolean }) {
   }, 1800);
 }
 
+export function triggerFlash(targetId: string, options?: { scroll?: boolean }) {
+  flashTarget(targetId, options);
+}
+
 export function HashFlash() {
   useEffect(() => {
     const run = () => flashTarget(window.location.hash.replace("#", ""));
