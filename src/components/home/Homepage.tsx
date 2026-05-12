@@ -1009,7 +1009,7 @@ export function Homepage() {
               >
                 <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(37,99,235,0.12)]">
                   <div
-                    className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    className="hover-image-overlay pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-300"
                     style={{ backgroundImage: `url(${getExpertiseHoverImage(item.title)})` }}
                   >
                     <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />

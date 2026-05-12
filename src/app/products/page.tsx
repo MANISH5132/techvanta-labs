@@ -159,7 +159,7 @@ function SpotlightCard({
       className="group relative flex min-h-[360px] w-[82vw] max-w-[330px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[1.6rem] border border-blue-100 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)] md:hidden"
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="hover-image-overlay pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-300"
         style={{ backgroundImage: `url(${getProductHoverImage(product.title)})` }}
       >
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
@@ -259,7 +259,7 @@ export default function ProductsPage({ searchParams }: { searchParams?: { highli
               <div key={product.title} id={slugifyAnchor(product.title)} className="anchor-target h-full">
                 <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)]">
                   <div
-                    className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    className="hover-image-overlay pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-300"
                     style={{ backgroundImage: `url(${getProductHoverImage(product.title)})` }}
                   >
                     <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />

@@ -184,6 +184,17 @@ svg {
   transition: color 320ms ease;
 }
 
+.hover-image-overlay {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .hover-image-overlay {
+    opacity: 1;
+  }
+}
+
 .flash-highlight {
   position: relative;
   border-color: rgba(148, 163, 184, 0.25);
