@@ -305,10 +305,10 @@ function ServiceIcon({ kind, className = "" }: { kind: string; className?: strin
   }
 }
 
-export default function ServicesPage() {
+export default function ServicesPage({ searchParams }: { searchParams?: { slide?: string } }) {
   return (
     <div className="bg-white text-slate-950">
-      <ServicesSlider />
+      <ServicesSlider initialSlide={searchParams?.slide} />
 
       <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-16">
         <Container>

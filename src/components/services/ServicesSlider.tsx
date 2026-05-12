@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { MobileSliderCard } from "@/components/ui/MobileSliderCard";
@@ -64,20 +63,14 @@ const slides: Slide[] = [
   },
 ];
 
-export function ServicesSlider() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const searchParams = useSearchParams();
-
-  useEffect(() => {
-    const slideParam = searchParams.get("slide");
-    if (!slideParam) return;
-
-    const index = slides.findIndex((item) => item.label.toLowerCase() === slideParam.toLowerCase());
-    if (index < 0) return;
-
-    const timeoutId = window.setTimeout(() => setActiveIndex(index), 0);
-    return () => window.clearTimeout(timeoutId);
-  }, [searchParams]);
+export function ServicesSlider({ initialSlide }: { initialSlide?: string }) {
+  // Note: `initialSlide` is passed from the `/services` route `searchParams`
+  // to avoid using `useSearchParams()` (which requires a Suspense boundary).
+  const [activeIndex, setActiveIndex] = useState(() => {
+    if (!initialSlide) return 0;
+    const index = slides.findIndex((item) => item.label.toLowerCase() === initialSlide.toLowerCase());
+    return index >= 0 ? index : 0;
+  });
 
   useEffect(() => {
     const interval = window.setInterval(() => {
