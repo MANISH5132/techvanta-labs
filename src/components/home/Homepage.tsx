@@ -1012,28 +1012,28 @@ export function Homepage() {
                     className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                     style={{ backgroundImage: `url(${getExpertiseHoverImage(item.title)})` }}
                   >
-                    <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-white/10 to-slate-950/60" />
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(255,255,255,0.20),transparent_55%)]" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
                   </div>
 
                   <div className="relative z-10">
                     <div className="flex items-start justify-between gap-4">
-                      <div className="mobile-card-icon rounded-2xl border border-blue-100 bg-blue-50 p-3 shadow-sm transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white">
+                      <div className="mobile-card-icon rounded-2xl border border-blue-100 bg-blue-50 p-3 shadow-sm transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:backdrop-blur-sm">
                         <ExpertIcon kind={item.icon} />
                       </div>
                     </div>
 
-                    <h3 className="mt-5 text-xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white">
+                    <h3 className="mt-5 text-xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-200">
+                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
                       {item.description}
                     </p>
                   </div>
 
                   <div className="relative z-10 mt-5 grid gap-3">
-                    <div className="flex items-center justify-between rounded-2xl bg-blue-50 px-4 py-3 transition-colors duration-300 group-hover:bg-white/10">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-700 transition-colors duration-300 group-hover:text-white">
+                    <div className="flex items-center justify-between rounded-2xl bg-blue-50 px-4 py-3 transition-colors duration-300 group-hover:bg-slate-950/45 group-hover:backdrop-blur-md">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-700 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
                         {item.detail}
                       </span>
                       <span className="h-2.5 w-2.5 rounded-full bg-blue-600 transition-colors duration-300 group-hover:bg-white" />
