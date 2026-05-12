@@ -240,11 +240,11 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
               {approach.map((item) => (
                 <article
                   key={item.title}
-                  className="group rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_36px_rgba(37,99,235,0.08)]"
+                  className="group w-full max-w-[24rem] sm:w-[calc(50%-0.5rem)] xl:w-[calc(25%-0.75rem)] rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_36px_rgba(37,99,235,0.08)]"
                 >
                   <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
                     <AboutIcon kind={item.icon} />
@@ -270,11 +270,11 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
               {values.map((item) => (
                 <article
                   key={item.title}
-                  className="group rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_36px_rgba(37,99,235,0.08)]"
+                  className="group w-full max-w-[24rem] sm:w-[calc(50%-0.5rem)] xl:w-[calc(33.333%-0.9rem)] rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_36px_rgba(37,99,235,0.08)]"
                 >
                   <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
                     <AboutIcon kind={item.icon} />
