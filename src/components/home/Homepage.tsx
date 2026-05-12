@@ -990,24 +990,33 @@ export function Homepage() {
                 delay={index * 70}
                 className="w-full md:w-[calc(50%-0.75rem)] xl:w-[calc(33.333%-1rem)] max-w-[24rem]"
               >
-                <article className="group flex h-full flex-col justify-between rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(37,99,235,0.12)]">
-                  <div>
+                <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(37,99,235,0.12)]">
+                  <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.30),transparent_55%),radial-gradient(circle_at_bottom_right,rgba(14,165,233,0.26),transparent_60%),linear-gradient(135deg,rgba(15,23,42,0.96),rgba(2,6,23,0.96))]" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(255,255,255,0.08),transparent_45%),radial-gradient(circle_at_80%_70%,rgba(59,130,246,0.16),transparent_50%)] mix-blend-screen" />
+                  </div>
+
+                  <div className="relative z-10">
                     <div className="flex items-start justify-between gap-4">
-                      <div className="mobile-card-icon rounded-2xl border border-blue-100 bg-blue-50 p-3 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
+                      <div className="mobile-card-icon rounded-2xl border border-blue-100 bg-blue-50 p-3 shadow-sm transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white">
                         <ExpertIcon kind={item.icon} />
                       </div>
                     </div>
 
-                    <h3 className="mt-5 text-xl font-semibold tracking-tight text-slate-950">{item.title}</h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">{item.description}</p>
+                    <h3 className="mt-5 text-xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-200">
+                      {item.description}
+                    </p>
                   </div>
 
-                  <div className="mt-5 grid gap-3">
-                    <div className="flex items-center justify-between rounded-2xl bg-blue-50 px-4 py-3">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-700">
+                  <div className="relative z-10 mt-5 grid gap-3">
+                    <div className="flex items-center justify-between rounded-2xl bg-blue-50 px-4 py-3 transition-colors duration-300 group-hover:bg-white/10">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-700 transition-colors duration-300 group-hover:text-white">
                         {item.detail}
                       </span>
-                      <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-blue-600 transition-colors duration-300 group-hover:bg-white" />
                     </div>
                   </div>
                 </article>
