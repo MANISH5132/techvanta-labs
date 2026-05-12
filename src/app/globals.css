@@ -201,6 +201,21 @@ svg {
   animation: flash-target-card 2.6s ease-in-out 1;
 }
 
-.flash-highlight * {
+.flash-highlight :where(h1, h2, h3, h4, p, span, li, a) {
+  color: #ffffff !important;
+}
+
+.flash-highlight svg {
+  color: #ffffff !important;
+}
+
+.flash-highlight .mobile-card-icon {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.flash-highlight .mobile-card-icon svg {
   color: #ffffff !important;
 }
