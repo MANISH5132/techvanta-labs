@@ -3,8 +3,17 @@ import Link from "next/link";
 
 import { ProductsSlider } from "@/components/products/ProductsSlider";
 import { Container } from "@/components/ui/Container";
+import { HashFlash } from "@/components/ui/HashFlash";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/data/site";
+
+function slugifyAnchor(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
 
 function ProductIcon({ kind }: { kind: string }) {
   const common = "h-6 w-6 transition-all duration-300";
@@ -189,6 +198,7 @@ export default function ProductsPage() {
 
   return (
     <div className="bg-white text-slate-950">
+      <HashFlash />
       <ProductsSlider />
 
       <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-16">
@@ -205,7 +215,9 @@ export default function ProductsPage() {
           <div className="mt-8 md:hidden">
             <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pr-1">
               {site.productsPage.items.map((product) => (
-                <SpotlightCard key={product.title} product={product} />
+                <div key={product.title} id={slugifyAnchor(product.title)} className="anchor-target">
+                  <SpotlightCard product={product} />
+                </div>
               ))}
             </div>
 
@@ -223,37 +235,36 @@ export default function ProductsPage() {
 
           <div className={`mt-8 hidden gap-5 md:grid md:grid-cols-2 ${spotlightGridCols}`}>
             {products.map((product) => (
-              <article
-                key={product.title}
-                className="group rounded-[1.6rem] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)]"
-              >
-                <div className="mobile-card-icon inline-flex rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
-                  <ProductIcon kind={product.icon} />
-                </div>
-                <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">{product.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600">{product.description}</p>
-                <p className="mt-4 text-sm leading-7 text-slate-600">{product.summary}</p>
-                <p className="mt-4 text-sm leading-7 text-slate-600">{product.spotlight}</p>
-                <ul className="mt-5 space-y-3">
-                  {product.features.slice(0, 3).map((feature) => (
-                    <li key={feature} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
-                      <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-all duration-300 group-hover:bg-blue-500" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div key={product.title} id={slugifyAnchor(product.title)} className="anchor-target">
+                <article className="group rounded-[1.6rem] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)]">
+                  <div className="mobile-card-icon inline-flex rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                    <ProductIcon kind={product.icon} />
+                  </div>
+                  <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">{product.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">{product.description}</p>
+                  <p className="mt-4 text-sm leading-7 text-slate-600">{product.summary}</p>
+                  <p className="mt-4 text-sm leading-7 text-slate-600">{product.spotlight}</p>
+                  <ul className="mt-5 space-y-3">
+                    {product.features.slice(0, 3).map((feature) => (
+                      <li key={feature} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
+                        <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-all duration-300 group-hover:bg-blue-500" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                {"href" in product && typeof product.href === "string" ? (
-                  <Link
-                    href={product.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
-                  >
-                    Visit Website <span aria-hidden="true">→</span>
-                  </Link>
-                ) : null}
-              </article>
+                  {"href" in product && typeof product.href === "string" ? (
+                    <Link
+                      href={product.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
+                    >
+                      Visit Website <span aria-hidden="true">→</span>
+                    </Link>
+                  ) : null}
+                </article>
+              </div>
             ))}
           </div>
         </Container>

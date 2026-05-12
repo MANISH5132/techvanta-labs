@@ -491,8 +491,17 @@ function accentClasses(accent: Product["accent"]) {
   }
 }
 
+function slugifyAnchor(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
 function ProductPreview({ product, variant = "desktop" }: { product: Product; variant?: "desktop" | "mobile" }) {
   const accent = accentClasses(product.accent);
+  const productHref = `/products#${slugifyAnchor(product.title)}`;
 
   return (
     <>
@@ -536,7 +545,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
           </div>
 
           <Link
-            href="/products"
+            href={productHref}
             className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
           >
             View Product <span aria-hidden="true">→</span>
@@ -576,7 +585,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
           </div>
 
           <Link
-            href="/products"
+            href={productHref}
             className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
           >
             View Product <span aria-hidden="true">→</span>
