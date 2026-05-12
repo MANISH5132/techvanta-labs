@@ -233,10 +233,10 @@ export default function ProductsPage({ searchParams }: { searchParams?: { highli
             </div>
           </div>
 
-          <div className={`mt-8 hidden gap-5 md:grid md:grid-cols-2 ${spotlightGridCols}`}>
+          <div className={`mt-8 hidden gap-5 md:grid md:auto-rows-fr md:grid-cols-2 ${spotlightGridCols}`}>
             {products.map((product) => (
-              <div key={product.title} id={slugifyAnchor(product.title)} className="anchor-target">
-                <article className="group rounded-[1.6rem] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)]">
+              <div key={product.title} id={slugifyAnchor(product.title)} className="anchor-target h-full">
+                <article className="group flex h-full flex-col rounded-[1.6rem] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)]">
                   <div className="mobile-card-icon inline-flex rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
                     <ProductIcon kind={product.icon} />
                   </div>
@@ -258,7 +258,7 @@ export default function ProductsPage({ searchParams }: { searchParams?: { highli
                       href={product.href}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
+                      className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1"
                     >
                       Visit Website <span aria-hidden="true">→</span>
                     </Link>
