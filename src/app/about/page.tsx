@@ -130,6 +130,27 @@ export default function AboutPage() {
     },
   ];
 
+  const valuesHoverImages: Record<string, string> = {
+    "Engineering With Purpose":
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80",
+    "Transparency That Builds Trust":
+      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80",
+    "Innovation That Stays Practical":
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
+    "Security at the Core":
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
+    "Client-Centric Always":
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80",
+    "Quality Without Compromise":
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
+    "Growth Through Collaboration":
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80",
+  };
+
+  function getValueHoverImage(title: string) {
+    return valuesHoverImages[title] ?? valuesHoverImages["Engineering With Purpose"];
+  }
+
   const approach = [
     { step: "01", title: "Understand", description: "We begin by understanding your business needs, goals, and constraints.", icon: "Mission" },
     { step: "02", title: "Design", description: "We shape the right solution with clarity, structure, and budget discipline.", icon: "Corporate" },
@@ -274,13 +295,27 @@ export default function AboutPage() {
               {values.map((item) => (
                 <article
                   key={item.title}
-                  className="group w-full max-w-[24rem] sm:w-[calc(50%-0.5rem)] xl:w-[calc(33.333%-0.9rem)] rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_36px_rgba(37,99,235,0.08)]"
+                  className="group relative w-full max-w-[24rem] overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_36px_rgba(37,99,235,0.08)] sm:w-[calc(50%-0.5rem)] xl:w-[calc(33.333%-0.9rem)]"
                 >
-                  <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
-                    <AboutIcon kind={item.icon} />
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    style={{ backgroundImage: `url(${getValueHoverImage(item.title)})` }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold tracking-tight text-slate-950">{item.title}</h3>
-                  <p className="mt-3 line-clamp-2 text-sm leading-7 text-slate-600">{item.description}</p>
+
+                  <div className="relative z-10">
+                    <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:backdrop-blur-sm">
+                      <AboutIcon kind={item.icon} />
+                    </div>
+                    <h3 className="mt-4 text-lg font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 line-clamp-2 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+                      {item.description}
+                    </p>
+                  </div>
                 </article>
               ))}
             </div>
