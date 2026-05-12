@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { ServicesSlider } from "@/components/services/ServicesSlider";
 import { Container } from "@/components/ui/Container";
+import { HashFlash } from "@/components/ui/HashFlash";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -308,6 +309,7 @@ function ServiceIcon({ kind, className = "" }: { kind: string; className?: strin
 export default function ServicesPage({ searchParams }: { searchParams?: { slide?: string } }) {
   return (
     <div className="bg-white text-slate-950">
+      <HashFlash />
       <ServicesSlider initialSlide={searchParams?.slide} />
 
       <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-16">
