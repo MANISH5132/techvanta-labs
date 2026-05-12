@@ -47,8 +47,13 @@ export function HashFlash() {
 
 export function TargetFlash({ targetId, scroll }: { targetId?: string; scroll?: boolean }) {
   useEffect(() => {
-    if (!targetId) return;
-    flashTarget(targetId, { scroll });
+    const resolvedTargetId =
+      targetId ??
+      new URLSearchParams(window.location.search).get("highlight") ??
+      undefined;
+
+    if (!resolvedTargetId) return;
+    flashTarget(resolvedTargetId, { scroll });
   }, [targetId, scroll]);
 
   return null;
