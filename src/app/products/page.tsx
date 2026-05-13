@@ -173,7 +173,7 @@ function SpotlightCard({
 
       <div className="relative z-10 flex h-full flex-col">
         <div>
-          <div className="mobile-card-icon inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+          <div className="mobile-card-icon inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:shadow-[0_0_0_6px_rgba(255,255,255,0.10)]">
             <ProductIcon kind={product.icon} />
           </div>
       <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">{product.title}</h3>
@@ -271,7 +271,7 @@ export default function ProductsPage({ searchParams }: { searchParams?: { highli
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
                   </div>
 
-                  <div className="mobile-card-icon relative z-10 inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                  <div className="mobile-card-icon relative z-10 inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:shadow-[0_0_0_6px_rgba(255,255,255,0.10)]">
                     <ProductIcon kind={product.icon} />
                   </div>
                   <h3 className="relative mt-4 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">{product.title}</h3>
