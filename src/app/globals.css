@@ -15,13 +15,16 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  line-height: 1.55;
   overscroll-behavior-y: none;
 }
 
 h1,
 h2,
 h3,
-h4 {
+h4,
+h5,
+h6 {
   letter-spacing: -0.04em;
 }
 
@@ -91,10 +94,12 @@ svg {
 
 .animate-float-slow {
   animation: float-slow 8s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-blob {
   animation: blob 16s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-shimmer {

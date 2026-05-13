@@ -13,6 +13,7 @@ type MobileSliderCardProps = {
   slides: ReadonlyArray<SlideOption>;
   activeIndex: number;
   onSelect: (index: number) => void;
+  priority?: boolean;
 };
 
 const twoLineClamp: CSSProperties = {
@@ -30,12 +31,20 @@ export function MobileSliderCard({
   slides,
   activeIndex,
   onSelect,
+  priority = false,
 }: MobileSliderCardProps) {
   return (
     <div className="mt-6 xl:hidden">
       <div className="border border-slate-300 bg-white px-4 py-4 shadow-none sm:px-5 sm:py-5">
         <div className="relative h-[clamp(240px,28vw,340px)] overflow-hidden bg-slate-100">
-          <Image src={image} alt={imageAlt} fill sizes="100vw" className="object-cover object-right" />
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            priority={priority}
+            sizes="100vw"
+            className="object-cover object-right"
+          />
         </div>
 
         <div className="flex min-h-[108px] flex-col items-center justify-start px-2 py-4 text-center">

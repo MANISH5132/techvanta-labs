@@ -15,11 +15,33 @@ export function Hero() {
   const activeSlide = slides[activeIndex];
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % slides.length);
-    }, 4000);
+    let intervalId: number | undefined;
 
-    return () => window.clearInterval(interval);
+    const start = () => {
+      if (intervalId !== undefined) return;
+      intervalId = window.setInterval(() => {
+        setActiveIndex((current) => (current + 1) % slides.length);
+      }, 4000);
+    };
+
+    const stop = () => {
+      if (intervalId === undefined) return;
+      window.clearInterval(intervalId);
+      intervalId = undefined;
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden") stop();
+      else start();
+    };
+
+    onVisibilityChange();
+    document.addEventListener("visibilitychange", onVisibilityChange, { passive: true });
+
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      stop();
+    };
   }, [slides.length]);
 
   useEffect(() => {
@@ -44,7 +66,7 @@ export function Hero() {
           <p className="text-sm font-semibold uppercase tracking-[0.28em] text-blue-600">
             Home
           </p>
-          <h1 className="mt-4 hidden text-[clamp(2.5rem,6vw,4.5rem)] font-bold tracking-tight text-slate-950 text-balance sm:block landscape:mt-3 landscape:text-[clamp(2rem,4.5vw,3.5rem)]">
+          <h1 className="mt-4 hidden text-[clamp(2.5rem,6vw,4.5rem)] font-semibold tracking-tight text-slate-950 text-balance sm:block landscape:mt-3 landscape:text-[clamp(2rem,4.5vw,3.5rem)]">
             {activeSlide.heading}
           </h1>
           <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600 lg:text-lg">
@@ -60,6 +82,7 @@ export function Hero() {
           slides={slides}
           activeIndex={activeIndex}
           onSelect={setActiveIndex}
+          priority
         />
 
         <div className="mt-6 hidden grid items-center gap-8 xl:grid xl:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] xl:gap-8 landscape:mt-4 landscape:gap-6">
@@ -126,7 +149,7 @@ export function Hero() {
 
                 <div className="mt-3 grid gap-4 sm:grid-cols-[minmax(0,1.12fr)_minmax(170px,0.88fr)] landscape:mt-2 landscape:gap-3">
                   <div className="flex h-full flex-col rounded-[1.5rem] border border-white/70 bg-white/90 p-4 shadow-sm">
-                    <p className="text-3xl font-bold tracking-tight text-slate-950">
+                    <p className="text-3xl font-semibold tracking-tight text-slate-950">
                       {activeSlide.centerTitle}
                     </p>
                     <p className="mt-2 text-sm leading-6 text-slate-600">
@@ -198,7 +221,7 @@ export function Hero() {
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">
               {activeSlide.label}
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 text-balance sm:text-4xl landscape:mt-1 landscape:text-[1.8rem]">
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 text-balance sm:text-4xl landscape:mt-1 landscape:text-[1.8rem]">
               {activeSlide.rightTitle}
             </h2>
             <p className="mt-2 text-base leading-7 text-slate-600">

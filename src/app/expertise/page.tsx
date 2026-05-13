@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ExpertiseSlider } from "@/components/expertise/ExpertiseSlider";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
 const expertiseHoverImages: Record<string, string> = {
   "Business Intelligence":
@@ -121,17 +122,27 @@ function ReasonIcon({ kind }: { kind: string }) {
   }
 }
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Expertise | TechVanta Labs",
   description: "Business intelligence, cloud, security, analytics, and app development expertise from TechVanta Labs.",
-};
+  pathname: "/expertise",
+  keywords: [
+    "business intelligence",
+    "business analytics",
+    "cloud computing",
+    "cyber security",
+    "app development",
+    "dashboards",
+    "data reporting",
+  ],
+});
 
 export default function ExpertisePage() {
   return (
     <div className="bg-white text-slate-950">
       <ExpertiseSlider />
 
-      <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-16">
+      <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-14">
         <Container>
           <div className="max-w-4xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
@@ -177,7 +188,7 @@ export default function ExpertisePage() {
         </Container>
       </section>
 
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
         <Container>
           <div className="max-w-4xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">

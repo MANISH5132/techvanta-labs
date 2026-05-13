@@ -3,11 +3,20 @@ import type { Metadata } from "next";
 import { AboutSlider } from "@/components/about/AboutSlider";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About | TechVanta Labs",
   description: "About TechVanta Labs, our mission, vision, and values.",
-};
+  pathname: "/about",
+  keywords: [
+    "about TechVanta Labs",
+    "software development company",
+    "technology partner",
+    "product engineering team",
+    "digital solutions agency",
+  ],
+});
 
 function AboutIcon({ kind, className = "" }: { kind: string; className?: string }) {
   const common = `h-5 w-5 text-slate-500 transition-colors duration-200 group-hover:text-white ${className}`.trim();
@@ -177,7 +186,7 @@ export default function AboutPage() {
       <AboutSlider />
 
       <div className="bg-white text-slate-950">
-        <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-16">
+        <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-14">
           <Container>
             <div className="max-w-5xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
@@ -214,7 +223,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
           <Container>
             <div className="grid gap-6 lg:grid-cols-2">
               <article className="group rounded-[2rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(37,99,235,0.12)]">
@@ -246,7 +255,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
           <Container>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
@@ -279,7 +288,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
           <Container>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">Values</p>
@@ -322,7 +331,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
           <Container>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">

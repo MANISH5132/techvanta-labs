@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { TargetFlash } from "@/components/ui/HashFlash";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
 function slugifyAnchor(value: string) {
   return value
@@ -208,10 +209,14 @@ function SpotlightCard({
   );
 }
 
-export const metadata: Metadata = {
-  title: "Products | TechVanta Labs",
-  description: "Product spotlight for FinEdge and Civica Core by TechVanta Labs.",
-};
+export function generateMetadata(): Metadata {
+  return buildPageMetadata({
+    title: "Products | TechVanta Labs",
+    description: "Product spotlight for FinEdge, Civica Core, and more by TechVanta Labs.",
+    pathname: "/products",
+    keywords: ["TechVanta Labs products", "SaaS products", "helpdesk", "video meetings", "lead management", "ERP concepts"],
+  });
+}
 
 export default function ProductsPage({ searchParams }: { searchParams?: { highlight?: string } }) {
   const products = site.productsPage.items;
@@ -222,7 +227,7 @@ export default function ProductsPage({ searchParams }: { searchParams?: { highli
       <TargetFlash targetId={searchParams?.highlight} scroll />
       <ProductsSlider />
 
-      <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-16">
+      <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-14">
         <Container>
           <SectionHeading
             eyebrow={site.productsPage.eyebrow}
@@ -299,7 +304,7 @@ export default function ProductsPage({ searchParams }: { searchParams?: { highli
         </Container>
       </section>
 
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
         <Container>
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">

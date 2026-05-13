@@ -4,12 +4,27 @@ import { ServicesSlider } from "@/components/services/ServicesSlider";
 import { Container } from "@/components/ui/Container";
 import { HashFlash } from "@/components/ui/HashFlash";
 import { site } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Services | TechVanta Labs",
   description:
     "Custom software, websites, mobile apps, branding, digital marketing, expertise, and support from TechVanta Labs.",
-};
+  pathname: "/services",
+  keywords: [
+    "custom software development",
+    "web development",
+    "mobile app development",
+    "ERP development",
+    "CRM development",
+    "LMS development",
+    "business intelligence",
+    "cloud computing",
+    "cyber security",
+    "digital marketing",
+    "branding",
+  ],
+});
 
 function AccentPill({ label }: { label: string }) {
   return (
@@ -329,7 +344,7 @@ export default function ServicesPage({ searchParams }: { searchParams?: { slide?
       <HashFlash />
       <ServicesSlider initialSlide={searchParams?.slide} />
 
-      <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-16">
+      <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-14">
         <Container>
           <div className="max-w-3xl">
             <AccentPill label={site.servicesPage.eyebrow} />
@@ -393,7 +408,7 @@ export default function ServicesPage({ searchParams }: { searchParams?: { slide?
         </Container>
       </section>
 
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
         <Container>
           <div className="max-w-3xl">
             <AccentPill label="Client Commitment & Support" />
@@ -419,7 +434,7 @@ export default function ServicesPage({ searchParams }: { searchParams?: { slide?
         </Container>
       </section>
 
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
         <Container>
           <div className="max-w-3xl">
             <AccentPill label="Our Expertise" />
@@ -446,7 +461,7 @@ export default function ServicesPage({ searchParams }: { searchParams?: { slide?
         </Container>
       </section>
 
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
         <Container>
           <div className="max-w-3xl">
             <AccentPill label="Why TechVanta Labs" />

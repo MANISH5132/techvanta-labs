@@ -14,7 +14,7 @@ export function SectionHeading({
   return (
     <div className="reveal-enter max-w-4xl">
       {eyebrow ? (
-        <p className="text-sm font-medium uppercase tracking-[0.24em] text-blue-600">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
           {eyebrow}
         </p>
       ) : null}

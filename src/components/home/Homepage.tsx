@@ -64,13 +64,22 @@ type Proof = {
   icon: "Team" | "Tailored" | "Scale" | "Support";
 };
 
+type Testimonial = {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+  highlight: string;
+};
+
 const heroSlides: Slide[] = [
   {
     label: "Strategy",
-    heading: "Intelligent Digital Solutions",
-    title: "Technology You Can Trust",
-    rightTitle: "Technology You Can Trust",
-    description: "We build secure digital systems that help teams work faster, make better decisions, and scale with confidence.",
+    heading: "Secure Digital Products Built for Growth",
+    title: "A Technology Partner You Can Trust",
+    rightTitle: "A Technology Partner You Can Trust",
+    description:
+      "From discovery to delivery, we design and build secure, scalable software that streamlines operations and strengthens decision-making.",
     image: sliderImages.home.strategy,
     imageAlt: "Modern workspace with sleek screens and software dashboards",
     metric: "4 week",
@@ -78,10 +87,11 @@ const heroSlides: Slide[] = [
   },
   {
     label: "Engineering",
-    heading: "Custom Software & Platforms",
+    heading: "Custom Software That Fits Your Workflow",
     title: "Built Around Your Business",
     rightTitle: "Built Around Your Business",
-    description: "From ERP and CRM to custom platforms, we shape clean interfaces and reliable workflows around real operations.",
+    description:
+      "ERP, CRM, portals, and internal tools—engineered to match how your team works today, with clean UX and dependable performance.",
     image: sliderImages.home.engineering,
     imageAlt: "Developer working with a clean software interface on a laptop",
     metric: "99%",
@@ -89,10 +99,11 @@ const heroSlides: Slide[] = [
   },
   {
     label: "Innovation",
-    heading: "Web, Mobile & Cloud",
+    heading: "Premium Web & Mobile Experiences",
     title: "Digital Products That Grow",
     rightTitle: "Digital Products That Grow",
-    description: "We create responsive web and mobile experiences that feel premium, perform smoothly, and support daily use.",
+    description:
+      "We craft responsive web and mobile products that feel premium, load fast, and convert—built to scale with your business.",
     image: sliderImages.home.innovation,
     imageAlt: "Team collaboration around digital product planning",
     metric: "24/7",
@@ -100,10 +111,11 @@ const heroSlides: Slide[] = [
   },
   {
     label: "Security",
-    heading: "Analytics & Security",
+    heading: "Analytics & Security You Can Rely On",
     title: "Secure, Insightful, Reliable",
     rightTitle: "Secure, Insightful, Reliable",
-    description: "Governance, analytics, and resilient architecture come together to keep your business informed and protected.",
+    description:
+      "We combine governance, analytics, and resilient architecture so your data stays protected and your teams stay informed.",
     image: sliderImages.home.security,
     imageAlt: "Analyst reviewing secure data dashboards",
     metric: "Blue",
@@ -300,6 +312,33 @@ const proofs: Proof[] = [
     title: "Client-Centric Support",
     description: "Clear communication and dependable after-launch partnership.",
     icon: "Support",
+  },
+];
+
+const testimonials: Testimonial[] = [
+  {
+    quote:
+      "TechVanta Labs felt like an extension of our team. Clear communication, thoughtful UX, and delivery we could rely on.",
+    name: "Operations Lead",
+    role: "Operations",
+    company: "Services Company",
+    highlight: "Reliable delivery",
+  },
+  {
+    quote:
+      "They translated messy requirements into a clean, secure platform. The build quality and attention to detail was genuinely premium.",
+    name: "Founder",
+    role: "Founder",
+    company: "Growing Startup",
+    highlight: "Secure platform build",
+  },
+  {
+    quote:
+      "We finally have dashboards leadership trusts. The insights are clear, and the system performs smoothly even with daily usage.",
+    name: "Product Manager",
+    role: "Product",
+    company: "B2B Team",
+    highlight: "BI & dashboards",
   },
 ];
 
@@ -617,30 +656,33 @@ export function Homepage() {
   const productsScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % heroSlides.length);
-    }, 5000);
+    let intervalId: number | undefined;
 
-    return () => window.clearInterval(interval);
-  }, []);
+    const start = () => {
+      if (intervalId !== undefined) return;
+      intervalId = window.setInterval(() => {
+        setActiveIndex((current) => (current + 1) % heroSlides.length);
+      }, 5000);
+    };
 
-  useEffect(() => {
-    const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const stop = () => {
+      if (intervalId === undefined) return;
+      window.clearInterval(intervalId);
+      intervalId = undefined;
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" },
-    );
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden") stop();
+      else start();
+    };
 
-    elements.forEach((element) => observer.observe(element));
+    onVisibilityChange();
+    document.addEventListener("visibilitychange", onVisibilityChange, { passive: true });
 
-    return () => observer.disconnect();
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      stop();
+    };
   }, []);
 
   const slide = heroSlides[activeIndex];
@@ -683,6 +725,7 @@ export function Homepage() {
             slides={heroSlides}
             activeIndex={activeIndex}
             onSelect={setActiveIndex}
+            priority
           />
 
           <div className="mt-8 hidden grid items-center gap-10 xl:grid lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] landscape:mt-5 landscape:gap-6">
@@ -755,15 +798,15 @@ export function Homepage() {
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row landscape:mt-4 landscape:flex-row">
                   <Link
                     href="/services"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-7 py-4 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(37,99,235,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-7 py-4 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(37,99,235,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
                   >
-                    Explore Services <span aria-hidden="true">→</span>
+                    Explore Solutions <span aria-hidden="true">→</span>
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center rounded-full border border-blue-200 bg-white px-7 py-4 text-sm font-semibold text-slate-900 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700"
+                    className="inline-flex items-center justify-center rounded-full border border-blue-200 bg-white px-7 py-4 text-sm font-semibold text-slate-900 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
                   >
-                    Contact Us
+                    Schedule a Call
                   </Link>
                 </div>
               </div>
@@ -772,7 +815,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="services" className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-16">
+      <section id="services" className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-14">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -785,7 +828,10 @@ export function Homepage() {
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
             {services.map((service, index) => (
               <Reveal key={service.title} delay={index * 60} className="h-full">
-                <Link href={service.href} className="block h-full">
+                <Link
+                  href={service.href}
+                  className="block h-full rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
+                >
                   <article className="group flex h-full flex-col rounded-[24px] border border-blue-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(37,99,235,0.12)]">
                     <div className="flex items-center justify-between">
                       <div className="mobile-card-icon rounded-2xl border border-blue-100 bg-white p-3 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
@@ -817,7 +863,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="products" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+      <section id="products" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
         <div className={shell}>
           <Reveal>
             <div className="max-w-2xl">
@@ -874,7 +920,7 @@ export function Homepage() {
                 type="button"
                 aria-label="Scroll products left"
                 onClick={() => scrollProductsBy("left")}
-                className="absolute left-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-blue-100 bg-white/90 text-slate-700 shadow-sm backdrop-blur transition-all duration-200 hover:border-blue-200 hover:text-blue-700 hover:shadow-md lg:inline-flex"
+                className="absolute left-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-blue-100 bg-white/90 text-slate-700 shadow-sm backdrop-blur transition-all duration-200 hover:border-blue-200 hover:text-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 lg:inline-flex"
               >
                 <span aria-hidden="true">←</span>
               </button>
@@ -882,7 +928,7 @@ export function Homepage() {
                 type="button"
                 aria-label="Scroll products right"
                 onClick={() => scrollProductsBy("right")}
-                className="absolute right-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-blue-100 bg-white/90 text-slate-700 shadow-sm backdrop-blur transition-all duration-200 hover:border-blue-200 hover:text-blue-700 hover:shadow-md lg:inline-flex"
+                className="absolute right-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-blue-100 bg-white/90 text-slate-700 shadow-sm backdrop-blur transition-all duration-200 hover:border-blue-200 hover:text-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 lg:inline-flex"
               >
                 <span aria-hidden="true">→</span>
               </button>
@@ -891,7 +937,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
         <div className={shell}>
           <Reveal>
             <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
@@ -959,7 +1005,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -990,7 +1036,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="expertise" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+      <section id="expertise" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -1046,7 +1092,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="why" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+      <section id="why" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -1077,7 +1123,59 @@ export function Homepage() {
         </div>
       </section>
 
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+      <section id="testimonials" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+        <div className={shell}>
+          <Reveal>
+            <SectionLabel
+              eyebrow="Testimonials"
+              title="Trusted by teams that care about quality"
+              description="A calm, senior-led build process—designed to earn trust through clarity, craftsmanship, and delivery."
+            />
+          </Reveal>
+
+          <div className="mt-8 grid gap-4 lg:grid-cols-3">
+            {testimonials.map((item, index) => (
+              <Reveal key={`${item.company}-${item.highlight}`} delay={index * 70} className="h-full">
+                <article className="group flex h-full flex-col rounded-[24px] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(37,99,235,0.12)]">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 ring-1 ring-blue-100">
+                      {item.highlight}
+                    </span>
+                    <div className="flex items-center gap-1 text-blue-600">
+                      {Array.from({ length: 5 }).map((_, starIndex) => (
+                        <svg
+                          key={starIndex}
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                          className="h-4 w-4 fill-current"
+                        >
+                          <path d="M12 17.3 6.2 20.6l1.1-6.6-4.8-4.6 6.7-1L12 2l2.8 6.4 6.7 1-4.8 4.6 1.1 6.6z" />
+                        </svg>
+                      ))}
+                    </div>
+                  </div>
+
+                  <p className="mt-5 text-sm leading-7 text-slate-600">
+                    “{item.quote}”
+                  </p>
+
+                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-blue-100 pt-4">
+                    <div>
+                      <p className="text-sm font-semibold tracking-tight text-slate-950">{item.name}</p>
+                      <p className="mt-1 text-xs font-medium text-slate-500">
+                        {item.role} · {item.company}
+                      </p>
+                    </div>
+                    <span className="h-10 w-10 rounded-2xl border border-blue-100 bg-white shadow-sm" />
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
         <div className={shell}>
           <Reveal>
             <div className="overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#0b57d0_0%,#1664e4_45%,#2d7ff9_100%)] p-6 text-white shadow-[0_24px_80px_rgba(37,99,235,0.28)] lg:p-8">
@@ -1095,7 +1193,7 @@ export function Homepage() {
                 <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-blue-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-blue-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-4 focus-visible:ring-offset-blue-700"
                   >
                     Contact Us
                     <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
@@ -1110,7 +1208,7 @@ export function Homepage() {
                   </Link>
                   <Link
                     href="/services"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/15"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/15 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-4 focus-visible:ring-offset-blue-700"
                   >
                     Explore Services
                     <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { getSiteUrl } from "@/lib/seo";
 
-const siteUrl = new URL("https://techvanta-labs.vercel.app");
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   title: {

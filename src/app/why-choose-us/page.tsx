@@ -5,11 +5,14 @@ import { WhyChooseUsVisual } from "@/components/why-choose-us/WhyChooseUsVisual"
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Why Choose Us | TechVanta Labs",
   description: site.whyChooseUsPage.description,
-};
+  pathname: "/why-choose-us",
+  keywords: ["technology partner", "senior-led delivery", "scalable software", "reliable engineering", "client-first delivery"],
+});
 
 function WhyChooseUsIcon({ kind }: { kind: string }) {
   const common = "h-5 w-5 transition-all duration-300";
@@ -115,7 +118,7 @@ export default function WhyChooseUsPage() {
     <div className="bg-white text-slate-950">
       <WhyChooseUsSlider />
 
-      <section className="bg-white pt-0 pb-8 sm:pt-6 sm:pb-8 lg:py-10 xl:py-16">
+      <section className="bg-white pt-0 pb-8 sm:pt-6 sm:pb-8 lg:py-10 xl:py-14">
         <Container>
           <SectionHeading
             eyebrow={site.whyChooseUsPage.eyebrow}

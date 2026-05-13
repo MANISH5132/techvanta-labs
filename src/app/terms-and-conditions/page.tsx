@@ -4,12 +4,15 @@ import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms & Conditions | TechVanta Labs",
   description:
     "Read the Terms & Conditions that govern access to and use of TechVanta Labs' website, services, products, and platforms.",
-};
+  pathname: "/terms-and-conditions",
+  keywords: ["terms and conditions", "legal", "website terms", "service terms"],
+});
 
 function IconFrame({ children }: { children: ReactNode }) {
   return <svg viewBox="0 0 24 24" className="h-5 w-5">{children}</svg>;
@@ -270,7 +273,7 @@ function BulletList({ items }: { items: string[] }) {
 export default function TermsPage() {
   return (
     <div className="bg-white text-slate-950">
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
         <Container>
           <div className="max-w-4xl">
             <SectionHeading

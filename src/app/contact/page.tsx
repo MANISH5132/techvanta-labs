@@ -5,11 +5,14 @@ import { ClientBriefForm } from "@/components/contact/ClientBriefForm";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact | TechVanta Labs",
   description: "Contact TechVanta Labs for software, website, app, and digital solutions.",
-};
+  pathname: "/contact",
+  keywords: ["contact TechVanta Labs", "request a quote", "project inquiry", "software agency contact"],
+});
 
 function ContactIcon({ kind }: { kind: "email" | "phone" | "address" }) {
   switch (kind) {
@@ -186,7 +189,7 @@ function InfoPanel({
 export default function ContactPage() {
   return (
     <div className="bg-white text-slate-950">
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-16">
+      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
         <Container>
           <SectionHeading
             eyebrow="Contact"
