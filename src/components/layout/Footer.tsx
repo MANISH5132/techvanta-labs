@@ -274,9 +274,9 @@ export function Footer() {
                 src="/brand/techvanta-mark.png"
                 alt=""
                 aria-hidden="true"
-                width={36}
-                height={36}
-                className="h-9 w-9 shrink-0"
+                width={44}
+                height={44}
+                className="h-10 w-10 shrink-0"
               />
               <p className="text-center text-2xl font-semibold tracking-[-0.04em] text-slate-950">
                 {site.companyInfo.name}
@@ -324,9 +324,9 @@ export function Footer() {
                   src="/brand/techvanta-mark.png"
                   alt=""
                   aria-hidden="true"
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 shrink-0"
+                  width={48}
+                  height={48}
+                  className="h-11 w-11 shrink-0"
                 />
                 <p className="text-2xl font-semibold tracking-[-0.05em] text-slate-950 sm:text-3xl">
                   {site.companyInfo.name}
@@ -381,9 +381,9 @@ export function Footer() {
                   src="/brand/techvanta-mark.png"
                   alt=""
                   aria-hidden="true"
-                  width={48}
-                  height={48}
-                  className="h-11 w-11 shrink-0"
+                  width={56}
+                  height={56}
+                  className="h-12 w-12 shrink-0"
                 />
                 <p className="text-4xl font-light tracking-[-0.05em] text-slate-950 sm:text-5xl">
                   {site.companyInfo.name}
