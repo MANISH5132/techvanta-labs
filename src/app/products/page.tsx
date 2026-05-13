@@ -171,7 +171,7 @@ function SpotlightCard({
         className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(96,165,250,0.14),transparent_38%),linear-gradient(180deg,rgba(255,255,255,0.32),rgba(255,255,255,0))]"
       />
 
-      <div className="relative flex h-full flex-col">
+      <div className="relative z-10 flex h-full flex-col">
         <div>
           <div className="mobile-card-icon inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
             <ProductIcon kind={product.icon} />
@@ -271,14 +271,14 @@ export default function ProductsPage({ searchParams }: { searchParams?: { highli
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
                   </div>
 
-                  <div className="mobile-card-icon inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                  <div className="mobile-card-icon relative z-10 inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
                     <ProductIcon kind={product.icon} />
                   </div>
                   <h3 className="relative mt-4 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">{product.title}</h3>
                   <p className="relative mt-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{product.description}</p>
                   <p className="relative mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{product.summary}</p>
                   <p className="relative mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{product.spotlight}</p>
-                  <ul className="mt-5 space-y-3">
+                  <ul className="relative z-10 mt-5 space-y-3">
                     {product.features.slice(0, 3).map((feature) => (
                       <li key={feature} className="flex items-start gap-3 text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
                         <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-all duration-300 group-hover:bg-white" />
