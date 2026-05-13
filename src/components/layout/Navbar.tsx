@@ -108,7 +108,7 @@ export function Navbar() {
       <div className="mx-auto flex min-h-[72px] w-full max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 md:px-8 lg:px-12">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 whitespace-nowrap text-[16px] font-semibold tracking-tight text-slate-950 transition-colors duration-200 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 sm:text-[18px] lg:text-[20px]"
+          className="flex max-w-[min(220px,70vw)] shrink-0 items-center gap-2 whitespace-nowrap text-[16px] font-semibold tracking-tight text-slate-950 transition-colors duration-200 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 sm:max-w-none sm:text-[18px] lg:text-[20px]"
         >
           <Image
             src="/brand/techvanta-mark.svg"
@@ -119,7 +119,7 @@ export function Navbar() {
             className="h-7 w-7 shrink-0 sm:h-8 sm:w-8"
             priority
           />
-          {site.companyInfo.name}
+          <span className="truncate">{site.companyInfo.name}</span>
         </Link>
 
         <nav className="hidden flex-1 items-center justify-center gap-6 xl:gap-8 xl:flex">

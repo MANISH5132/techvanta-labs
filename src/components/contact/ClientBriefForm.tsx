@@ -42,7 +42,7 @@ function ProjectFormField({
   onChange: (name: keyof FormState, value: string) => void;
 }) {
   const baseClass =
-    "mt-2 w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-slate-950 shadow-sm outline-none transition-all duration-200 placeholder:text-slate-400 focus:ring-4";
+    "mt-2 w-full rounded-xl border bg-white px-4 py-2.5 text-base text-slate-950 shadow-sm outline-none transition-all duration-200 placeholder:text-slate-400 focus:ring-4 sm:text-sm";
 
   const stateClasses =
     status === "valid"
