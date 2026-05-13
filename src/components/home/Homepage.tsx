@@ -1166,7 +1166,16 @@ export function Homepage() {
                         {item.role} · {item.company}
                       </p>
                     </div>
-                    <span className="h-10 w-10 rounded-2xl border border-blue-100 bg-white shadow-sm" />
+                    <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-blue-100 bg-white shadow-sm">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 text-blue-600">
+                        <circle cx="12" cy="12" r="2.1" fill="currentColor" />
+                        <g fill="none" stroke="currentColor" strokeWidth="1.6">
+                          <ellipse cx="12" cy="12" rx="8.6" ry="3.6" />
+                          <ellipse cx="12" cy="12" rx="8.6" ry="3.6" transform="rotate(60 12 12)" />
+                          <ellipse cx="12" cy="12" rx="8.6" ry="3.6" transform="rotate(120 12 12)" />
+                        </g>
+                      </svg>
+                    </span>
                   </div>
                 </article>
               </Reveal>
