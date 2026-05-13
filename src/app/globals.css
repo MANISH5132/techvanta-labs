@@ -19,6 +19,108 @@ body {
   overscroll-behavior-y: none;
 }
 
+:root {
+  --tv-bg: #ffffff;
+  --tv-surface: #ffffff;
+  --tv-surface-2: #f8fafc;
+  --tv-text: #020617;
+  --tv-muted: #475569;
+  --tv-muted-2: #64748b;
+  --tv-border: rgba(148, 163, 184, 0.25);
+  --tv-border-soft: rgba(96, 165, 250, 0.25);
+  --tv-selection: rgba(37, 99, 235, 0.16);
+}
+
+.dark {
+  color-scheme: dark;
+  --tv-bg: #0f1115;
+  --tv-surface: #12141a;
+  --tv-surface-2: #171a21;
+  --tv-text: #e5e7eb;
+  --tv-muted: #cbd5e1;
+  --tv-muted-2: #94a3b8;
+  --tv-border: rgba(148, 163, 184, 0.18);
+  --tv-border-soft: rgba(96, 165, 250, 0.22);
+  --tv-selection: rgba(96, 165, 250, 0.22);
+}
+
+body {
+  background: var(--tv-bg);
+  color: var(--tv-text);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+::selection {
+  background: var(--tv-selection);
+  color: var(--tv-text);
+}
+
+/* Dark-mode utility overrides (keeps layouts intact, updates only colors). */
+.dark :where(.bg-white) {
+  background-color: var(--tv-surface) !important;
+}
+
+.dark :where(.bg-slate-50) {
+  background-color: var(--tv-surface-2) !important;
+}
+
+.dark :where(.text-slate-950, .text-black) {
+  color: var(--tv-text) !important;
+}
+
+.dark :where(.text-slate-900) {
+  color: var(--tv-text) !important;
+}
+
+.dark :where(.text-slate-700) {
+  color: var(--tv-muted) !important;
+}
+
+.dark :where(.text-slate-600, .text-slate-500, .text-slate-400) {
+  color: var(--tv-muted-2) !important;
+}
+
+.dark :where(.border-slate-200, .border-slate-300) {
+  border-color: var(--tv-border) !important;
+}
+
+.dark :where(.border-blue-100, .border-blue-200) {
+  border-color: var(--tv-border-soft) !important;
+}
+
+.dark :where(.bg-blue-50) {
+  background-color: rgba(37, 99, 235, 0.12) !important;
+}
+
+.dark :where(.bg-white\\/90, .bg-white\\/95) {
+  background-color: rgba(18, 20, 26, 0.88) !important;
+}
+
+.dark :where(.from-white) {
+  --tw-gradient-from: var(--tv-bg) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(15, 17, 21, 0) var(--tw-gradient-to-position) !important;
+}
+
+.dark :where(.via-white) {
+  --tw-gradient-via: var(--tv-surface) var(--tw-gradient-via-position) !important;
+}
+
+.dark :where(.to-blue-50) {
+  --tw-gradient-to: rgba(37, 99, 235, 0.12) var(--tw-gradient-to-position) !important;
+}
+
+.dark :where(.shadow-sm, .shadow-md, .shadow-lg) {
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.42) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+
 h1,
 h2,
 h3,
@@ -42,11 +144,6 @@ video,
 canvas,
 svg {
   display: block;
-}
-
-::selection {
-  background: rgba(37, 99, 235, 0.16);
-  color: #020617;
 }
 
 @keyframes float-slow {
