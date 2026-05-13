@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { site } from "@/data/site";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 function NavIcon({ label, className }: { label: string; className?: string }) {
   const shared = className ?? "h-4 w-4";
@@ -150,8 +149,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-3 xl:flex">
-          <ThemeToggle />
+        <div className="hidden shrink-0 xl:block">
           <Link
             href="/contact"
             className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
@@ -168,8 +166,6 @@ export function Navbar() {
             </svg>
           </Link>
         </div>
-
-        <ThemeToggle className="mr-2 xl:hidden" />
 
         <button
           type="button"

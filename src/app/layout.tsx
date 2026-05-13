@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Script from "next/script";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { getSiteUrl } from "@/lib/seo";
@@ -75,10 +74,6 @@ export const metadata: Metadata = {
     email: false,
     address: false,
   },
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1115" },
-  ],
 };
 
 export default function RootLayout({
@@ -87,15 +82,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full" suppressHydrationWarning>
-      <body className="min-h-full overflow-x-hidden antialiased">
-        <Script
-          id="theme-init"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var key="theme";var mode=localStorage.getItem(key)||"system";var prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var useDark=mode==="dark"||(mode==="system"&&prefersDark);var root=document.documentElement;root.dataset.theme=mode;if(useDark)root.classList.add("dark");}catch(e){}})();`,
-          }}
-        />
+    <html lang="en" className="h-full">
+      <body className="min-h-full overflow-x-hidden bg-white text-black antialiased">
         <div className="flex min-h-screen flex-col">
           <a
             href="#content"
