@@ -190,7 +190,7 @@ function SectionCard({
       {hasHoverImage ? (
         <div className="hover-image-overlay pointer-events-none absolute inset-0">
           <Image
-            src={hoverImage}
+            src={hoverImage!}
             alt=""
             aria-hidden="true"
             fill
@@ -385,11 +385,16 @@ function ServiceIcon({ kind, className = "" }: { kind: string; className?: strin
   }
 }
 
-export default function ServicesPage({ searchParams }: { searchParams?: { slide?: string } }) {
+export default async function ServicesPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ slide?: string }>;
+}) {
+  const resolvedSearchParams = await searchParams;
   return (
     <div className="bg-white text-slate-950">
       <HashFlash />
-      <ServicesSlider initialSlide={searchParams?.slide} />
+      <ServicesSlider initialSlide={resolvedSearchParams?.slide} />
 
       <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-14">
         <Container>

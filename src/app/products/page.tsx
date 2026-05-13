@@ -218,13 +218,18 @@ export function generateMetadata(): Metadata {
   });
 }
 
-export default function ProductsPage({ searchParams }: { searchParams?: { highlight?: string } }) {
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ highlight?: string }>;
+}) {
+  const resolvedSearchParams = await searchParams;
   const products = site.productsPage.items;
   const spotlightGridCols = products.length === 4 ? "xl:grid-cols-2" : products.length > 2 ? "xl:grid-cols-3" : "xl:grid-cols-2";
 
   return (
     <div className="bg-white text-slate-950">
-      <TargetFlash targetId={searchParams?.highlight} scroll />
+      <TargetFlash targetId={resolvedSearchParams?.highlight} scroll />
       <ProductsSlider />
 
       <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-14">
