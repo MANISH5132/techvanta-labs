@@ -177,6 +177,8 @@ function SectionCard({
   hoverImage?: string;
   inverse?: boolean;
 }) {
+  const hasHoverImage = !inverse && Boolean(hoverImage);
+
   return (
     <article
       className={`group relative overflow-hidden rounded-[1.5rem] border p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 ${
@@ -185,7 +187,7 @@ function SectionCard({
           : "border-slate-200 bg-white hover:border-blue-200 hover:shadow-[0_24px_60px_rgba(37,99,235,0.18)]"
       }`}
     >
-      {!inverse && hoverImage ? (
+      {hasHoverImage ? (
         <div className="hover-image-overlay pointer-events-none absolute inset-0">
           <Image
             src={hoverImage}
@@ -212,14 +214,14 @@ function SectionCard({
         </div>
         <h3
           className={`mt-5 text-xl font-semibold tracking-tight transition-colors duration-300 ${
-            inverse ? "text-white" : "text-slate-950 group-hover:text-white"
+            inverse ? "text-white" : hasHoverImage ? "text-slate-950 group-hover:text-white" : "text-slate-950"
           }`}
         >
           {title}
         </h3>
         <p
           className={`mt-3 text-sm leading-7 transition-colors duration-300 ${
-            inverse ? "text-slate-300" : "text-slate-600 group-hover:text-slate-200"
+            inverse ? "text-slate-300" : hasHoverImage ? "text-slate-600 group-hover:text-slate-200" : "text-slate-600"
           }`}
         >
           {description}
