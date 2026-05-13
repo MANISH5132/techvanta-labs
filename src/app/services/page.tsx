@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 import { ServicesSlider } from "@/components/services/ServicesSlider";
 import { Container } from "@/components/ui/Container";
@@ -92,6 +93,23 @@ function getServiceHoverImage(title: string) {
   return serviceHoverImages[title] ?? serviceHoverImages["Custom Software Development"];
 }
 
+const expertiseHoverImages: Record<string, string> = {
+  "Business Intelligence":
+    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+  "Cloud Computing":
+    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
+  "Cyber Security":
+    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
+  "Business Analytics":
+    "https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&w=1400&q=80",
+  "App Development":
+    "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=80",
+};
+
+function getExpertiseHoverImage(title: string) {
+  return expertiseHoverImages[title] ?? expertiseHoverImages["Business Intelligence"];
+}
+
 const commitmentItems = [
   {
     icon: "Support",
@@ -150,36 +168,63 @@ function SectionCard({
   title,
   description,
   icon,
+  hoverImage,
   inverse = false,
 }: {
   title: string;
   description: string;
   icon: string;
+  hoverImage?: string;
   inverse?: boolean;
 }) {
   return (
     <article
-      className={`group rounded-[1.5rem] border p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 ${
+      className={`group relative overflow-hidden rounded-[1.5rem] border p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 ${
         inverse
           ? "border-slate-200 bg-slate-950 text-white hover:border-blue-400 hover:shadow-[0_24px_60px_rgba(37,99,235,0.26)]"
           : "border-slate-200 bg-white hover:border-blue-200 hover:shadow-[0_24px_60px_rgba(37,99,235,0.18)]"
       }`}
     >
-      <div
-        className={`inline-flex rounded-2xl p-3 shadow-sm ring-1 ring-inset transition-colors duration-300 [&>svg]:h-6 [&>svg]:w-6 ${
-          inverse
-                    ? "mobile-card-icon bg-white/10 text-slate-300 ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
-                    : "mobile-card-icon bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600"
-        }`}
-      >
-        <SectionIcon kind={icon} />
+      {!inverse && hoverImage ? (
+        <div className="hover-image-overlay pointer-events-none absolute inset-0">
+          <Image
+            src={hoverImage}
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="(min-width: 1280px) 380px, (min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-950/70 via-slate-950/40 to-slate-950/25" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.22),transparent_55%),radial-gradient(circle_at_bottom_right,rgba(14,165,233,0.18),transparent_60%)] mix-blend-screen" />
+        </div>
+      ) : null}
+
+      <div className="relative z-10">
+        <div
+          className={`inline-flex rounded-2xl p-3 shadow-sm ring-1 ring-inset transition-colors duration-300 [&>svg]:h-6 [&>svg]:w-6 ${
+            inverse
+              ? "mobile-card-icon bg-white/10 text-slate-300 ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
+              : "mobile-card-icon bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600"
+          }`}
+        >
+          <SectionIcon kind={icon} />
+        </div>
+        <h3
+          className={`mt-5 text-xl font-semibold tracking-tight transition-colors duration-300 ${
+            inverse ? "text-white" : "text-slate-950 group-hover:text-white"
+          }`}
+        >
+          {title}
+        </h3>
+        <p
+          className={`mt-3 text-sm leading-7 transition-colors duration-300 ${
+            inverse ? "text-slate-300" : "text-slate-600 group-hover:text-slate-200"
+          }`}
+        >
+          {description}
+        </p>
       </div>
-      <h3 className={`mt-5 text-xl font-semibold tracking-tight ${inverse ? "text-white" : "text-slate-950"}`}>
-        {title}
-      </h3>
-      <p className={`mt-3 text-sm leading-7 ${inverse ? "text-slate-300" : "text-slate-600"}`}>
-        {description}
-      </p>
     </article>
   );
 }
@@ -447,13 +492,18 @@ export default function ServicesPage({ searchParams }: { searchParams?: { slide?
             </p>
           </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-[repeat(3,minmax(0,380px))] xl:justify-center">
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:flex xl:flex-wrap xl:justify-center">
             {expertiseItems.map((item) => (
-              <div key={item.title} id={slugifyAnchor(item.title)} className="anchor-target">
+              <div
+                key={item.title}
+                id={slugifyAnchor(item.title)}
+                className="anchor-target w-full xl:w-[380px]"
+              >
                 <SectionCard
                   title={item.title}
                   description={item.description}
                   icon={item.icon}
+                  hoverImage={getExpertiseHoverImage(item.title)}
                 />
               </div>
             ))}
