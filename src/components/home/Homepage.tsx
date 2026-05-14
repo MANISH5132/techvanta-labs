@@ -623,7 +623,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
               ) : null}
             </div>
 
-            <div className="mt-4 h-32 overflow-hidden rounded-[18px] border border-blue-100 bg-white shadow-sm">
+            <div className="mt-4 h-32 overflow-hidden rounded-[18px] border border-blue-100 bg-white shadow-sm transition-colors duration-300 group-hover:bg-transparent group-focus-within:bg-transparent">
               <div className="relative h-full w-full">
                 <Image
                   src={resolvedImageSrc}
@@ -640,20 +640,20 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-blue-950/10 to-transparent" />
 
                 <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-4 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100">
-                  <div className="rounded-2xl bg-slate-950/55 px-4 py-3 backdrop-blur-md">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/85">
+                  <div className="w-full rounded-2xl bg-slate-950/70 px-4 py-3 shadow-[0_18px_40px_rgba(2,6,23,0.45)] ring-1 ring-white/10 backdrop-blur-md">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/80">
                       Highlights
                     </p>
-                    <div className="mt-2 space-y-1">
+                    <ul className="mt-2 space-y-1.5">
                       {(product.hoverDetails ?? []).slice(0, 3).map((line) => (
-                        <p
-                          key={line}
-                          className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white"
-                        >
-                          {line}
-                        </p>
+                        <li key={line} className="flex items-start gap-2">
+                          <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
+                            {line}
+                          </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 </div>
               </div>
@@ -713,7 +713,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
               </div>
             </div>
 
-            <div className="mt-6 overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm">
+            <div className="mt-6 overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm transition-colors duration-300 group-hover:bg-transparent group-focus-within:bg-transparent">
               <div className="relative h-40">
                 <Image
                   src={resolvedImageSrc}
@@ -729,20 +729,20 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
                 />
 
                 <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-5 opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-                  <div className="rounded-2xl bg-slate-950/55 px-5 py-4 backdrop-blur-md">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/85">
+                  <div className="w-full rounded-2xl bg-slate-950/70 px-5 py-4 shadow-[0_18px_40px_rgba(2,6,23,0.45)] ring-1 ring-white/10 backdrop-blur-md">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/80">
                       Highlights
                     </p>
-                    <div className="mt-2 space-y-1">
+                    <ul className="mt-2 space-y-1.5">
                       {(product.hoverDetails ?? []).slice(0, 4).map((line) => (
-                        <p
-                          key={line}
-                          className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white"
-                        >
-                          {line}
-                        </p>
+                        <li key={line} className="flex items-start gap-2">
+                          <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
+                            {line}
+                          </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 </div>
               </div>
