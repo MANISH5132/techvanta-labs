@@ -66,14 +66,6 @@ type Proof = {
   icon: "Team" | "Tailored" | "Scale" | "Support";
 };
 
-type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
-  company: string;
-  highlight: string;
-};
-
 const heroSlides: Slide[] = [
   {
     label: "Strategy",
@@ -334,32 +326,6 @@ const proofs: Proof[] = [
   },
 ];
 
-const testimonials: Testimonial[] = [
-  {
-    quote:
-      "TechVanta Labs felt like an extension of our team. Clear communication, thoughtful UX, and delivery we could rely on.",
-    name: "Operations Lead",
-    role: "Operations",
-    company: "Services Company",
-    highlight: "Reliable delivery",
-  },
-  {
-    quote:
-      "They translated messy requirements into a clean, secure platform. The build quality and attention to detail was genuinely premium.",
-    name: "Founder",
-    role: "Founder",
-    company: "Growing Startup",
-    highlight: "Secure platform build",
-  },
-  {
-    quote:
-      "We finally have dashboards leadership trusts. The insights are clear, and the system performs smoothly even with daily usage.",
-    name: "Product Manager",
-    role: "Product",
-    company: "B2B Team",
-    highlight: "BI & dashboards",
-  },
-];
 
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
@@ -1271,67 +1237,6 @@ export function Homepage() {
                   </div>
                   <h3 className="mt-5 text-lg font-semibold tracking-tight text-slate-950">{proof.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{proof.description}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="testimonials" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
-        <div className={shell}>
-          <Reveal>
-            <SectionLabel
-              eyebrow="Testimonials"
-              title="Trusted by teams that care about quality"
-              description="A calm, senior-led build process—designed to earn trust through clarity, craftsmanship, and delivery."
-            />
-          </Reveal>
-
-          <div className="mt-8 grid gap-4 lg:grid-cols-3">
-            {testimonials.map((item, index) => (
-              <Reveal key={`${item.company}-${item.highlight}`} delay={index * 70} className="h-full">
-                <article className="group flex h-full flex-col rounded-[24px] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(37,99,235,0.12)]">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 ring-1 ring-blue-100">
-                      {item.highlight}
-                    </span>
-                    <div className="flex items-center gap-1 text-blue-600">
-                      {Array.from({ length: 5 }).map((_, starIndex) => (
-                        <svg
-                          key={starIndex}
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                          className="h-4 w-4 fill-current"
-                        >
-                          <path d="M12 17.3 6.2 20.6l1.1-6.6-4.8-4.6 6.7-1L12 2l2.8 6.4 6.7 1-4.8 4.6 1.1 6.6z" />
-                        </svg>
-                      ))}
-                    </div>
-                  </div>
-
-                  <p className="mt-5 text-sm leading-7 text-slate-600">
-                    “{item.quote}”
-                  </p>
-
-                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-blue-100 pt-4">
-                    <div>
-                      <p className="text-sm font-semibold tracking-tight text-slate-950">{item.name}</p>
-                      <p className="mt-1 text-xs font-medium text-slate-500">
-                        {item.role} · {item.company}
-                      </p>
-                    </div>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-blue-100 bg-white shadow-sm">
-                      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 text-blue-600">
-                        <circle cx="12" cy="12" r="2.1" fill="currentColor" />
-                        <g fill="none" stroke="currentColor" strokeWidth="1.6">
-                          <ellipse cx="12" cy="12" rx="8.6" ry="3.6" />
-                          <ellipse cx="12" cy="12" rx="8.6" ry="3.6" transform="rotate(60 12 12)" />
-                          <ellipse cx="12" cy="12" rx="8.6" ry="3.6" transform="rotate(120 12 12)" />
-                        </g>
-                      </svg>
-                    </span>
-                  </div>
                 </article>
               </Reveal>
             ))}
