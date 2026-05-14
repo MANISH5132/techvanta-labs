@@ -138,20 +138,15 @@ export function WhyChooseUsSlider() {
                         onClick={() => setActiveIndex(index)}
                         className="group flex w-full items-center gap-4 text-left"
                       >
-                        <span
-                          className={`relative z-10 flex h-14 w-14 items-center justify-center rounded-full border text-sm font-semibold transition-all duration-300 ${
-                            active
-                              ? "border-blue-200 bg-blue-50 text-blue-700 shadow-sm"
-                              : "border-slate-200 bg-white text-slate-400 group-hover:border-blue-100"
-                          }`}
-                        >
-                          <span
-                            className={`absolute -left-7 h-3 w-3 rounded-full transition-all duration-300 ${
-                              active ? "bg-blue-600 shadow-[0_0_0_6px_rgba(59,130,246,0.12)]" : "bg-slate-300"
-                            }`}
-                          />
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
+                      <span
+                        className={`relative z-10 flex h-14 w-14 items-center justify-center rounded-full border text-sm font-semibold transition-all duration-300 ${
+                          active
+                            ? "border-blue-200 bg-blue-50 text-blue-700 shadow-sm"
+                            : "border-slate-200 bg-white text-slate-400 group-hover:border-blue-100"
+                        }`}
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
                         <span
                           className={`text-sm tracking-tight transition-colors duration-300 ${
                             active ? "font-semibold text-slate-950" : "font-medium text-slate-500"

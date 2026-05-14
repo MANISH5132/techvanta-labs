@@ -157,11 +157,6 @@ export function ServicesSlider({ initialSlide }: { initialSlide?: string }) {
                             : "border-slate-200 bg-white text-slate-400 group-hover:border-blue-100"
                         }`}
                       >
-                        <span
-                          className={`absolute -left-7 h-3 w-3 rounded-full transition-all duration-300 ${
-                            active ? "bg-blue-600 shadow-[0_0_0_6px_rgba(59,130,246,0.12)]" : "bg-slate-300"
-                          }`}
-                        />
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span
