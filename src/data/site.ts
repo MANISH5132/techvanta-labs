@@ -104,7 +104,7 @@ export const site = {
         { title: "MyMeet", description: "Video meetings with smart attendance tracking." },
         { title: "TicketDesk24", description: "AI-powered helpdesk and ticket management for modern teams." },
         { title: "FinEdge", description: "Lead management for financial teams." },
-        { title: "Civica Core", description: "ERP concepts for public-sector operations." },
+        { title: "Lekha ERP", description: "GST-ready ERP for billing, accounting, inventory, and compliance." },
       ],
     },
     whyChooseUsPreview: {
@@ -276,18 +276,19 @@ export const site = {
       },
       {
         icon: "Government",
-        title: "Civica Core",
+        title: "Lekha ERP",
         description:
-          "An integrated ERP system for government and public-sector operations.",
+          "Lekha ERP simplifies GST billing, accounting, inventory, and business operations with one intelligent platform.",
         summary:
-          "This ERP system is designed to modernize governance, strengthen accountability, and deliver efficient, transparent public administration.",
+          "A GST-ready ERP that unifies billing, accounting, stock, and compliance workflows so teams work faster with fewer errors.",
         spotlight:
-          "HR, Finance, Procurement, Legal, File Tracking, RTI, dashboards, and reporting are unified for day-to-day control.",
+          "Integrated e-invoicing, e-way bills, and tax reporting combine with smart inventory tracking for real-time operational control.",
         features: [
-          "Centralized management of HR, Finance, Procurement, Legal, and File Tracking",
-          "Automated workflows with role-based access, audit trails, and secure data handling",
-          "Real-time dashboards and reporting",
-          "Seamless inter-departmental data exchange",
+          "GST-ready ERP for billing, accounting, inventory, and compliance management",
+          "Integrated e-invoicing, e-way bill, and tax reporting workflows",
+          "Smart stock and batch tracking with expiry and serial management",
+          "Industry-focused features for retail, pharmacy, jewellery, and manufacturing",
+          "Real-time accounting, ledgers, and business reporting in one platform",
         ],
       },
     ],

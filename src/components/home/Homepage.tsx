@@ -197,12 +197,12 @@ const products: Product[] = [
     imageAlt: "Financial analytics workspace with charts and reports",
   },
   {
-    title: "Civica Core",
-    description: "ERP concepts for public-sector operations and governance.",
-    badge: "Public sector",
+    title: "Lekha ERP",
+    description: "GST-ready ERP for billing, accounting, inventory, and compliance management.",
+    badge: "ERP",
     accent: "indigo",
-    image: "/products/civica-core.svg",
-    imageAlt: "Government office with operations and document workflows",
+    image: "/products/lekha-erp.svg",
+    imageAlt: "Lekha ERP billing and accounting dashboard illustration",
   },
 ];
 

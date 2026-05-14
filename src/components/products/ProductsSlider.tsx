@@ -58,13 +58,13 @@ const slides: Slide[] = [
     imageAlt: "Financial team reviewing lead management data on a dashboard",
   },
   {
-    label: "Civica Core",
-    heading: "Integrated Government ERP System",
-    rightTitle: "Civica Core for Public-Sector Operations",
+    label: "Lekha ERP",
+    heading: "GST Billing + Accounting, Unified",
+    rightTitle: "Lekha ERP for Billing and Inventory",
     description:
-      "Civica Core digitizes administrative workflows with a unified platform for better coordination.",
-    image: sliderImages.products.civicaCore,
-    imageAlt: "Government-style operations team collaborating around a digital dashboard",
+      "A GST-ready ERP for billing, accounting, inventory, and compliance—built for real business workflows.",
+    image: sliderImages.products.lekhaErp,
+    imageAlt: "Business team reviewing billing and inventory workflows on a dashboard",
   },
   {
     label: "Support",
