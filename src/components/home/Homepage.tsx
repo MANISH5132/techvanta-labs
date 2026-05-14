@@ -707,16 +707,18 @@ export function Homepage() {
 
       const tick = () => {
         const step = getStep();
-        const nextLeft = node.scrollLeft + step;
         const maxLeft = node.scrollWidth - node.clientWidth;
 
         if (maxLeft <= 0) return;
-        if (nextLeft >= maxLeft - step * 0.25) {
+        const currentLeft = node.scrollLeft;
+        if (currentLeft >= maxLeft - 2) {
           node.scrollTo({ left: 0, behavior: "smooth" });
           return;
         }
 
-        node.scrollBy({ left: step, behavior: "smooth" });
+        const remaining = maxLeft - currentLeft;
+        const delta = Math.min(step, remaining);
+        node.scrollBy({ left: delta, behavior: "smooth" });
       };
 
       const start = () => {
