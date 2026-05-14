@@ -37,7 +37,7 @@ type Product = {
   image: string;
   imageAlt: string;
   fallbackImage?: string;
-  hoverDetail?: string;
+  hoverDetails?: string[];
 };
 
 type Step = {
@@ -181,7 +181,7 @@ const products: Product[] = [
     accent: "indigo",
     image: "/products/mymeet-dashboard.png",
     imageAlt: "MyMeet dashboard screenshot",
-    hoverDetail: "Instant meetings • Attendance tracking • Exports",
+    hoverDetails: ["Instant meetings", "Attendance tracking", "Exports & reports", "Live chat + sharing"],
   },
   {
     title: "TicketDesk24",
@@ -191,7 +191,7 @@ const products: Product[] = [
     image: "/products/ticketdesk24-dashboard.png",
     imageAlt: "TicketDesk24 dashboard screenshot",
     fallbackImage: "/products/ticketdesk24.svg",
-    hoverDetail: "SLAs • Automation • Team collaboration",
+    hoverDetails: ["SLA tracking", "Automation rules", "Team collaboration", "Dashboards & insights"],
   },
   {
     title: "FinEdge",
@@ -201,7 +201,7 @@ const products: Product[] = [
     image: "/products/finedge-dashboard.png",
     imageAlt: "FinEdge dashboard screenshot",
     fallbackImage: "/products/finedge.svg",
-    hoverDetail: "Lead intake • Follow-ups • Reporting",
+    hoverDetails: ["Lead intake", "Assignments", "Follow-ups", "Reporting"],
   },
   {
     title: "Lekha ERP",
@@ -211,7 +211,7 @@ const products: Product[] = [
     image: "/products/lekha-erp-login.png",
     imageAlt: "Lekha ERP login page screenshot",
     fallbackImage: "/products/lekha-erp.svg",
-    hoverDetail: "GST billing • Inventory • e-Invoicing",
+    hoverDetails: ["GST billing", "Inventory & batches", "e-Invoicing / e-way bill", "Accounting & ledgers"],
   },
 ];
 
@@ -604,10 +604,21 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
                 {product.description}
               </p>
 
-              {product.hoverDetail ? (
-                <div className="mt-4 inline-flex max-w-[18rem] translate-y-2 items-center justify-between rounded-2xl bg-white/70 px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-700 opacity-0 shadow-sm backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-hover:bg-slate-950/45 group-hover:text-white group-focus-within:translate-y-0 group-focus-within:opacity-100 group-focus-within:bg-slate-950/45 group-focus-within:text-white">
-                  {product.hoverDetail}
-                  <span className="ml-3 h-2.5 w-2.5 shrink-0 rounded-full bg-blue-600 transition-colors duration-300 group-hover:bg-white group-focus-within:bg-white" />
+              {product.hoverDetails?.length ? (
+                <div className="mt-4 max-w-[18rem] translate-y-2 rounded-2xl bg-white/70 px-4 py-3 opacity-0 shadow-sm backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-hover:bg-slate-950/45 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-focus-within:bg-slate-950/45">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="space-y-1">
+                      {product.hoverDetails.map((line) => (
+                        <p
+                          key={line}
+                          className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-700 transition-colors duration-300 group-hover:text-white group-focus-within:text-white"
+                        >
+                          {line}
+                        </p>
+                      ))}
+                    </div>
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-blue-600 transition-colors duration-300 group-hover:bg-white group-focus-within:bg-white" />
+                  </div>
                 </div>
               ) : null}
             </div>
@@ -664,10 +675,21 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
                   {product.description}
                 </p>
 
-                {product.hoverDetail ? (
-                  <div className="mt-5 inline-flex max-w-[22rem] translate-y-2 items-center justify-between rounded-2xl bg-white/70 px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-700 opacity-0 shadow-sm backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-hover:bg-slate-950/45 group-hover:text-white group-focus-within:translate-y-0 group-focus-within:opacity-100 group-focus-within:bg-slate-950/45 group-focus-within:text-white">
-                    {product.hoverDetail}
-                    <span className="ml-3 h-2.5 w-2.5 shrink-0 rounded-full bg-blue-600 transition-colors duration-300 group-hover:bg-white group-focus-within:bg-white" />
+                {product.hoverDetails?.length ? (
+                  <div className="mt-5 max-w-[22rem] translate-y-2 rounded-2xl bg-white/70 px-4 py-3 opacity-0 shadow-sm backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-hover:bg-slate-950/45 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-focus-within:bg-slate-950/45">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="space-y-1">
+                        {product.hoverDetails.map((line) => (
+                          <p
+                            key={line}
+                            className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-700 transition-colors duration-300 group-hover:text-white group-focus-within:text-white"
+                          >
+                            {line}
+                          </p>
+                        ))}
+                      </div>
+                      <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-blue-600 transition-colors duration-300 group-hover:bg-white group-focus-within:bg-white" />
+                    </div>
                   </div>
                 ) : null}
               </div>
