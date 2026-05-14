@@ -239,15 +239,15 @@ export default function AboutPage() {
                 </p>
               </article>
 
-              <article className="group rounded-[2rem] border border-slate-200 bg-slate-950 p-6 text-white shadow-[0_18px_50px_rgba(15,23,42,0.14)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(15,23,42,0.18)]">
-                <div className="mobile-card-icon inline-flex rounded-xl bg-white/10 p-3 shadow-sm ring-1 ring-inset ring-white/10 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
-                  <AboutIcon kind="Vision" className="text-slate-300 group-hover:text-white" />
+              <article className="group rounded-[2rem] border border-blue-100 bg-[linear-gradient(180deg,#ffffff_0%,#f7fbff_100%)] p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(37,99,235,0.12)]">
+                <div className="mobile-card-icon inline-flex rounded-xl bg-white p-3 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
+                  <AboutIcon kind="Vision" className="text-blue-700 group-hover:text-white" />
                 </div>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.3em] text-blue-200">Vision</p>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white">
+                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">Vision</p>
+                <h3 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">
                   Trusted technology for a digital-first world
                 </h3>
-                <p className="mt-4 line-clamp-2 text-sm leading-7 text-slate-300 sm:text-base">
+                <p className="mt-4 line-clamp-2 text-sm leading-7 text-slate-600 sm:text-base">
                   {site.aboutPage.vision}
                 </p>
               </article>

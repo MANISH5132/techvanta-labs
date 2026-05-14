@@ -538,7 +538,6 @@ export default async function ServicesPage({
                 title={item.title}
                 description={item.description}
                 icon={item.icon}
-                inverse
               />
             ))}
           </div>

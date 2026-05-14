@@ -152,11 +152,11 @@ export default function WhyChooseUsPage() {
                 ))}
               </div>
 
-              <div className="mt-6 rounded-2xl bg-slate-950 p-5 text-white shadow-[0_18px_40px_rgba(15,23,42,0.12)]">
-                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-blue-200">
+              <div className="mt-6 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-blue-600">
                   Support Focus
                 </p>
-                <p className="mt-2 text-sm leading-7 text-slate-200">
+                <p className="mt-2 text-sm leading-7 text-slate-600">
                   We stay close to the work with ongoing technical support, clear communication,
                   and practical delivery.
                 </p>
