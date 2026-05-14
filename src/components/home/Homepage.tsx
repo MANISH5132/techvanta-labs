@@ -572,36 +572,30 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
             variant === "mobile" ? "w-[82vw] max-w-[330px] shrink-0 snap-center" : ""
           }`}
         >
-          <div className="pointer-events-none absolute inset-0 opacity-0 transition-all duration-700 ease-out group-hover:opacity-100 group-focus-within:opacity-100">
-            <div className="absolute inset-0 origin-bottom translate-y-10 scale-[0.86] transition-transform duration-700 ease-out group-hover:translate-y-0 group-hover:scale-100 group-focus-within:translate-y-0 group-focus-within:scale-100">
-              <Image
-                src={resolvedImageSrc}
-                alt=""
-                aria-hidden="true"
-                fill
-                sizes="(max-width: 767px) 100vw, 33vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/55 to-white/85" />
-            </div>
+          <div
+            className="hover-image-overlay pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+            style={{ backgroundImage: `url(${resolvedImageSrc})` }}
+          >
+            <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
           </div>
           <div className={`absolute inset-0 bg-gradient-to-br ${accent.glow} opacity-60`} />
           <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-blue-200/25 blur-3xl transition-transform duration-300 group-hover:scale-110" />
           <div className="relative flex h-full flex-col">
             <div className="flex items-start justify-between gap-3">
-              <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100">
+              <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:backdrop-blur-sm">
                 {product.badge}
               </span>
-              <span className="text-blue-600 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+              <span className="text-blue-600 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white" aria-hidden="true">
                 →
               </span>
             </div>
 
             <div className="mt-5 flex-1">
-              <h3 className="text-[1.15rem] font-semibold tracking-tight text-slate-950">
+              <h3 className="text-[1.15rem] font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
                 {product.title}
               </h3>
-              <p className="mt-2 max-w-[16rem] text-sm leading-6 text-slate-600">
+              <p className="mt-2 max-w-[16rem] text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
                 {product.description}
               </p>
             </div>
@@ -624,7 +618,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
               </div>
             </div>
 
-            <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1">
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
               View Product <span aria-hidden="true">→</span>
             </span>
           </div>
@@ -635,18 +629,12 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
         <article
           className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br ${accent.shell} p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_70px_rgba(37,99,235,0.14)]`}
         >
-          <div className="pointer-events-none absolute inset-0 opacity-0 transition-all duration-700 ease-out group-hover:opacity-100 group-focus-within:opacity-100">
-            <div className="absolute inset-0 origin-bottom translate-y-10 scale-[0.86] transition-transform duration-700 ease-out group-hover:translate-y-0 group-hover:scale-100 group-focus-within:translate-y-0 group-focus-within:scale-100">
-              <Image
-                src={resolvedImageSrc}
-                alt=""
-                aria-hidden="true"
-                fill
-                sizes="(min-width: 768px) 40vw, 100vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/55 to-white/85" />
-            </div>
+          <div
+            className="hover-image-overlay pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+            style={{ backgroundImage: `url(${resolvedImageSrc})` }}
+          >
+            <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
           </div>
           <div className={`absolute inset-0 bg-gradient-to-br ${accent.glow} opacity-0 transition-opacity duration-300 group-hover:opacity-100`} />
           <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-blue-200/25 blur-3xl transition-transform duration-300 group-hover:scale-110" />
@@ -654,13 +642,15 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
           <div className="relative flex h-full flex-col">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100">
+                <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:backdrop-blur-sm">
                   {product.badge}
                 </span>
-                <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">
+                <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
                   {product.title}
                 </h3>
-                <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">{product.description}</p>
+                <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+                  {product.description}
+                </p>
               </div>
             </div>
 
@@ -681,7 +671,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
               </div>
             </div>
 
-            <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1">
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
               View Product <span aria-hidden="true">→</span>
             </span>
           </div>
