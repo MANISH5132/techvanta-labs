@@ -177,8 +177,8 @@ const products: Product[] = [
     description: "Video meetings with smart attendance tracking and exports.",
     badge: "Meetings",
     accent: "indigo",
-    image: "/products/mymeet.svg",
-    imageAlt: "Video meeting product illustration",
+    image: "/products/mymeet-dashboard.png",
+    imageAlt: "MyMeet dashboard screenshot",
   },
   {
     title: "TicketDesk24",
