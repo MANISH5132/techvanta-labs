@@ -185,24 +185,9 @@ export function ExpertiseSlider() {
                 <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 text-balance sm:text-4xl">
                   {slide.rightTitle}
                 </h2>
-                <p className="mt-4 line-clamp-2 text-base leading-7 text-slate-600">
+                <p className="mt-4 text-base leading-7 text-slate-600">
                   {slide.description}
                 </p>
-
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row landscape:mt-4 landscape:flex-row">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-7 py-4 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(37,99,235,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700"
-                  >
-                    Talk to Us <span aria-hidden="true">→</span>
-                  </Link>
-                  <Link
-                    href="/services"
-                    className="inline-flex items-center justify-center rounded-full border border-blue-200 bg-white px-7 py-4 text-sm font-semibold text-slate-900 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700"
-                  >
-                    Explore Services
-                  </Link>
-                </div>
               </div>
             </Reveal>
           </div>
