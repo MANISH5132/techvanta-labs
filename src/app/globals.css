@@ -17,6 +17,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.55;
   overscroll-behavior-y: none;
+  overflow-x: hidden;
 }
 
 h1,
