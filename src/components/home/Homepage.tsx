@@ -624,7 +624,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-blue-950/10 to-transparent" />
 
                 <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-4 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100">
-                  <div className="w-full rounded-[32px] bg-slate-950/70 px-5 py-4 shadow-[0_18px_40px_rgba(2,6,23,0.45)] backdrop-blur-md">
+                  <div className="w-full overflow-hidden rounded-[44px] bg-slate-950/70 px-5 py-4 shadow-[0_18px_40px_rgba(2,6,23,0.45)] backdrop-blur-md">
                     <p className="text-[12px] font-semibold text-white/85">
                       highlights
                     </p>
@@ -697,7 +697,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
                 />
 
                 <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-5 opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-                  <div className="w-full rounded-[32px] bg-slate-950/70 px-6 py-5 shadow-[0_18px_40px_rgba(2,6,23,0.45)] backdrop-blur-md">
+                  <div className="w-full overflow-hidden rounded-[44px] bg-slate-950/70 px-6 py-5 shadow-[0_18px_40px_rgba(2,6,23,0.45)] backdrop-blur-md">
                     <p className="text-[12px] font-semibold text-white/85">
                       highlights
                     </p>
