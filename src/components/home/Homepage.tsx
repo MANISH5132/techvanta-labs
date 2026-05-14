@@ -623,14 +623,14 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
               ) : null}
             </div>
 
-            <div className="mt-4 h-32 overflow-hidden rounded-[18px] border border-blue-100 bg-white shadow-sm transition-all duration-300 group-hover:translate-y-1 group-hover:scale-[0.98] group-hover:opacity-0 group-focus-within:translate-y-1 group-focus-within:scale-[0.98] group-focus-within:opacity-0">
+            <div className="mt-4 h-32 overflow-hidden rounded-[18px] border border-blue-100 bg-white shadow-sm">
               <div className="relative h-full w-full">
                 <Image
                   src={resolvedImageSrc}
                   alt={product.imageAlt}
                   fill
                   sizes="(max-width: 767px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover transition-all duration-500 group-hover:scale-105 group-hover:opacity-0 group-focus-within:scale-105 group-focus-within:opacity-0"
                   onError={() => {
                     if (product.fallbackImage && resolvedImageSrc !== product.fallbackImage) {
                       setResolvedImageSrc(product.fallbackImage);
@@ -638,6 +638,24 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
                   }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-blue-950/10 to-transparent" />
+
+                <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-4 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100">
+                  <div className="rounded-2xl bg-slate-950/55 px-4 py-3 backdrop-blur-md">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/85">
+                      Highlights
+                    </p>
+                    <div className="mt-2 space-y-1">
+                      {(product.hoverDetails ?? []).slice(0, 3).map((line) => (
+                        <p
+                          key={line}
+                          className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white"
+                        >
+                          {line}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -695,20 +713,38 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
               </div>
             </div>
 
-            <div className="mt-6 overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm transition-all duration-300 group-hover:translate-y-1 group-hover:scale-[0.98] group-hover:opacity-0 group-focus-within:translate-y-1 group-focus-within:scale-[0.98] group-focus-within:opacity-0">
+            <div className="mt-6 overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm">
               <div className="relative h-40">
                 <Image
                   src={resolvedImageSrc}
                   alt={product.imageAlt}
                   fill
                   sizes="(min-width: 1024px) 33vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover transition-all duration-500 group-hover:scale-105 group-hover:opacity-0 group-focus-within:scale-105 group-focus-within:opacity-0"
                   onError={() => {
                     if (product.fallbackImage && resolvedImageSrc !== product.fallbackImage) {
                       setResolvedImageSrc(product.fallbackImage);
                     }
                   }}
                 />
+
+                <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-5 opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+                  <div className="rounded-2xl bg-slate-950/55 px-5 py-4 backdrop-blur-md">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/85">
+                      Highlights
+                    </p>
+                    <div className="mt-2 space-y-1">
+                      {(product.hoverDetails ?? []).slice(0, 4).map((line) => (
+                        <p
+                          key={line}
+                          className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white"
+                        >
+                          {line}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
