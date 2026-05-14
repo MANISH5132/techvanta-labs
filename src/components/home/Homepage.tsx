@@ -653,6 +653,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
 export function Homepage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeAboutIndex, setActiveAboutIndex] = useState(0);
+  const mobileProductsScrollRef = useRef<HTMLDivElement>(null);
   const productsScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -687,6 +688,89 @@ export function Homepage() {
 
   const slide = heroSlides[activeIndex];
   const shell = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
+
+  useEffect(() => {
+    const makeAutoScroller = (node: HTMLDivElement, cardsPerStep: number) => {
+      let intervalId: number | undefined;
+
+      const getStep = () => {
+        const firstCard = node.firstElementChild as HTMLElement | null;
+        if (!firstCard) return Math.max(240, Math.floor(node.clientWidth * 0.85));
+
+        const styles = window.getComputedStyle(node);
+        const gapValue = styles.columnGap || styles.gap;
+        const gap = Number.parseFloat(gapValue) || 0;
+        const cardWidth = firstCard.getBoundingClientRect().width;
+
+        return Math.max(240, Math.floor((cardWidth + gap) * cardsPerStep));
+      };
+
+      const tick = () => {
+        const step = getStep();
+        const nextLeft = node.scrollLeft + step;
+        const maxLeft = node.scrollWidth - node.clientWidth;
+
+        if (maxLeft <= 0) return;
+        if (nextLeft >= maxLeft - step * 0.25) {
+          node.scrollTo({ left: 0, behavior: "smooth" });
+          return;
+        }
+
+        node.scrollBy({ left: step, behavior: "smooth" });
+      };
+
+      const start = () => {
+        if (intervalId !== undefined) return;
+        intervalId = window.setInterval(tick, 3800);
+      };
+
+      const stop = () => {
+        if (intervalId === undefined) return;
+        window.clearInterval(intervalId);
+        intervalId = undefined;
+      };
+
+      const onVisibilityChange = () => {
+        if (document.visibilityState === "hidden") stop();
+        else start();
+      };
+
+      const onEnter = () => stop();
+      const onLeave = () => start();
+
+      onVisibilityChange();
+      document.addEventListener("visibilitychange", onVisibilityChange, { passive: true });
+      node.addEventListener("mouseenter", onEnter, { passive: true });
+      node.addEventListener("mouseleave", onLeave, { passive: true });
+      node.addEventListener("focusin", onEnter, { passive: true });
+      node.addEventListener("focusout", onLeave, { passive: true });
+      node.addEventListener("pointerdown", onEnter, { passive: true });
+      node.addEventListener("pointerup", onLeave, { passive: true });
+      node.addEventListener("touchstart", onEnter, { passive: true });
+      node.addEventListener("touchend", onLeave, { passive: true });
+
+      return () => {
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+        node.removeEventListener("mouseenter", onEnter);
+        node.removeEventListener("mouseleave", onLeave);
+        node.removeEventListener("focusin", onEnter);
+        node.removeEventListener("focusout", onLeave);
+        node.removeEventListener("pointerdown", onEnter);
+        node.removeEventListener("pointerup", onLeave);
+        node.removeEventListener("touchstart", onEnter);
+        node.removeEventListener("touchend", onLeave);
+        stop();
+      };
+    };
+
+    const cleanups: Array<() => void> = [];
+    if (mobileProductsScrollRef.current) cleanups.push(makeAutoScroller(mobileProductsScrollRef.current, 2));
+    if (productsScrollRef.current) cleanups.push(makeAutoScroller(productsScrollRef.current, 3));
+
+    return () => {
+      cleanups.forEach((cleanup) => cleanup());
+    };
+  }, []);
 
   const scrollProductsBy = (direction: "left" | "right") => {
     const node = productsScrollRef.current;
@@ -871,7 +955,10 @@ export function Homepage() {
           </Reveal>
 
           <div className="mt-8 md:hidden">
-            <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pr-1">
+            <div
+              ref={mobileProductsScrollRef}
+              className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pr-1"
+            >
               {products.map((product, index) => (
                 <Reveal key={product.title} delay={index * 80} className="shrink-0">
                   <ProductPreview product={product} variant="mobile" />
