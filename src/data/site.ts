@@ -280,6 +280,7 @@ export const site = {
         title: "Jullix",
         description:
           "Jullix simplifies jewellery inventory, box tracking, rack management, and operational control through one smart platform.",
+        href: "https://jullixweb.mktpls.com/",
         summary:
           "A centralized platform for jewellery showrooms to track boxes, racks, and movements with real-time visibility.",
         spotlight:
