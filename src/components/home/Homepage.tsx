@@ -623,7 +623,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
               ) : null}
             </div>
 
-            <div className="mt-4 h-32 overflow-hidden rounded-[18px] border border-blue-100 bg-white shadow-sm transition-colors duration-300 group-hover:bg-transparent group-focus-within:bg-transparent">
+            <div className="mt-4 h-32 overflow-hidden rounded-[18px] border border-blue-100 bg-white shadow-sm transition-colors duration-300 group-hover:border-transparent group-hover:bg-transparent group-focus-within:border-transparent group-focus-within:bg-transparent">
               <div className="relative h-full w-full">
                 <Image
                   src={resolvedImageSrc}
@@ -713,7 +713,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
               </div>
             </div>
 
-            <div className="mt-6 overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm transition-colors duration-300 group-hover:bg-transparent group-focus-within:bg-transparent">
+            <div className="mt-6 overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm transition-colors duration-300 group-hover:border-transparent group-hover:bg-transparent group-focus-within:border-transparent group-focus-within:bg-transparent">
               <div className="relative h-40">
                 <Image
                   src={resolvedImageSrc}
