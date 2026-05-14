@@ -604,23 +604,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
                 {product.description}
               </p>
 
-              {product.hoverDetails?.length ? (
-                <div className="mt-4 max-w-[18rem] translate-y-2 rounded-2xl bg-white/70 px-4 py-3 opacity-0 shadow-sm backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-hover:bg-slate-950/45 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-focus-within:bg-slate-950/45">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-slate-700 transition-colors duration-300 group-hover:text-white/80 group-focus-within:text-white/80">
-                    Highlights
-                  </p>
-                  <ul className="mt-2 space-y-1.5">
-                    {product.hoverDetails.slice(0, 3).map((line) => (
-                      <li key={line} className="flex items-start gap-2">
-                        <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-700/70 transition-colors duration-300 group-hover:bg-white/85 group-focus-within:bg-white/85" />
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-700 transition-colors duration-300 group-hover:text-white group-focus-within:text-white">
-                          {line}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
+              {/* highlights are shown in the lower preview area on hover */}
             </div>
 
             <div className="mt-4 h-32 overflow-hidden rounded-[18px] border border-blue-100 bg-white shadow-sm transition-colors duration-300 group-hover:border-transparent group-hover:bg-transparent group-focus-within:border-transparent group-focus-within:bg-transparent">
@@ -641,14 +625,14 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
 
                 <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-4 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100">
                   <div className="w-full rounded-2xl bg-slate-950/70 px-4 py-3 shadow-[0_18px_40px_rgba(2,6,23,0.45)] backdrop-blur-md">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/80">
-                      Highlights
+                    <p className="text-[12px] font-semibold text-white/85 lowercase">
+                      highlights
                     </p>
                     <ul className="mt-2 space-y-1.5">
                       {(product.hoverDetails ?? []).slice(0, 3).map((line) => (
                         <li key={line} className="flex items-start gap-2">
                           <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
+                          <span className="text-[12px] font-medium text-white lowercase">
                             {line}
                           </span>
                         </li>
@@ -693,23 +677,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
                   {product.description}
                 </p>
 
-                {product.hoverDetails?.length ? (
-                  <div className="mt-5 max-w-[22rem] translate-y-2 rounded-2xl bg-white/70 px-4 py-3 opacity-0 shadow-sm backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-hover:bg-slate-950/45 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-focus-within:bg-slate-950/45">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-slate-700 transition-colors duration-300 group-hover:text-white/80 group-focus-within:text-white/80">
-                      Highlights
-                    </p>
-                    <ul className="mt-2 space-y-1.5">
-                      {product.hoverDetails.slice(0, 4).map((line) => (
-                        <li key={line} className="flex items-start gap-2">
-                          <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-700/70 transition-colors duration-300 group-hover:bg-white/85 group-focus-within:bg-white/85" />
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-700 transition-colors duration-300 group-hover:text-white group-focus-within:text-white">
-                            {line}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
+                {/* highlights are shown in the lower preview area on hover */}
               </div>
             </div>
 
@@ -730,14 +698,14 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
 
                 <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-5 opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
                   <div className="w-full rounded-2xl bg-slate-950/70 px-5 py-4 shadow-[0_18px_40px_rgba(2,6,23,0.45)] backdrop-blur-md">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/80">
-                      Highlights
+                    <p className="text-[12px] font-semibold text-white/85 lowercase">
+                      highlights
                     </p>
                     <ul className="mt-2 space-y-1.5">
                       {(product.hoverDetails ?? []).slice(0, 4).map((line) => (
                         <li key={line} className="flex items-start gap-2">
                           <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
+                          <span className="text-[12px] font-medium text-white lowercase">
                             {line}
                           </span>
                         </li>
