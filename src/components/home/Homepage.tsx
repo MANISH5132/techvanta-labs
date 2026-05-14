@@ -588,7 +588,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
           <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-blue-200/25 blur-3xl transition-transform duration-300 group-hover:scale-110" />
           <div className="relative flex h-full flex-col">
             <div className="flex items-start justify-between gap-3">
-              <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:backdrop-blur-sm">
+              <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase leading-none tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:backdrop-blur-sm">
                 {product.badge}
               </span>
               <span className="text-blue-600 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white" aria-hidden="true">
@@ -667,7 +667,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
           <div className="relative flex h-full flex-col">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:backdrop-blur-sm">
+                <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase leading-none tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:backdrop-blur-sm">
                   {product.badge}
                 </span>
                 <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
