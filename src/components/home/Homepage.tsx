@@ -572,6 +572,19 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
             variant === "mobile" ? "w-[82vw] max-w-[330px] shrink-0 snap-center" : ""
           }`}
         >
+          <div className="pointer-events-none absolute inset-0 opacity-0 transition-all duration-700 ease-out group-hover:opacity-100 group-focus-within:opacity-100">
+            <div className="absolute inset-0 origin-bottom translate-y-10 scale-[0.86] transition-transform duration-700 ease-out group-hover:translate-y-0 group-hover:scale-100 group-focus-within:translate-y-0 group-focus-within:scale-100">
+              <Image
+                src={resolvedImageSrc}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(max-width: 767px) 100vw, 33vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/55 to-white/85" />
+            </div>
+          </div>
           <div className={`absolute inset-0 bg-gradient-to-br ${accent.glow} opacity-60`} />
           <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-blue-200/25 blur-3xl transition-transform duration-300 group-hover:scale-110" />
           <div className="relative flex h-full flex-col">
@@ -622,6 +635,19 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
         <article
           className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br ${accent.shell} p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_70px_rgba(37,99,235,0.14)]`}
         >
+          <div className="pointer-events-none absolute inset-0 opacity-0 transition-all duration-700 ease-out group-hover:opacity-100 group-focus-within:opacity-100">
+            <div className="absolute inset-0 origin-bottom translate-y-10 scale-[0.86] transition-transform duration-700 ease-out group-hover:translate-y-0 group-hover:scale-100 group-focus-within:translate-y-0 group-focus-within:scale-100">
+              <Image
+                src={resolvedImageSrc}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/55 to-white/85" />
+            </div>
+          </div>
           <div className={`absolute inset-0 bg-gradient-to-br ${accent.glow} opacity-0 transition-opacity duration-300 group-hover:opacity-100`} />
           <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-blue-200/25 blur-3xl transition-transform duration-300 group-hover:scale-110" />
 
