@@ -204,6 +204,15 @@ const products: Product[] = [
     hoverDetails: ["Lead intake", "Assignments", "Follow-ups", "Reporting"],
   },
   {
+    title: "Jullix",
+    description: "Jewellery inventory, box tracking, and rack management in one smart platform.",
+    badge: "Jewellery",
+    accent: "blue",
+    image: "/products/jullix.svg",
+    imageAlt: "Jullix jewellery inventory illustration",
+    hoverDetails: ["Box & inventory tracking", "Rack allocation", "Movement insights", "Operational reporting"],
+  },
+  {
     title: "Lekha ERP",
     description: "GST-ready ERP for billing, accounting, inventory, and compliance management.",
     badge: "ERP",

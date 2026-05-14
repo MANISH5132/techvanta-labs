@@ -104,6 +104,7 @@ export const site = {
         { title: "MyMeet", description: "Video meetings with smart attendance tracking." },
         { title: "TicketDesk24", description: "AI-powered helpdesk and ticket management for modern teams." },
         { title: "FinEdge", description: "Lead management for financial teams." },
+        { title: "Jullix", description: "Jewellery inventory, box tracking, and rack management in one platform." },
         { title: "Lekha ERP", description: "GST-ready ERP for billing, accounting, inventory, and compliance." },
       ],
     },
@@ -272,6 +273,24 @@ export const site = {
           "Automated lead assignment based on expertise and rules",
           "Full follow-up history with callbacks and status updates",
           "Dashboards and quick search for real-time visibility",
+        ],
+      },
+      {
+        icon: "Jewellery",
+        title: "Jullix",
+        description:
+          "Jullix simplifies jewellery inventory, box tracking, rack management, and operational control through one smart platform.",
+        summary:
+          "A centralized platform for jewellery showrooms to track boxes, racks, and movements with real-time visibility.",
+        spotlight:
+          "Inventory tracking, rack allocation, master data controls, and reporting work together to reduce leakage and improve operations.",
+        features: [
+          "Centralized jewellery box and inventory tracking system",
+          "Smart rack allocation and box assignment management",
+          "User, location, and master data management modules",
+          "Real-time dashboard with inventory and movement insights",
+          "Secure registration, finance tracking, and operational reporting",
+          "Optimized workflows for jewellery showrooms and inventory operations",
         ],
       },
       {

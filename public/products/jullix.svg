@@ -1,0 +1,43 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jullix jewellery inventory illustration">
+  <defs>
+    <linearGradient id="bg" x1="108" y1="62" x2="1108" y2="742" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E0F2FE" />
+      <stop offset="0.6" stop-color="#EFF6FF" />
+      <stop offset="1" stop-color="#F0FDFA" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="48" fill="url(#bg)" />
+  <rect x="72" y="72" width="1056" height="656" rx="36" fill="white" />
+
+  <rect x="120" y="130" width="960" height="112" rx="28" fill="#F0F9FF" />
+  <rect x="140" y="150" width="170" height="34" rx="17" fill="#2563EB" />
+  <text x="225" y="173" text-anchor="middle" fill="white" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3">JEWELLERY</text>
+  <rect x="140" y="200" width="360" height="12" rx="6" fill="#93C5FD" />
+
+  <circle cx="930" cy="184" r="34" fill="#2563EB" />
+  <path d="M930 158L948 184L930 210L912 184L930 158Z" fill="white"/>
+
+  <rect x="120" y="270" width="960" height="356" rx="34" fill="#F8FAFC" stroke="#DBEAFE" />
+
+  <rect x="160" y="312" width="420" height="56" rx="24" fill="#E0F2FE" />
+  <rect x="160" y="384" width="320" height="14" rx="7" fill="#BFDBFE" />
+  <rect x="160" y="412" width="280" height="14" rx="7" fill="#BFDBFE" />
+
+  <rect x="160" y="452" width="420" height="140" rx="28" fill="#EEF2FF" />
+  <rect x="192" y="484" width="160" height="28" rx="14" fill="#2563EB" opacity="0.9" />
+  <rect x="192" y="526" width="280" height="12" rx="6" fill="#93C5FD" />
+  <rect x="192" y="550" width="250" height="12" rx="6" fill="#93C5FD" />
+
+  <rect x="620" y="312" width="420" height="280" rx="28" fill="#0B1220" />
+  <rect x="652" y="344" width="220" height="16" rx="8" fill="#60A5FA" />
+  <rect x="652" y="374" width="260" height="10" rx="5" fill="#1F2A44" />
+  <rect x="652" y="396" width="240" height="10" rx="5" fill="#1F2A44" />
+
+  <path d="M830 440L900 520L760 520L830 440Z" fill="#1D4ED8" opacity="0.85" />
+  <path d="M830 462L880 520L780 520L830 462Z" fill="#3B82F6" opacity="0.9" />
+  <path d="M830 440L760 520" stroke="#93C5FD" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+  <path d="M830 440L900 520" stroke="#93C5FD" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+
+  <rect x="140" y="616" width="420" height="18" rx="9" fill="#60A5FA" opacity="0.7" />
+  <text x="124" y="692" fill="#1D4ED8" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="1.5">JULLIX</text>
+</svg>

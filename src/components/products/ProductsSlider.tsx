@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { MobileSliderCard } from "@/components/ui/MobileSliderCard";
@@ -56,6 +55,15 @@ const slides: Slide[] = [
       "FinEdge keeps lead intake, assignment, and follow-up in one place for faster response.",
     image: sliderImages.products.finedge,
     imageAlt: "Financial team reviewing lead management data on a dashboard",
+  },
+  {
+    label: "Jullix",
+    heading: "Jewellery Inventory & Box Tracking",
+    rightTitle: "Jullix for Jewellery Operations",
+    description:
+      "Track jewellery boxes, racks, and movements with real-time visibility and reporting.",
+    image: sliderImages.products.jullix,
+    imageAlt: "Jewellery inventory operations dashboard with box tracking",
   },
   {
     label: "Lekha ERP",
