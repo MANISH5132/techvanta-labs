@@ -36,6 +36,7 @@ type Product = {
   accent: "blue" | "cyan" | "indigo";
   image: string;
   imageAlt: string;
+  fallbackImage?: string;
 };
 
 type Step = {
@@ -185,24 +186,27 @@ const products: Product[] = [
     description: "AI-powered helpdesk and ticket management for support teams.",
     badge: "Helpdesk",
     accent: "cyan",
-    image: "/products/ticketdesk24.svg",
-    imageAlt: "Helpdesk ticketing product illustration",
+    image: "/products/ticketdesk24-dashboard.png",
+    imageAlt: "TicketDesk24 dashboard screenshot",
+    fallbackImage: "/products/ticketdesk24.svg",
   },
   {
     title: "FinEdge",
     description: "Lead management flows designed for financial growth teams.",
     badge: "Finance",
     accent: "cyan",
-    image: "/products/finedge.svg",
-    imageAlt: "Financial analytics workspace with charts and reports",
+    image: "/products/finedge-dashboard.png",
+    imageAlt: "FinEdge dashboard screenshot",
+    fallbackImage: "/products/finedge.svg",
   },
   {
     title: "Lekha ERP",
     description: "GST-ready ERP for billing, accounting, inventory, and compliance management.",
     badge: "ERP",
     accent: "indigo",
-    image: "/products/lekha-erp.svg",
-    imageAlt: "Lekha ERP billing and accounting dashboard illustration",
+    image: "/products/lekha-erp-login.png",
+    imageAlt: "Lekha ERP login page screenshot",
+    fallbackImage: "/products/lekha-erp.svg",
   },
 ];
 
@@ -558,6 +562,7 @@ function slugifyAnchor(value: string) {
 function ProductPreview({ product, variant = "desktop" }: { product: Product; variant?: "desktop" | "mobile" }) {
   const accent = accentClasses(product.accent);
   const productHref = `/products?highlight=${encodeURIComponent(slugifyAnchor(product.title))}`;
+  const [resolvedImageSrc, setResolvedImageSrc] = useState(product.image);
 
   return (
     <>
@@ -591,11 +596,16 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
             <div className="mt-4 h-32 overflow-hidden rounded-[18px] border border-blue-100 bg-white shadow-sm">
               <div className="relative h-full w-full">
                 <Image
-                  src={product.image}
+                  src={resolvedImageSrc}
                   alt={product.imageAlt}
                   fill
                   sizes="(max-width: 767px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  onError={() => {
+                    if (product.fallbackImage && resolvedImageSrc !== product.fallbackImage) {
+                      setResolvedImageSrc(product.fallbackImage);
+                    }
+                  }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-blue-950/10 to-transparent" />
               </div>
@@ -631,11 +641,16 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
             <div className="mt-6 overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm">
               <div className="relative h-40">
                 <Image
-                  src={product.image}
+                  src={resolvedImageSrc}
                   alt={product.imageAlt}
                   fill
                   sizes="(min-width: 1024px) 33vw, 100vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  onError={() => {
+                    if (product.fallbackImage && resolvedImageSrc !== product.fallbackImage) {
+                      setResolvedImageSrc(product.fallbackImage);
+                    }
+                  }}
                 />
               </div>
             </div>
