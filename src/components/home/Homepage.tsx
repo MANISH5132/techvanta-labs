@@ -561,6 +561,23 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
                     }
                   }}
                 />
+                {(product.hoverDetails ?? []).length ? (
+                  <div className="pointer-events-none absolute inset-0 flex items-end justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+                    <div className="m-3 w-full rounded-2xl bg-slate-950/80 p-4 shadow-[0_18px_40px_rgba(2,6,23,0.35)] backdrop-blur-md">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80">
+                        Features
+                      </p>
+                      <ul className="mt-2 space-y-1.5">
+                        {(product.hoverDetails ?? []).slice(0, 4).map((line) => (
+                          <li key={line} className="flex items-start gap-2 text-[12px] font-medium text-white">
+                            <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
+                            <span>{line}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ) : null}
               </div>
             </div>
 
@@ -609,6 +626,23 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
                     }
                   }}
                 />
+                {(product.hoverDetails ?? []).length ? (
+                  <div className="pointer-events-none absolute inset-0 flex items-end justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+                    <div className="m-4 w-full rounded-2xl bg-slate-950/80 p-5 shadow-[0_18px_40px_rgba(2,6,23,0.35)] backdrop-blur-md">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80">
+                        Features
+                      </p>
+                      <ul className="mt-2 space-y-1.5">
+                        {(product.hoverDetails ?? []).slice(0, 5).map((line) => (
+                          <li key={line} className="flex items-start gap-2 text-[12px] font-medium text-white">
+                            <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
+                            <span>{line}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ) : null}
               </div>
             </div>
 
@@ -901,15 +935,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section
-        id="products"
-        className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-50 py-6 sm:py-8 lg:py-10 xl:py-14"
-      >
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-blue-200/40 blur-3xl" />
-          <div className="absolute -right-28 bottom-10 h-80 w-80 rounded-full bg-indigo-200/35 blur-3xl" />
-        </div>
-
+      <section id="products" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
         <div className={shell}>
           <Reveal>
             <div className="max-w-2xl">
