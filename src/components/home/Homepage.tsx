@@ -528,18 +528,44 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
         >
           {(product.hoverDetails ?? []).length ? (
             <div className="pointer-events-none absolute inset-0 z-10 flex opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-              <div className="flex w-full flex-col justify-start bg-slate-950/85 p-6 pt-10 backdrop-blur-sm">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75">
+              <div className="flex w-full flex-col bg-slate-950/85 p-6 pt-8 backdrop-blur-sm">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">
+                      {product.badge}
+                    </p>
+                    <p className="mt-3 text-[22px] font-semibold leading-snug text-white">
+                      {product.title}
+                    </p>
+                    <p className="mt-2 text-[13px] leading-6 text-white/80">
+                      {product.description}
+                    </p>
+                  </div>
+                  <span className="mt-1 text-white/65" aria-hidden="true">
+                    →
+                  </span>
+                </div>
+
+                <div className="mt-5 h-px w-full bg-white/10" />
+
+                <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">
                   Features
                 </p>
                 <ul className="mt-3 space-y-2">
-                  {(product.hoverDetails ?? []).slice(0, 6).map((line) => (
+                  {(product.hoverDetails ?? []).slice(0, 8).map((line) => (
                     <li key={line} className="flex items-start gap-2 text-[13px] font-medium text-white">
                       <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
                       <span>{line}</span>
                     </li>
                   ))}
                 </ul>
+
+                <div className="mt-auto pt-6">
+                  <div className="h-px w-full bg-white/10" />
+                  <p className="mt-4 inline-flex items-center gap-2 text-[13px] font-semibold text-white">
+                    View Product <span aria-hidden="true">→</span>
+                  </p>
+                </div>
               </div>
             </div>
           ) : null}
@@ -594,18 +620,44 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
         >
           {(product.hoverDetails ?? []).length ? (
             <div className="pointer-events-none absolute inset-0 z-10 flex opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-              <div className="flex w-full flex-col justify-start bg-slate-950/85 p-8 pt-12 backdrop-blur-sm">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75">
+              <div className="flex w-full flex-col bg-slate-950/85 p-8 pt-10 backdrop-blur-sm">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">
+                      {product.badge}
+                    </p>
+                    <p className="mt-4 text-[26px] font-semibold leading-snug text-white">
+                      {product.title}
+                    </p>
+                    <p className="mt-2 text-[14px] leading-6 text-white/80">
+                      {product.description}
+                    </p>
+                  </div>
+                  <span className="mt-2 text-white/65" aria-hidden="true">
+                    →
+                  </span>
+                </div>
+
+                <div className="mt-6 h-px w-full bg-white/10" />
+
+                <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">
                   Features
                 </p>
                 <ul className="mt-3 space-y-2.5">
-                  {(product.hoverDetails ?? []).slice(0, 7).map((line) => (
+                  {(product.hoverDetails ?? []).slice(0, 9).map((line) => (
                     <li key={line} className="flex items-start gap-2 text-[13px] font-medium text-white">
                       <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
                       <span>{line}</span>
                     </li>
                   ))}
                 </ul>
+
+                <div className="mt-auto pt-8">
+                  <div className="h-px w-full bg-white/10" />
+                  <p className="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-white">
+                    View Product <span aria-hidden="true">→</span>
+                  </p>
+                </div>
               </div>
             </div>
           ) : null}
