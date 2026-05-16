@@ -526,6 +526,23 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
             variant === "mobile" ? "w-[82vw] max-w-[330px] shrink-0 snap-center" : ""
           }`}
         >
+          {(product.hoverDetails ?? []).length ? (
+            <div className="pointer-events-none absolute inset-0 z-10 flex opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+              <div className="flex w-full flex-col justify-end bg-slate-950/85 p-6 backdrop-blur-sm">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75">
+                  Features
+                </p>
+                <ul className="mt-3 space-y-2">
+                  {(product.hoverDetails ?? []).slice(0, 6).map((line) => (
+                    <li key={line} className="flex items-start gap-2 text-[13px] font-medium text-white">
+                      <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ) : null}
           <div className="relative flex h-full flex-col">
             <div className="flex items-start justify-between gap-3">
               <span className="inline-flex rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-[10px] font-semibold uppercase leading-none tracking-[0.22em] text-slate-700 shadow-sm">
@@ -561,23 +578,6 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
                     }
                   }}
                 />
-                {(product.hoverDetails ?? []).length ? (
-                  <div className="pointer-events-none absolute inset-0 flex items-end justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-                    <div className="m-3 w-full rounded-2xl bg-slate-950/80 p-4 shadow-[0_18px_40px_rgba(2,6,23,0.35)] backdrop-blur-md">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80">
-                        Features
-                      </p>
-                      <ul className="mt-2 space-y-1.5">
-                        {(product.hoverDetails ?? []).slice(0, 4).map((line) => (
-                          <li key={line} className="flex items-start gap-2 text-[12px] font-medium text-white">
-                            <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
-                            <span>{line}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                ) : null}
               </div>
             </div>
 
@@ -592,6 +592,23 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
         <article
           className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[26px] border border-slate-200 bg-white p-6 transition-transform duration-300 hover:-translate-y-1 hover:border-slate-300"
         >
+          {(product.hoverDetails ?? []).length ? (
+            <div className="pointer-events-none absolute inset-0 z-10 flex opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+              <div className="flex w-full flex-col justify-end bg-slate-950/85 p-8 backdrop-blur-sm">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75">
+                  Features
+                </p>
+                <ul className="mt-3 space-y-2.5">
+                  {(product.hoverDetails ?? []).slice(0, 7).map((line) => (
+                    <li key={line} className="flex items-start gap-2 text-[13px] font-medium text-white">
+                      <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ) : null}
           <div className="relative flex h-full flex-col">
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -626,23 +643,6 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
                     }
                   }}
                 />
-                {(product.hoverDetails ?? []).length ? (
-                  <div className="pointer-events-none absolute inset-0 flex items-end justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-                    <div className="m-4 w-full rounded-2xl bg-slate-950/80 p-5 shadow-[0_18px_40px_rgba(2,6,23,0.35)] backdrop-blur-md">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80">
-                        Features
-                      </p>
-                      <ul className="mt-2 space-y-1.5">
-                        {(product.hoverDetails ?? []).slice(0, 5).map((line) => (
-                          <li key={line} className="flex items-start gap-2 text-[12px] font-medium text-white">
-                            <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
-                            <span>{line}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                ) : null}
               </div>
             </div>
 
