@@ -19,7 +19,7 @@ export const sliderImages = {
   },
   products: {
     mymeet: "/products/mymeet-dashboard-v2.png",
-    ticketDesk24: "/products/ticketdesk24-dashboard.png",
+    ticketDesk24: "/products/ticketdesk24-dashboard-v2.png",
     finedge: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80",
     lekhaErp: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80",
     jullix: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1600&q=80",

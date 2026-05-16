@@ -180,7 +180,7 @@ const products: Product[] = [
     description: "AI-powered helpdesk and ticket management for support teams.",
     badge: "Helpdesk",
     accent: "cyan",
-    image: "/products/ticketdesk24-dashboard.png",
+    image: "/products/ticketdesk24-dashboard-v2.png",
     imageAlt: "TicketDesk24 dashboard screenshot",
     fallbackImage: "/products/ticketdesk24.svg",
     hoverDetails: ["SLA tracking", "Automation rules", "Team collaboration", "Dashboards & insights"],
