@@ -527,11 +527,11 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
           }`}
         >
           <div
-            className="hover-image-overlay pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+            className="hover-image-overlay pointer-events-none absolute inset-0 rounded-[24px] bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
             style={{ backgroundImage: `url(${resolvedImageSrc})` }}
           >
-            <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
+            <div className="absolute inset-0 rounded-[24px] bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
+            <div className="absolute inset-0 rounded-[24px] bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
           </div>
           <div className="relative flex h-full flex-col">
             <div className="flex items-start justify-between gap-3">
@@ -602,11 +602,11 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
           className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 transition-all duration-300 hover:-translate-y-1.5"
         >
           <div
-            className="hover-image-overlay pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+            className="hover-image-overlay pointer-events-none absolute inset-0 rounded-2xl bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
             style={{ backgroundImage: `url(${resolvedImageSrc})` }}
           >
-            <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
+            <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
+            <div className="absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
           </div>
           <div className="relative flex h-full flex-col">
             <div className="flex items-start justify-between gap-4">
