@@ -522,7 +522,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
     <>
       <Link href={productHref} scroll={false} className="block h-full md:hidden">
         <article
-          className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[22px] border border-slate-200/70 bg-gradient-to-b from-white to-blue-50/60 p-5 shadow-[0_18px_40px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(37,99,235,0.18)] ${
+          className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[22px] border border-slate-200/70 bg-white p-5 shadow-[0_18px_40px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(37,99,235,0.18)] ${
             variant === "mobile" ? "w-[82vw] max-w-[330px] shrink-0 snap-center" : ""
           }`}
         >
@@ -547,7 +547,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
               {/* highlights are shown in the lower preview area on hover */}
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white/85 p-3 shadow-sm">
+            <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
               <div className="relative h-36 w-full">
                 <Image
                   src={resolvedImageSrc}
@@ -590,7 +590,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
 
       <Link href={productHref} scroll={false} className="hidden h-full md:block">
         <article
-          className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[26px] border border-slate-200/70 bg-gradient-to-b from-white to-blue-50/60 p-6 shadow-[0_18px_40px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(37,99,235,0.18)]"
+          className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[26px] border border-slate-200/70 bg-white p-6 shadow-[0_18px_40px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(37,99,235,0.18)]"
         >
           <div className="relative flex h-full flex-col">
             <div className="flex items-start justify-between gap-4">
@@ -612,7 +612,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
               </span>
             </div>
 
-            <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white/85 p-4 shadow-sm">
+            <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
               <div className="relative h-44">
                 <Image
                   src={resolvedImageSrc}
