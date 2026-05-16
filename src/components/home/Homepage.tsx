@@ -528,7 +528,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
         >
           <div
             className="hover-image-overlay pointer-events-none absolute inset-0 rounded-[24px] bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
-            style={{ backgroundImage: `url(${resolvedImageSrc})` }}
+            style={{ backgroundImage: `url(${resolvedImageSrc})`, clipPath: "inset(0 round 24px)" }}
           >
             <div className="absolute inset-0 rounded-[24px] bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
             <div className="absolute inset-0 rounded-[24px] bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
@@ -603,7 +603,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
         >
           <div
             className="hover-image-overlay pointer-events-none absolute inset-0 rounded-2xl bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
-            style={{ backgroundImage: `url(${resolvedImageSrc})` }}
+            style={{ backgroundImage: `url(${resolvedImageSrc})`, clipPath: "inset(0 round 16px)" }}
           >
             <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
             <div className="absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
