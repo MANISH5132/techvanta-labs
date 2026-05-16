@@ -522,75 +522,49 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
     <>
       <Link href={productHref} scroll={false} className="block h-full md:hidden">
         <article
-          className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[24px] border border-blue-100 bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 ${
+          className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[22px] border border-slate-200/70 bg-gradient-to-b from-white to-blue-50/60 p-5 shadow-[0_18px_40px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(37,99,235,0.18)] ${
             variant === "mobile" ? "w-[82vw] max-w-[330px] shrink-0 snap-center" : ""
           }`}
         >
-          <div
-            className="hover-image-overlay pointer-events-none absolute inset-0 rounded-[24px] bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
-            style={{ backgroundImage: `url(${resolvedImageSrc})`, clipPath: "inset(0 round 24px)" }}
-          >
-            <div className="absolute inset-0 rounded-[24px] bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
-            <div className="absolute inset-0 rounded-[24px] bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
-          </div>
           <div className="relative flex h-full flex-col">
             <div className="flex items-start justify-between gap-3">
-              <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase leading-none tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:backdrop-blur-sm">
+              <span className="inline-flex rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-[10px] font-semibold uppercase leading-none tracking-[0.22em] text-slate-700 shadow-sm">
                 {product.badge}
               </span>
-              <span className="text-blue-600 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white" aria-hidden="true">
+              <span className="text-slate-400 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-blue-600" aria-hidden="true">
                 →
               </span>
             </div>
 
             <div className="mt-5 flex-1">
-              <h3 className="text-[1.15rem] font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+              <h3 className="text-[1.15rem] font-semibold tracking-tight text-slate-950">
                 {product.title}
               </h3>
-              <p className="mt-2 max-w-[16rem] text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+              <p className="mt-2 max-w-[16rem] text-sm leading-6 text-slate-600">
                 {product.description}
               </p>
 
               {/* highlights are shown in the lower preview area on hover */}
             </div>
 
-            <div className="mt-4 h-32 overflow-hidden rounded-[18px] border border-blue-100 bg-white shadow-sm transition-colors duration-300 group-hover:border-transparent group-hover:bg-transparent group-focus-within:border-transparent group-focus-within:bg-transparent">
-              <div className="relative h-full w-full">
+            <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white/85 p-3 shadow-sm">
+              <div className="relative h-36 w-full">
                 <Image
                   src={resolvedImageSrc}
                   alt={product.imageAlt}
                   fill
                   sizes="(max-width: 767px) 50vw, 33vw"
-                  className="object-cover transition-all duration-500 group-hover:scale-105 group-hover:opacity-0 group-focus-within:scale-105 group-focus-within:opacity-0"
+                  className="object-contain"
                   onError={() => {
                     if (product.fallbackImage && resolvedImageSrc !== product.fallbackImage) {
                       setResolvedImageSrc(product.fallbackImage);
                     }
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-blue-950/10 to-transparent" />
-
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-4 opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-                  <div className="w-full max-w-[92%] overflow-hidden rounded-[44px] bg-slate-950/70 px-5 py-4 shadow-[0_18px_40px_rgba(2,6,23,0.45)] backdrop-blur-md">
-                    <p className="text-[12px] font-semibold text-white/85">
-                      highlights
-                    </p>
-                    <ul className="mt-2 space-y-1.5">
-                      {(product.hoverDetails ?? []).slice(0, 3).map((line) => (
-                        <li key={line} className="flex items-start gap-2">
-                          <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
-                          <span className="text-[12px] font-medium text-white">
-                            {line}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
               </div>
             </div>
 
-            <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1">
               View Product <span aria-hidden="true">→</span>
             </span>
           </div>
@@ -599,68 +573,46 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
 
       <Link href={productHref} scroll={false} className="hidden h-full md:block">
         <article
-          className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 transition-all duration-300 hover:-translate-y-1.5"
+          className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[26px] border border-slate-200/70 bg-gradient-to-b from-white to-blue-50/60 p-6 shadow-[0_18px_40px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(37,99,235,0.18)]"
         >
-          <div
-            className="hover-image-overlay pointer-events-none absolute inset-0 rounded-2xl bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
-            style={{ backgroundImage: `url(${resolvedImageSrc})`, clipPath: "inset(0 round 16px)" }}
-          >
-            <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
-            <div className="absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
-          </div>
           <div className="relative flex h-full flex-col">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase leading-none tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:backdrop-blur-sm">
+                <span className="inline-flex rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-[11px] font-semibold uppercase leading-none tracking-[0.22em] text-slate-700 shadow-sm">
                   {product.badge}
                 </span>
-                <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+                <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">
                   {product.title}
                 </h3>
-                <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+                <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">
                   {product.description}
                 </p>
 
                 {/* highlights are shown in the lower preview area on hover */}
               </div>
+              <span className="mt-1 text-slate-400 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-blue-600" aria-hidden="true">
+                →
+              </span>
             </div>
 
-            <div className="mt-6 overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm transition-colors duration-300 group-hover:border-transparent group-hover:bg-transparent group-focus-within:border-transparent group-focus-within:bg-transparent">
-              <div className="relative h-40">
+            <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white/85 p-4 shadow-sm">
+              <div className="relative h-44">
                 <Image
                   src={resolvedImageSrc}
                   alt={product.imageAlt}
                   fill
                   sizes="(min-width: 1024px) 33vw, 100vw"
-                  className="object-cover transition-all duration-500 group-hover:scale-105 group-hover:opacity-0 group-focus-within:scale-105 group-focus-within:opacity-0"
+                  className="object-contain"
                   onError={() => {
                     if (product.fallbackImage && resolvedImageSrc !== product.fallbackImage) {
                       setResolvedImageSrc(product.fallbackImage);
                     }
                   }}
                 />
-
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-5 opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-                  <div className="w-full max-w-[92%] overflow-hidden rounded-[44px] bg-slate-950/70 px-6 py-5 shadow-[0_18px_40px_rgba(2,6,23,0.45)] backdrop-blur-md">
-                    <p className="text-[12px] font-semibold text-white/85">
-                      highlights
-                    </p>
-                    <ul className="mt-2 space-y-1.5">
-                      {(product.hoverDetails ?? []).slice(0, 4).map((line) => (
-                        <li key={line} className="flex items-start gap-2">
-                          <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" />
-                          <span className="text-[12px] font-medium text-white">
-                            {line}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
               </div>
             </div>
 
-            <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1">
               View Product <span aria-hidden="true">→</span>
             </span>
           </div>
@@ -949,7 +901,15 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="products" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+      <section
+        id="products"
+        className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-50 py-6 sm:py-8 lg:py-10 xl:py-14"
+      >
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-blue-200/40 blur-3xl" />
+          <div className="absolute -right-28 bottom-10 h-80 w-80 rounded-full bg-indigo-200/35 blur-3xl" />
+        </div>
+
         <div className={shell}>
           <Reveal>
             <div className="max-w-2xl">
