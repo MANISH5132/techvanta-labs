@@ -200,7 +200,7 @@ const products: Product[] = [
     description: "Jewellery inventory, box tracking, and rack management in one smart platform.",
     badge: "Jewellery",
     accent: "blue",
-    image: "/products/jullix.png",
+    image: "/products/jullix-v2.png",
     imageAlt: "Jullix jewellery inventory dashboard screenshot",
     fallbackImage: "/products/jullix.svg",
     hoverDetails: ["Box & inventory tracking", "Rack allocation", "Movement insights", "Operational reporting"],
