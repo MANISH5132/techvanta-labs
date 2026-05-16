@@ -950,7 +950,7 @@ export function Homepage() {
           <div className="mt-8 md:hidden">
             <div
               ref={mobileProductsScrollRef}
-              className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pr-1"
+              className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-visible py-2 pr-1"
             >
               {products.map((product, index) => (
                 <Reveal key={product.title} delay={index * 80} className="shrink-0">
@@ -982,7 +982,7 @@ export function Homepage() {
             <div className="relative">
               <div
                 ref={productsScrollRef}
-                className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 pr-1"
+                className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-visible py-2 pr-1"
               >
                 {products.map((product, index) => (
                   <Reveal key={product.title} delay={index * 80} className="w-[360px] shrink-0 snap-start">
