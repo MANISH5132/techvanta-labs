@@ -210,7 +210,7 @@ const products: Product[] = [
     description: "GST-ready ERP for billing, accounting, inventory, and compliance management.",
     badge: "ERP",
     accent: "indigo",
-    image: "/products/lekha-erp-login.png",
+    image: "/products/lekha-erp.png",
     imageAlt: "Lekha ERP login page screenshot",
     fallbackImage: "/products/lekha-erp.svg",
     hoverDetails: ["GST billing", "Inventory & batches", "e-Invoicing / e-way bill", "Accounting & ledgers"],
