@@ -528,7 +528,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
         >
           {(product.hoverDetails ?? []).length ? (
             <div className="pointer-events-none absolute inset-0 z-10 flex opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-              <div className="flex w-full flex-col justify-end bg-slate-950/85 p-6 backdrop-blur-sm">
+              <div className="flex w-full flex-col justify-start bg-slate-950/85 p-6 pt-10 backdrop-blur-sm">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75">
                   Features
                 </p>
@@ -594,7 +594,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
         >
           {(product.hoverDetails ?? []).length ? (
             <div className="pointer-events-none absolute inset-0 z-10 flex opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-              <div className="flex w-full flex-col justify-end bg-slate-950/85 p-8 backdrop-blur-sm">
+              <div className="flex w-full flex-col justify-start bg-slate-950/85 p-8 pt-12 backdrop-blur-sm">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75">
                   Features
                 </p>
