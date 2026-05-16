@@ -171,7 +171,7 @@ const products: Product[] = [
     description: "Video meetings with smart attendance tracking and exports.",
     badge: "Meetings",
     accent: "indigo",
-    image: "/products/mymeet-dashboard-v2.png",
+    image: "/products/mymeet-dashboard-v3.png",
     imageAlt: "MyMeet dashboard screenshot",
     hoverDetails: ["Instant meetings", "Attendance tracking", "Exports & reports", "Live chat + sharing"],
   },
