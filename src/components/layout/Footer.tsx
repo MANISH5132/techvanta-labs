@@ -32,10 +32,6 @@ const footerColumns = [
 
 const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/techvanta-labs/", icon: LinkedInIcon },
-  { label: "Instagram", href: "https://www.instagram.com", icon: InstagramIcon },
-  { label: "YouTube", href: "https://www.youtube.com", icon: YouTubeIcon },
-  { label: "X", href: "https://x.com", icon: XIcon },
-  { label: "Facebook", href: "https://www.facebook.com", icon: FacebookIcon },
 ];
 
 function FooterNavIcon({ label, className }: { label: string; className?: string }) {
