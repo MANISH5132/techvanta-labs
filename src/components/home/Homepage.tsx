@@ -522,7 +522,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
     <>
       <Link href={productHref} scroll={false} className="block h-full md:hidden">
         <article
-          className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[22px] border border-slate-200 bg-white p-5 transition-transform duration-300 hover:-translate-y-1 ${
+          className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[22px] border border-slate-200 bg-white p-5 transition-transform duration-300 hover:-translate-y-1 hover:border-slate-300 ${
             variant === "mobile" ? "w-[82vw] max-w-[330px] shrink-0 snap-center" : ""
           }`}
         >
@@ -590,7 +590,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
 
       <Link href={productHref} scroll={false} className="hidden h-full md:block">
         <article
-          className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[26px] border border-slate-200 bg-white p-6 transition-transform duration-300 hover:-translate-y-1"
+          className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[26px] border border-slate-200 bg-white p-6 transition-transform duration-300 hover:-translate-y-1 hover:border-slate-300"
         >
           <div className="relative flex h-full flex-col">
             <div className="flex items-start justify-between gap-4">
