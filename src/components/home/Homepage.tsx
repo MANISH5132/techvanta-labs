@@ -522,7 +522,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
     <>
       <Link href={productHref} scroll={false} className="block h-full md:hidden">
         <article
-          className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[24px] border border-blue-100 bg-white p-5 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_70px_rgba(37,99,235,0.14)] ${
+          className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[24px] border border-blue-100 bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 ${
             variant === "mobile" ? "w-[82vw] max-w-[330px] shrink-0 snap-center" : ""
           }`}
         >
@@ -533,7 +533,6 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
             <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
           </div>
-          <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-blue-200/25 blur-3xl transition-transform duration-300 group-hover:scale-110" />
           <div className="relative flex h-full flex-col">
             <div className="flex items-start justify-between gap-3">
               <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase leading-none tracking-[0.22em] text-blue-700 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:backdrop-blur-sm">
@@ -600,7 +599,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
 
       <Link href={productHref} scroll={false} className="hidden h-full md:block">
         <article
-          className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_70px_rgba(37,99,235,0.14)]"
+          className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 transition-all duration-300 hover:-translate-y-1.5"
         >
           <div
             className="hover-image-overlay pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
@@ -609,8 +608,6 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
             <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
           </div>
-          <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-blue-200/25 blur-3xl transition-transform duration-300 group-hover:scale-110" />
-
           <div className="relative flex h-full flex-col">
             <div className="flex items-start justify-between gap-4">
               <div>
