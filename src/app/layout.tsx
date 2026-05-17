@@ -84,7 +84,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <body className="min-h-full overflow-x-hidden bg-white text-black antialiased">
-        <div className="flex min-h-screen flex-col">
+        <div aria-hidden="true" className="site-watermark" />
+        <div className="relative z-10 flex min-h-screen flex-col">
           <a
             href="#content"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-blue-700 focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500"

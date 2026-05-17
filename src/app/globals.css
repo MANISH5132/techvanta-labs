@@ -195,6 +195,18 @@ svg {
   transition: opacity 300ms ease;
 }
 
+.site-watermark {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("/brand/techvanta-mark.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: min(70vw, 720px);
+  opacity: 0.06;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .group:hover .hover-image-overlay {
     opacity: 1;
