@@ -67,8 +67,8 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
     apple: "/icon.png",
   },
   formatDetection: {
