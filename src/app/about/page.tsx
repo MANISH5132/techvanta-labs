@@ -259,10 +259,15 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-8 grid justify-items-center gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {highlights.map((item) => (
+              {highlights.map((item, index) => {
+                const isLonelyLastRow = highlights.length % 3 === 1 && index === highlights.length - 1;
+
+                return (
                 <article
                   key={item.title}
-                  className="group w-full max-w-[26rem] rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_14px_32px_rgba(37,99,235,0.08)]"
+                  className={`group w-full max-w-[26rem] rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_14px_32px_rgba(37,99,235,0.08)] ${
+                    isLonelyLastRow ? "xl:col-span-3" : ""
+                  }`}
                 >
                   <div className="mobile-card-icon inline-flex rounded-xl bg-white p-3 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
                     <AboutIcon kind={item.icon} />
@@ -270,7 +275,7 @@ export default function AboutPage() {
                   <p className="mt-4 text-sm font-semibold text-slate-950">{item.title}</p>
                   <p className="mt-2 line-clamp-3 text-sm leading-6 text-justify text-slate-600">{item.description}</p>
                 </article>
-              ))}
+              )})}
             </div>
           </Container>
         </section>
