@@ -22,10 +22,10 @@ type Slide = {
 const slides: Slide[] = [
   {
     label: "About Us",
-    heading: "Dynamic Technology Solutions",
-    rightTitle: "About TechVanta Labs",
+    heading: "About Us",
+    rightTitle: "TechVanta Labs",
     description:
-      "TechVanta Labs is a Bhopal-based technology partner serving clients across India with practical digital solutions.",
+      "TechVanta Labs is a dynamic and forward-thinking technology solutions company headquartered in Bhopal, proudly serving clients across India. We specialize in designing and developing custom software, mobile applications, modern websites, and enterprise-grade (ERP) platforms that align seamlessly with your business objectives.",
     image: sliderImages.about.aboutUs,
     imageAlt: "Developer reviewing a clean software interface on a laptop",
   },
