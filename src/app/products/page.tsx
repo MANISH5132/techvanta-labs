@@ -290,14 +290,14 @@ export default async function ProductsPage({
             </div>
           </div>
 
-          <div className={`mt-8 hidden gap-5 md:grid md:auto-rows-fr md:grid-cols-2 ${spotlightGridCols}`}>
+          <div className={`mt-8 hidden justify-items-center gap-5 md:grid md:auto-rows-fr md:grid-cols-2 ${spotlightGridCols}`}>
             {products.map((product, index) => {
               const shouldCenterLastRowInThreeCols = productCount > 2;
               const remainder = productCount % 3;
               const isSecondLast = index === productCount - 2;
               const isLast = index === productCount - 1;
               const centerClass =
-                shouldCenterLastRowInThreeCols && remainder === 2 && isSecondLast ? "xl:col-start-2" : "";
+                shouldCenterLastRowInThreeCols && remainder === 2 && isSecondLast ? "xl:col-start-1" : "";
 
               // When there's a single card in the last row (e.g. 4, 7 items), center it.
               const centerSingleClass =
@@ -307,7 +307,7 @@ export default async function ProductsPage({
               <div
                 key={product.title}
                 id={slugifyAnchor(product.title)}
-                className={`anchor-target h-full ${centerClass} ${centerSingleClass}`.trim()}
+                className={`anchor-target h-full w-full max-w-[44rem] ${centerClass} ${centerSingleClass}`.trim()}
               >
                 <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)]">
                   <div
