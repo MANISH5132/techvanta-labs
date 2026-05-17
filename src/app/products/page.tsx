@@ -290,43 +290,33 @@ export default async function ProductsPage({
             </div>
           </div>
 
-          <div className={`mt-8 hidden justify-items-center gap-5 md:grid md:auto-rows-fr md:grid-cols-2 ${spotlightGridCols}`}>
+          <div className={`mt-8 hidden gap-5 md:grid md:auto-rows-fr md:grid-cols-2 ${spotlightGridCols}`}>
             {products.map((product, index) => {
               const shouldCenterLastRowInThreeCols = productCount > 2;
               const remainder = productCount % 3;
               const isSecondLast = index === productCount - 2;
               const isLast = index === productCount - 1;
-              const centerClass =
-                shouldCenterLastRowInThreeCols && remainder === 2 && isSecondLast ? "xl:col-start-1" : "";
 
-              // When there's a single card in the last row (e.g. 4, 7 items), center it.
-              const centerSingleClass =
-                shouldCenterLastRowInThreeCols && remainder === 1 && isLast ? "xl:col-start-2" : "";
-
-              return (
-              <div
-                key={product.title}
-                id={slugifyAnchor(product.title)}
-                className={`anchor-target h-full w-full max-w-[44rem] ${centerClass} ${centerSingleClass}`.trim()}
-              >
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)]">
+              const Card = ({ item }: { item: (typeof products)[number] }) => (
+                <div key={item.title} id={slugifyAnchor(item.title)} className="anchor-target h-full w-full max-w-[44rem]">
+                  <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)]">
                   <div
                     className="hover-image-overlay pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-300"
-                    style={{ backgroundImage: `url(${getProductHoverImage(product.title)})` }}
+                    style={{ backgroundImage: `url(${getProductHoverImage(item.title)})` }}
                   >
                     <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
                   </div>
 
                   <div className="mobile-card-icon relative z-10 inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:shadow-[0_0_0_6px_rgba(255,255,255,0.10)]">
-                    <ProductIcon kind={product.icon} />
+                    <ProductIcon kind={item.icon} />
                   </div>
-                  <h3 className="relative mt-4 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">{product.title}</h3>
-                  <p className="relative mt-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{product.description}</p>
-                  <p className="relative mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{product.summary}</p>
-                  <p className="relative mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{product.spotlight}</p>
+                  <h3 className="relative mt-4 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">{item.title}</h3>
+                  <p className="relative mt-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{item.description}</p>
+                  <p className="relative mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{item.summary}</p>
+                  <p className="relative mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{item.spotlight}</p>
                   <ul className="relative z-10 mt-5 space-y-3">
-                    {product.features.slice(0, 3).map((feature) => (
+                    {item.features.slice(0, 3).map((feature) => (
                       <li key={feature} className="flex items-start gap-3 text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
                         <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-all duration-300 group-hover:bg-white" />
                         <span>{feature}</span>
@@ -334,9 +324,9 @@ export default async function ProductsPage({
                     ))}
                   </ul>
 
-                  {"href" in product && typeof product.href === "string" ? (
+                  {"href" in item && typeof item.href === "string" ? (
                     <Link
-                      href={product.href}
+                      href={item.href}
                       target="_blank"
                       rel="noreferrer noopener"
                       className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-white group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
@@ -345,8 +335,38 @@ export default async function ProductsPage({
                     </Link>
                   ) : null}
                 </article>
-              </div>
-            )})}
+                </div>
+              );
+
+              if (shouldCenterLastRowInThreeCols && remainder === 2 && isSecondLast) {
+                const next = products[index + 1];
+                if (!next) return <Card key={product.title} item={product} />;
+                return (
+                  <div key={`${product.title}-pair`} className="md:col-span-2 xl:col-span-3">
+                    <div className="flex justify-center gap-5">
+                      <Card item={product} />
+                      <Card item={next} />
+                    </div>
+                  </div>
+                );
+              }
+
+              if (shouldCenterLastRowInThreeCols && remainder === 2 && isLast) {
+                return null;
+              }
+
+              if (shouldCenterLastRowInThreeCols && remainder === 1 && isLast) {
+                return (
+                  <div key={`${product.title}-single`} className="md:col-span-2 xl:col-span-3">
+                    <div className="flex justify-center">
+                      <Card item={product} />
+                    </div>
+                  </div>
+                );
+              }
+
+              return <Card key={product.title} item={product} />;
+            })}
           </div>
         </Container>
       </section>
