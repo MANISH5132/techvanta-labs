@@ -277,38 +277,6 @@ export default function AboutPage() {
 
         <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
           <Container>
-            <div className="grid gap-6 lg:grid-cols-2">
-              <article className="group rounded-[2rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(37,99,235,0.12)]">
-                <div className="mobile-card-icon inline-flex rounded-xl bg-white p-3 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
-                  <AboutIcon kind="Mission" />
-                </div>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">Mission</p>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">
-                  Purpose-built solutions that simplify complexity
-                </h3>
-                <p className="mt-4 line-clamp-2 text-sm leading-7 text-slate-600 sm:text-base">
-                  {site.aboutPage.mission}
-                </p>
-              </article>
-
-              <article className="group rounded-[2rem] border border-blue-100 bg-[linear-gradient(180deg,#ffffff_0%,#f7fbff_100%)] p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(37,99,235,0.12)]">
-                <div className="mobile-card-icon inline-flex rounded-xl bg-white p-3 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
-                  <AboutIcon kind="Vision" className="text-blue-700 group-hover:text-white" />
-                </div>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">Vision</p>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">
-                  Trusted technology for a digital-first world
-                </h3>
-                <p className="mt-4 line-clamp-2 text-sm leading-7 text-slate-600 sm:text-base">
-                  {site.aboutPage.vision}
-                </p>
-              </article>
-            </div>
-          </Container>
-        </section>
-
-        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
-          <Container>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
                 How We Work
