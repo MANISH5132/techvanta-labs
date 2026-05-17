@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 
 export function AboutPreview() {
   return (
-    <section id="about" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+    <section id="about" className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
       <Container>
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
           <div>

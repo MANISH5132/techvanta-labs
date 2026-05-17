@@ -272,7 +272,7 @@ export default function AboutPage() {
       <AboutSlider />
 
       <div className="bg-white text-slate-950">
-        <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-14">
+        <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-9 xl:py-12">
           <Container>
             <div className="max-w-5xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
@@ -324,7 +324,7 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+        <section className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
           <Container>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">

@@ -396,7 +396,7 @@ export default async function ServicesPage({
       <HashFlash />
       <ServicesSlider initialSlide={resolvedSearchParams?.slide} />
 
-      <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-14">
+      <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-9 xl:py-12">
         <Container>
           <div className="max-w-3xl">
             <AccentPill label={site.servicesPage.eyebrow} />
@@ -460,7 +460,7 @@ export default async function ServicesPage({
         </Container>
       </section>
 
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+      <section className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
         <Container>
           <div className="max-w-3xl">
             <AccentPill label="Client Commitment & Support" />
@@ -486,7 +486,7 @@ export default async function ServicesPage({
         </Container>
       </section>
 
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+      <section className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
         <Container>
           <div className="max-w-3xl">
             <AccentPill label="Our Expertise" />
@@ -518,7 +518,7 @@ export default async function ServicesPage({
         </Container>
       </section>
 
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+      <section className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
         <Container>
           <div className="max-w-3xl">
             <AccentPill label="Why TechVanta Labs" />

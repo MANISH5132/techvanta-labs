@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 
 export function CTA() {
   return (
-    <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+    <section className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
       <Container>
         <div className="rounded-[2rem] bg-[linear-gradient(135deg,#0b57d0_0%,#1664e4_45%,#2d7ff9_100%)] p-7 shadow-[0_18px_60px_rgba(37,99,235,0.28)] sm:p-9 lg:p-10">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/80">

@@ -939,7 +939,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="services" className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-10 xl:py-14">
+      <section id="services" className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-9 xl:py-12">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -987,7 +987,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="products" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+      <section id="products" className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
         <div className={shell}>
           <Reveal>
             <div className="max-w-2xl">
@@ -1064,7 +1064,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+      <section className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
         <div className={shell}>
           <Reveal>
             <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
@@ -1132,7 +1132,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+      <section className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -1163,7 +1163,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="expertise" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+      <section id="expertise" className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -1219,7 +1219,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section id="why" className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+      <section id="why" className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
         <div className={shell}>
           <Reveal>
             <SectionLabel
@@ -1250,7 +1250,7 @@ export function Homepage() {
         </div>
       </section>
 
-      <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+      <section className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
         <div className={shell}>
           <Reveal>
             <div className="overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#0b57d0_0%,#1664e4_45%,#2d7ff9_100%)] p-6 text-white shadow-[0_24px_80px_rgba(37,99,235,0.28)] lg:p-8">

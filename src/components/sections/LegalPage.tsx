@@ -29,7 +29,7 @@ export function LegalPage({
   contact,
 }: LegalPageProps) {
   return (
-    <section className="relative overflow-hidden bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
+    <section className="relative overflow-hidden bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
       <Container className="relative">
         <div className="grid gap-6 md:grid-cols-[1.1fr_0.9fr] md:items-end">
           <div>
