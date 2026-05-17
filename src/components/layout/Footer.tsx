@@ -274,7 +274,7 @@ export function Footer() {
                 height={44}
                 className="h-10 w-10 shrink-0 rounded-full object-cover object-[50%_55%] bg-white"
               />
-              <p className="text-center text-2xl font-semibold tracking-[-0.04em] text-slate-950">
+              <p className="text-center text-2xl font-semibold tracking-[-0.04em] text-slate-950 transition-colors duration-200 hover:text-blue-700">
                 {site.companyInfo.name}
               </p>
             </div>
@@ -321,10 +321,10 @@ export function Footer() {
                   alt=""
                   aria-hidden="true"
                   width={48}
-                  height={48}
-                  className="h-11 w-11 shrink-0 rounded-full object-cover object-[50%_55%] bg-white"
-                />
-                <p className="text-2xl font-semibold tracking-[-0.05em] text-slate-950 sm:text-3xl">
+                height={48}
+                className="h-11 w-11 shrink-0 rounded-full object-cover object-[50%_55%] bg-white"
+              />
+                <p className="text-2xl font-semibold tracking-[-0.05em] text-slate-950 transition-colors duration-200 hover:text-blue-700 sm:text-3xl">
                   {site.companyInfo.name}
                 </p>
               </div>
@@ -378,10 +378,10 @@ export function Footer() {
                   alt=""
                   aria-hidden="true"
                   width={56}
-                  height={56}
-                  className="h-12 w-12 shrink-0 rounded-full object-cover object-[50%_55%] bg-white"
-                />
-                <p className="whitespace-nowrap text-3xl font-semibold tracking-[-0.05em] text-slate-950 sm:text-4xl">
+                height={56}
+                className="h-12 w-12 shrink-0 rounded-full object-cover object-[50%_55%] bg-white"
+              />
+                <p className="whitespace-nowrap text-3xl font-semibold tracking-[-0.05em] text-slate-950 transition-colors duration-200 hover:text-blue-700 sm:text-4xl">
                   {site.companyInfo.name}
                 </p>
               </div>
