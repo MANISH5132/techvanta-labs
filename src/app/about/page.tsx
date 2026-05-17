@@ -119,65 +119,6 @@ function AboutIcon({ kind, className = "" }: { kind: string; className?: string 
 }
 
 export default function AboutPage() {
-  const values = [
-    {
-      icon: "Mission",
-      title: "Engineering With Purpose",
-      description: "Every solution is rooted in understanding the real challenge and solving it with intention.",
-    },
-    {
-      icon: "Vision",
-      title: "Transparency That Builds Trust",
-      description: "Clear communication, open workflows, and accountable delivery across every engagement.",
-    },
-    {
-      icon: "Corporate",
-      title: "Innovation That Stays Practical",
-      description: "Modern tools only when they create real business value, not noise.",
-    },
-    {
-      icon: "Security",
-      title: "Security at the Core",
-      description: "Security is built into architecture, process, and delivery from the start.",
-    },
-    {
-      icon: "Support",
-      title: "Client-Centric Always",
-      description: "We define success by client outcomes, responsiveness, and partnership.",
-    },
-    {
-      icon: "Financial",
-      title: "Quality Without Compromise",
-      description: "Reliable, performant, scalable systems crafted to a high standard.",
-    },
-    {
-      icon: "Government",
-      title: "Growth Through Collaboration",
-      description: "Open collaboration leads to better outcomes for teams and clients alike.",
-    },
-  ];
-
-  const valuesHoverImages: Record<string, string> = {
-    "Engineering With Purpose":
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80",
-    "Transparency That Builds Trust":
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80",
-    "Innovation That Stays Practical":
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
-    "Security at the Core":
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
-    "Client-Centric Always":
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80",
-    "Quality Without Compromise":
-      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
-    "Growth Through Collaboration":
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80",
-  };
-
-  function getValueHoverImage(title: string) {
-    return valuesHoverImages[title] ?? valuesHoverImages["Engineering With Purpose"];
-  }
-
   const approachHoverImages: Record<string, string> = {
     Discover:
       "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=80",
@@ -258,13 +199,6 @@ export default function AboutPage() {
         "We help businesses adapt to changing market demands with scalable solutions and continuous innovation support.",
       icon: "Future",
     },
-  ];
-
-  const reasons = [
-    { title: "Experienced & Dedicated Team", description: "Seasoned professionals with ongoing learning and practical delivery discipline.", icon: "Corporate" },
-    { title: "Tailored Solutions", description: "No templates. We design around your business requirements and workflows.", icon: "Mission" },
-    { title: "Scalable & Reliable Delivery", description: "Structured delivery that supports growth without compromising stability.", icon: "Future" },
-    { title: "Client-Centric Support", description: "Responsive support and plain-language communication when you need it.", icon: "Support" },
   ];
 
   const highlightsHoverImages: Record<string, string> = {
@@ -433,81 +367,6 @@ export default function AboutPage() {
                       {item.description}
                     </p>
                   </div>
-                </article>
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
-          <Container>
-            <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">Values</p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-                Principles that shape every delivery
-              </h2>
-              <p className="mt-4 line-clamp-2 text-base leading-8 text-slate-600">
-                These values guide how we design, build, communicate, and support every project.
-              </p>
-            </div>
-
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              {values.map((item) => (
-                <article
-                  key={item.title}
-                  className="group relative w-full max-w-[24rem] overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_36px_rgba(37,99,235,0.08)] sm:w-[calc(50%-0.5rem)] xl:w-[calc(33.333%-0.9rem)]"
-                >
-                  <div
-                    className="hover-image-overlay pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-300"
-                    style={{ backgroundImage: `url(${getValueHoverImage(item.title)})` }}
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
-                  </div>
-
-                  <div className="relative z-10">
-                    <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:backdrop-blur-sm">
-                      <AboutIcon kind={item.icon} />
-                    </div>
-                    <h3 className="mt-4 text-lg font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 line-clamp-2 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
-                      {item.description}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        <section className="bg-white py-6 sm:py-8 lg:py-10 xl:py-14">
-          <Container>
-            <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
-                Why TechVanta Labs
-              </p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-                What makes us a reliable long-term partner
-              </h2>
-              <p className="mt-4 text-base leading-8 text-slate-600">
-                We keep the section compact, practical, and focused on what matters to clients: experience,
-                fit, stability, and support.
-              </p>
-            </div>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {reasons.map((item) => (
-                <article
-                  key={item.title}
-                  className="group rounded-[1.75rem] border border-slate-200 bg-[linear-gradient(180deg,#ffffff_0%,#f7fbff_100%)] p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_36px_rgba(37,99,235,0.08)]"
-                >
-                  <div className="mobile-card-icon inline-flex rounded-xl bg-white p-3 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
-                    <AboutIcon kind={item.icon} />
-                  </div>
-                  <h3 className="mt-4 text-base font-semibold tracking-tight text-slate-950">{item.title}</h3>
-                  <p className="mt-3 line-clamp-2 text-sm leading-7 text-slate-600">{item.description}</p>
                 </article>
               ))}
             </div>
