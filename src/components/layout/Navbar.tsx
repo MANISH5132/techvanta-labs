@@ -116,7 +116,7 @@ export function Navbar() {
             aria-hidden="true"
             width={32}
             height={32}
-            className="h-7 w-7 shrink-0 rounded-full sm:h-8 sm:w-8"
+            className="h-7 w-7 shrink-0 rounded-full object-cover object-[50%_55%] bg-white sm:h-8 sm:w-8"
             priority
           />
           <span className="truncate">{site.companyInfo.name}</span>

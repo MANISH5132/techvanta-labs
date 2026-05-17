@@ -272,7 +272,7 @@ export function Footer() {
                 aria-hidden="true"
                 width={44}
                 height={44}
-                className="h-10 w-10 shrink-0 rounded-full"
+                className="h-10 w-10 shrink-0 rounded-full object-cover object-[50%_55%] bg-white"
               />
               <p className="text-center text-2xl font-semibold tracking-[-0.04em] text-slate-950">
                 {site.companyInfo.name}
@@ -322,7 +322,7 @@ export function Footer() {
                   aria-hidden="true"
                   width={48}
                   height={48}
-                  className="h-11 w-11 shrink-0 rounded-full"
+                  className="h-11 w-11 shrink-0 rounded-full object-cover object-[50%_55%] bg-white"
                 />
                 <p className="text-2xl font-semibold tracking-[-0.05em] text-slate-950 sm:text-3xl">
                   {site.companyInfo.name}
@@ -379,7 +379,7 @@ export function Footer() {
                   aria-hidden="true"
                   width={56}
                   height={56}
-                  className="h-12 w-12 shrink-0 rounded-full"
+                  className="h-12 w-12 shrink-0 rounded-full object-cover object-[50%_55%] bg-white"
                 />
                 <p className="text-4xl font-light tracking-[-0.05em] text-slate-950 sm:text-5xl">
                   {site.companyInfo.name}
