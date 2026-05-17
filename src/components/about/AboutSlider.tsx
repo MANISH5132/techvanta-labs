@@ -34,7 +34,7 @@ const slides: Slide[] = [
     heading: "Purpose-Led Delivery",
     rightTitle: "Our Mission",
     description:
-      "To empower organizations with intelligent, scalable digital solutions that simplify complexity and support growth.",
+      "To empower businesses with intelligent, scalable digital solutions that simplify operations, improve decision-making, and drive sustainable growth through technology-driven transformation.",
     image: sliderImages.about.mission,
     imageAlt: "Team planning a digital product strategy in a modern workspace",
   },
@@ -43,7 +43,7 @@ const slides: Slide[] = [
     heading: "Trusted Digital Partnership",
     rightTitle: "Our Vision",
     description:
-      "To be a trusted partner for a digital-first world that organizations can rely on long term.",
+      "To become a trusted technology partner delivering integrated digital platforms that enhance governance, transparency, efficiency, and scalable business transformation across industries.",
     image: sliderImages.about.vision,
     imageAlt: "Collaboration around a technology dashboard on a large screen",
   },
@@ -52,7 +52,7 @@ const slides: Slide[] = [
     heading: "Principles We Stand On",
     rightTitle: "Our Values",
     description:
-      "Purpose, trust, practicality, security, and collaboration guide every project we deliver.",
+      "We value purposeful engineering, transparency, practical innovation, strong security, client-centricity, uncompromised quality, and collaborative growth to deliver scalable, reliable, and impactful digital solutions that drive long-term business success.",
     image: sliderImages.about.values,
     imageAlt: "Modern office setup showing software work and collaboration",
   },
