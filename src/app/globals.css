@@ -200,11 +200,17 @@ svg {
   inset: 0;
   pointer-events: none;
   z-index: 40;
-  background-image: url("/brand/techvanta-mark.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: min(70vw, 720px);
   opacity: 0.1;
+}
+
+.site-watermark__image {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(70vw, 720px);
+  aspect-ratio: 1 / 1;
+  opacity: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
