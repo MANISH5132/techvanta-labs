@@ -328,7 +328,7 @@ export function Footer() {
                   {site.companyInfo.name}
                 </p>
               </div>
-              <p className="mt-4 max-w-lg text-justify text-[14px] leading-7 text-slate-600 sm:text-[15px] sm:leading-7">
+              <p className="mt-4 max-w-lg text-pretty text-[14px] leading-7 text-slate-600 sm:text-[15px] sm:leading-7">
                 {site.footer.tagline} From planning and building to designing, developing, and launching, we offer comprehensive services to meet your unique needs.
               </p>
 
@@ -385,7 +385,7 @@ export function Footer() {
                   {site.companyInfo.name}
                 </p>
               </div>
-              <p className="mt-6 max-w-md text-justify text-[16px] leading-8 text-slate-600">
+              <p className="mt-6 max-w-md text-pretty text-[16px] leading-8 text-slate-600">
                 {site.footer.tagline}
                 {" "}
                 From planning and building to designing, developing, and launching, we offer comprehensive services to meet your unique needs.
