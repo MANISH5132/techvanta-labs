@@ -25,7 +25,7 @@ const slides: Slide[] = [
     heading: "About Us",
     rightTitle: "TechVanta Labs",
     description:
-      "TechVanta Labs is a dynamic and forward-thinking technology solutions company headquartered in Bhopal, proudly serving clients across India. We specialize in designing and developing custom software, mobile applications, modern websites, and enterprise-grade (ERP) platforms that align seamlessly with your business objectives.",
+      "TechVanta Labs is a Bhopal-based technology solutions company delivering custom software, mobile applications, modern websites, and enterprise ERP platforms tailored to help businesses across India achieve digital growth and operational efficiency.",
     image: sliderImages.about.aboutUs,
     imageAlt: "Developer reviewing a clean software interface on a laptop",
   },
