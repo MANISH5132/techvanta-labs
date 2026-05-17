@@ -347,7 +347,7 @@ export default async function ProductsPage({
                 if (!next) return <Card key={product.title} item={product} />;
                 return (
                   <div key={`${product.title}-pair`} className="md:col-span-2 xl:col-span-3">
-                    <div className="flex w-full max-w-[88rem] items-stretch justify-center gap-5 mx-auto">
+                    <div className="mx-auto grid w-full max-w-[88rem] grid-cols-2 gap-5">
                       <Card item={product} />
                       <Card item={next} />
                     </div>
