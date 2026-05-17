@@ -381,7 +381,7 @@ export function Footer() {
                   height={56}
                   className="h-12 w-12 shrink-0 rounded-full object-cover object-[50%_55%] bg-white"
                 />
-                <p className="text-4xl font-semibold tracking-[-0.05em] text-slate-950 sm:text-5xl">
+                <p className="whitespace-nowrap text-3xl font-semibold tracking-[-0.05em] text-slate-950 sm:text-4xl">
                   {site.companyInfo.name}
                 </p>
               </div>
