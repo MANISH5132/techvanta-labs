@@ -36,8 +36,8 @@ export function MobileSliderCard({
   onSelect,
   priority = false,
   clampDescription = true,
-  containerClassName,
-  descriptionClassName,
+  containerClassName = "items-start text-left",
+  descriptionClassName = "text-justify",
 }: MobileSliderCardProps) {
   return (
     <div className="mt-6 xl:hidden">
@@ -53,11 +53,7 @@ export function MobileSliderCard({
           />
         </div>
 
-        <div
-          className={`flex min-h-[108px] flex-col items-center justify-start px-2 py-4 text-center ${
-            containerClassName ?? ""
-          }`}
-        >
+        <div className={`flex min-h-[108px] flex-col items-center justify-start px-2 py-4 ${containerClassName}`}>
           <h2
             style={twoLineClamp}
             className="w-full max-w-[15rem] text-[1.15rem] font-semibold leading-[1.22] tracking-[-0.03em] text-slate-950 sm:max-w-[18rem] sm:text-[1.25rem]"
@@ -66,9 +62,7 @@ export function MobileSliderCard({
           </h2>
           <p
             style={clampDescription ? twoLineClamp : undefined}
-            className={`mt-3 w-full max-w-[15rem] text-[13px] leading-[1.45] text-slate-600 sm:max-w-[18rem] sm:text-[14px] ${
-              descriptionClassName ?? ""
-            }`}
+            className={`mt-3 w-full max-w-[15rem] text-[13px] leading-[1.45] text-slate-600 sm:max-w-[18rem] sm:text-[14px] ${descriptionClassName}`}
           >
             {description}
           </p>

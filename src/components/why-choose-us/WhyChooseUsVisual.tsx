@@ -66,7 +66,7 @@ export function WhyChooseUsVisual() {
           {slide.label}
         </p>
         <p className="mt-2 text-sm font-semibold tracking-tight text-slate-950">{slide.title}</p>
-        <p className="mt-1 text-sm leading-7 text-slate-600">{slide.description}</p>
+        <p className="mt-1 text-sm leading-7 text-justify text-slate-600">{slide.description}</p>
       </div>
     </div>
   );

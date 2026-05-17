@@ -224,7 +224,7 @@ export function Hero() {
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 text-balance sm:text-4xl landscape:mt-1 landscape:text-[1.8rem]">
               {activeSlide.rightTitle}
             </h2>
-            <p className="mt-2 text-base leading-7 text-slate-600">
+            <p className="mt-2 text-base leading-7 text-justify text-slate-600">
               {activeSlide.description}
             </p>
 
