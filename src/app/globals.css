@@ -200,7 +200,7 @@ svg {
   inset: 0;
   pointer-events: none;
   z-index: 40;
-  background-image: url("/brand/techvanta-mark.svg");
+  background-image: url("/brand/techvanta-mark.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: min(70vw, 720px);
