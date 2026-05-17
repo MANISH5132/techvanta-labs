@@ -267,6 +267,27 @@ export default function AboutPage() {
     { title: "Client-Centric Support", description: "Responsive support and plain-language communication when you need it.", icon: "Support" },
   ];
 
+  const highlightsHoverImages: Record<string, string> = {
+    "Purpose-Driven Engineering":
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80",
+    "Transparency That Inspires Confidence":
+      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80",
+    "Practical Innovation":
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
+    "Security by Design":
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
+    "Client-First Approach":
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80",
+    "Quality Without Compromise":
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
+    "Collaborative Growth":
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80",
+  };
+
+  function getHighlightHoverImage(title: string) {
+    return highlightsHoverImages[title] ?? highlightsHoverImages["Purpose-Driven Engineering"];
+  }
+
   const highlights = [
     {
       title: "Purpose-Driven Engineering",
@@ -340,15 +361,29 @@ export default function AboutPage() {
                 return (
                 <article
                   key={item.title}
-                  className={`group w-full max-w-[26rem] rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_14px_32px_rgba(37,99,235,0.08)] ${
+                  className={`group relative w-full max-w-[26rem] overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_14px_32px_rgba(37,99,235,0.08)] ${
                     isLonelyLastRow ? "xl:col-span-3" : ""
                   }`}
                 >
-                  <div className="mobile-card-icon inline-flex rounded-xl bg-white p-3 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:ring-blue-600">
-                    <AboutIcon kind={item.icon} />
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    style={{ backgroundImage: `url(${getHighlightHoverImage(item.title)})` }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/60 to-slate-950/80" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.10),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.22),transparent_55%)]" />
                   </div>
-                  <p className="mt-4 text-sm font-semibold text-slate-950">{item.title}</p>
-                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-justify text-slate-600">{item.description}</p>
+
+                  <div className="relative z-10">
+                    <div className="mobile-card-icon inline-flex rounded-xl bg-white p-3 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:backdrop-blur-sm">
+                      <AboutIcon kind={item.icon} />
+                    </div>
+                    <p className="mt-4 text-sm font-semibold text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+                      {item.title}
+                    </p>
+                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-justify text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+                      {item.description}
+                    </p>
+                  </div>
                 </article>
               )})}
             </div>
