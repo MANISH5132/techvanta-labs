@@ -179,10 +179,62 @@ export default function AboutPage() {
   }
 
   const approach = [
-    { step: "01", title: "Understand", description: "We begin by understanding your business needs, goals, and constraints.", icon: "Mission" },
-    { step: "02", title: "Design", description: "We shape the right solution with clarity, structure, and budget discipline.", icon: "Corporate" },
-    { step: "03", title: "Develop", description: "We build secure, scalable software with strong technical execution.", icon: "Financial" },
-    { step: "04", title: "Support", description: "We stay with you after launch to keep systems reliable and improving.", icon: "Support" },
+    {
+      step: "01",
+      title: "Discover",
+      description:
+        "We analyze your business vision, operational challenges, and goals to identify the right digital transformation strategy.",
+      icon: "Vision",
+    },
+    {
+      step: "02",
+      title: "Plan",
+      description:
+        "We create structured roadmaps, define timelines, and align technology decisions with your business objectives.",
+      icon: "Process",
+    },
+    {
+      step: "03",
+      title: "Build",
+      description:
+        "We develop secure, scalable, and high-performance solutions using modern technologies and best development practices.",
+      icon: "Corporate",
+    },
+    {
+      step: "04",
+      title: "Test",
+      description:
+        "We perform rigorous testing and quality assurance to ensure reliability, security, and seamless user experience.",
+      icon: "Security",
+    },
+    {
+      step: "05",
+      title: "Deploy",
+      description:
+        "We ensure smooth deployment with minimal disruption through controlled releases and optimized infrastructure setup.",
+      icon: "Government",
+    },
+    {
+      step: "06",
+      title: "Optimize",
+      description:
+        "We continuously monitor, improve, and enhance system performance to support long-term scalability and efficiency.",
+      icon: "Financial",
+    },
+    {
+      step: "07",
+      title: "Collaborate",
+      description:
+        "We maintain transparent communication and active collaboration throughout the project lifecycle for better alignment and delivery.",
+      icon: "Support",
+    },
+    {
+      step: "08",
+      title: "Evolve",
+      description:
+        "We help businesses adapt to changing market demands with scalable solutions and continuous innovation support.",
+      icon: "Future",
+    },
   ];
 
   const reasons = [
@@ -287,11 +339,11 @@ export default function AboutPage() {
                 How We Work
               </p>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-                A clear process that keeps delivery practical and predictable
+                A streamlined approach focused on clarity, efficiency, and reliable delivery
               </h2>
               <p className="mt-4 text-base leading-8 text-slate-600">
-                Our process begins with a deep understanding of your business and continues with transparent planning,
-                disciplined execution, and reliable support.
+                We begin by understanding your business goals and challenges, followed by transparent planning,
+                structured execution, and continuous support to ensure successful and scalable digital solutions.
               </p>
             </div>
 
@@ -306,7 +358,7 @@ export default function AboutPage() {
                   </div>
                   <p className="mt-4 text-xs font-semibold uppercase tracking-[0.28em] text-blue-600">{item.step}</p>
                   <h3 className="mt-4 text-lg font-semibold tracking-tight text-slate-950">{item.title}</h3>
-                  <p className="mt-3 max-w-[18rem] line-clamp-2 text-sm leading-7 text-slate-600">{item.description}</p>
+                  <p className="mt-3 max-w-[18rem] text-sm leading-7 text-slate-600">{item.description}</p>
                 </article>
               ))}
             </div>
