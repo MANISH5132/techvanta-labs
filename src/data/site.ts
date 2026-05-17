@@ -134,8 +134,9 @@ export const site = {
     description:
       "TechVanta Labs is a Bhopal-based technology partner serving clients across India.",
     paragraphs: [
-      "We build custom software, modern websites, mobile apps, and enterprise platforms aligned to business goals.",
-      "Our approach combines technical excellence with close collaboration to create practical, scalable solutions.",
+      "TechVanta Labs is a technology solutions company delivering innovative and scalable digital products for businesses across India. We specialize in custom software development, mobile applications, modern websites, and enterprise-grade platforms tailored to specific business needs.",
+      "With a strong focus on innovation, quality, and client-centric delivery, we help organizations streamline operations, improve efficiency, and accelerate digital transformation. Our expertise spans corporate enterprises, government sectors, and financial institutions, enabling us to build secure, reliable, and industry-focused solutions.",
+      "From business automation and ERP systems to advanced web and mobile applications, we create technology that adapts to evolving business challenges while ensuring long-term scalability, performance, and growth.",
     ],
     mission:
       "To empower organizations with intelligent, scalable digital solutions.",
