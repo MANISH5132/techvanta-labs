@@ -151,7 +151,7 @@ const services: Service[] = [
     icon: "Analytics",
     href: "/services#business-intelligence",
     image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1497366412874-3415097a27e7?auto=format&fit=crop&w=1200&q=80",
     imageAlt: "Analytics dashboard on a large display",
   },
   {
@@ -237,7 +237,7 @@ const aboutPoints: AboutPoint[] = [
     title: "Web and mobile experiences built for real use",
     description: "Interfaces designed to feel polished, intuitive, and fast on any device.",
     image:
-      "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80",
     imageAlt: "Team reviewing a modern web and mobile product interface",
   },
   {
