@@ -4,19 +4,10 @@ import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { MobileSliderCard } from "@/components/ui/MobileSliderCard";
-import { triggerFlash } from "@/components/ui/HashFlash";
 import { sliderImages } from "@/data/slider-images";
 
 function Reveal({ children }: { children: ReactNode }) {
   return <div className="reveal-enter">{children}</div>;
-}
-
-function slugifyAnchor(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
 }
 
 type Slide = {
@@ -86,12 +77,6 @@ export function ProductsSlider() {
 
     return () => window.clearInterval(interval);
   }, []);
-
-  useEffect(() => {
-    const currentSlide = slides[activeIndex];
-    if (!currentSlide) return;
-    triggerFlash(slugifyAnchor(currentSlide.label));
-  }, [activeIndex]);
 
   const slide = slides[activeIndex] ?? slides[0];
   const safeIndex = activeIndex >= slides.length ? 0 : activeIndex;
