@@ -180,6 +180,8 @@ function SpotlightCard({
 }: {
   product: (typeof site.productsPage.items)[number];
 }) {
+  const hasHref = "href" in product && typeof product.href === "string";
+
   return (
     <article
       className="group relative flex min-h-[360px] w-[82vw] max-w-[330px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[1.6rem] border border-blue-100 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.14)] md:hidden"
@@ -197,38 +199,49 @@ function SpotlightCard({
       />
 
       <div className="relative z-10 flex h-full flex-col">
-        <div>
+        <div className="flex-1">
           <div className="mobile-card-icon inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:shadow-[0_0_0_6px_rgba(255,255,255,0.10)]">
             <ProductIcon kind={product.icon} />
           </div>
-      <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">{product.title}</h3>
-      <p className="mt-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{product.description}</p>
-      <p className="mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{product.summary}</p>
-      <ul className="mt-5 space-y-3">
-        {product.features.slice(0, 3).map((feature) => (
-          <li
+          <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+            {product.title}
+          </h3>
+          <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+            {product.description}
+          </p>
+          <p className="mt-4 line-clamp-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+            {product.summary}
+          </p>
+          <ul className="mt-5 space-y-3">
+            {product.features.slice(0, 3).map((feature) => (
+              <li
                 key={feature}
                 className="flex items-start gap-3 text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
               >
-                <span
-                  className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-all duration-300 group-hover:bg-white"
-                />
+                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-all duration-300 group-hover:bg-white" />
                 <span>{feature}</span>
               </li>
             ))}
           </ul>
-
-          {"href" in product && typeof product.href === "string" ? (
-            <Link
-              href={product.href}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-white group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
-            >
-              Visit Website <span aria-hidden="true">→</span>
-            </Link>
-          ) : null}
         </div>
+
+        {hasHref ? (
+          <Link
+            href={product.href}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-white group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
+          >
+            Visit Website <span aria-hidden="true">→</span>
+          </Link>
+        ) : (
+          <span
+            aria-hidden="true"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 opacity-0"
+          >
+            Visit Website <span aria-hidden="true">→</span>
+          </span>
+        )}
       </div>
     </article>
   );
