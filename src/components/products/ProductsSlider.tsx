@@ -74,15 +74,6 @@ const slides: Slide[] = [
     image: sliderImages.products.lekhaErp,
     imageAlt: "Business team reviewing billing and inventory workflows on a dashboard",
   },
-  {
-    label: "Support",
-    heading: "Client Commitment & Support",
-    rightTitle: "Support That Stays Practical",
-    description:
-      "Quick response, clear communication, and a business-first approach keep delivery dependable.",
-    image: sliderImages.products.support,
-    imageAlt: "Team collaboration around product delivery and client support",
-  },
 ];
 
 export function ProductsSlider() {
