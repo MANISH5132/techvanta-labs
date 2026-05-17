@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ProductsSlider } from "@/components/products/ProductsSlider";
+import { SpotlightAutoCarousel } from "@/components/products/SpotlightAutoCarousel";
 import { Container } from "@/components/ui/Container";
 import { TargetFlash } from "@/components/ui/HashFlash";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -283,13 +284,13 @@ export default async function ProductsPage({
           </p>
 
           <div className="mt-8 md:hidden">
-            <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pr-1">
+            <SpotlightAutoCarousel>
               {site.productsPage.items.map((product) => (
                 <div key={product.title} id={slugifyAnchor(product.title)} className="anchor-target">
                   <SpotlightCard product={product} />
                 </div>
               ))}
-            </div>
+            </SpotlightAutoCarousel>
 
             <div className="mt-4 flex items-center justify-between px-1">
               <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">
