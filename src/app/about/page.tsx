@@ -95,6 +95,24 @@ function AboutIcon({ kind, className = "" }: { kind: string; className?: string 
           <path d="M12 3a8.5 8.5 0 0 1 8.5 8.5v3A2.5 2.5 0 0 1 18 17h-1v-5h1.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
+    case "Security":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path
+            d="M12 3l8 4.5V12c0 5-3.3 8.5-8 9.8C7.3 20.5 4 17 4 12V7.5L12 3Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M9.5 12.5l1.8 1.8 3.7-4.2"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
     default:
       return <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.8" /></svg>;
   }
@@ -175,10 +193,48 @@ export default function AboutPage() {
   ];
 
   const highlights = [
-    { title: "Bhopal Based", description: "Local roots, national reach.", icon: "Corporate" },
-    { title: "Across India", description: "Built for distributed teams.", icon: "Government" },
-    { title: "Enterprise Ready", description: "Planning shaped around real work.", icon: "Financial" },
-    { title: "Client Led", description: "From kickoff to support.", icon: "Future" },
+    {
+      title: "Purpose-Driven Engineering",
+      description:
+        "Every solution we create begins with understanding real business challenges. We build technology focused on clarity, efficiency, and measurable impact.",
+      icon: "Mission",
+    },
+    {
+      title: "Transparency That Inspires Confidence",
+      description:
+        "From communication to workflows and data management, we maintain transparency that strengthens accountability and builds lasting client trust.",
+      icon: "Vision",
+    },
+    {
+      title: "Practical Innovation",
+      description:
+        "We leverage modern technologies like cloud, automation, analytics, and mobile solutions to solve genuine business problems with practical innovation.",
+      icon: "Corporate",
+    },
+    {
+      title: "Security by Design",
+      description:
+        "Security is embedded into every layer of our solutions to safeguard critical data, business operations, and organizational reputation.",
+      icon: "Security",
+    },
+    {
+      title: "Client-First Approach",
+      description:
+        "Our success is driven by client success. We prioritize responsiveness, collaboration, and long-term partnerships throughout every engagement.",
+      icon: "Support",
+    },
+    {
+      title: "Quality Without Compromise",
+      description:
+        "We maintain high standards of reliability, scalability, and performance across every solution, from enterprise platforms to business applications.",
+      icon: "Financial",
+    },
+    {
+      title: "Collaborative Growth",
+      description:
+        "We believe impactful solutions emerge through teamwork, open communication, and strong collaboration with clients, teams, and communities.",
+      icon: "Government",
+    },
   ];
 
   return (
@@ -202,7 +258,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {highlights.map((item) => (
                 <article
                   key={item.title}
@@ -212,7 +268,7 @@ export default function AboutPage() {
                     <AboutIcon kind={item.icon} />
                   </div>
                   <p className="mt-4 text-sm font-semibold text-slate-950">{item.title}</p>
-                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">{item.description}</p>
+                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-justify text-slate-600">{item.description}</p>
                 </article>
               ))}
             </div>
