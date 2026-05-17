@@ -121,6 +121,9 @@ export function AboutSlider() {
             slides={slides}
             activeIndex={activeIndex}
             onSelect={setActiveIndex}
+            clampDescription={false}
+            containerClassName="items-start text-left"
+            descriptionClassName="max-w-none text-justify"
           />
 
           <div className="mt-8 hidden grid items-center gap-10 xl:grid lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] landscape:mt-5 landscape:gap-6">
@@ -183,7 +186,7 @@ export function AboutSlider() {
                 <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 text-balance sm:text-4xl">
                   {slide.rightTitle}
                 </h2>
-                <p className="mt-4 text-base leading-7 text-slate-600">
+                <p className="mt-4 text-base leading-7 text-justify text-slate-600">
                   {slide.description}
                 </p>
               </div>
