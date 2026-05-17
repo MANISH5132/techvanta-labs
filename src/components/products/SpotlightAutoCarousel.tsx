@@ -11,6 +11,8 @@ type Props = {
 export function SpotlightAutoCarousel({ children, intervalMs = 4200 }: Props) {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const pausedUntilRef = useRef<number>(0);
+  const inViewRef = useRef<boolean>(false);
+  const programmaticScrollAtRef = useRef<number>(0);
 
   const childCount = useMemo(() => {
     return React.Children.count(children);
@@ -19,6 +21,10 @@ export function SpotlightAutoCarousel({ children, intervalMs = 4200 }: Props) {
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
 
     let index = 0;
     let direction: 1 | -1 = 1;
@@ -43,17 +49,28 @@ export function SpotlightAutoCarousel({ children, intervalMs = 4200 }: Props) {
 
     const onResize = () => refresh();
 
-    scroller.addEventListener("scroll", onUserIntent, { passive: true });
     scroller.addEventListener("touchstart", onUserIntent, { passive: true });
     scroller.addEventListener("pointerdown", onUserIntent, { passive: true });
+    scroller.addEventListener("wheel", onUserIntent, { passive: true });
     window.addEventListener("resize", onResize);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = Boolean(entry?.isIntersecting);
+      },
+      { threshold: 0.55 }
+    );
+    observer.observe(scroller);
 
     refresh();
 
     const tick = () => {
       if (!scrollerRef.current) return;
+      if (prefersReducedMotion) return;
+      if (!inViewRef.current) return;
       if (Date.now() < pausedUntilRef.current) return;
       if (snapPoints.length <= 1) return;
+      if (Date.now() - programmaticScrollAtRef.current < 450) return;
 
       const nextIndex = index + direction;
 
@@ -68,6 +85,7 @@ export function SpotlightAutoCarousel({ children, intervalMs = 4200 }: Props) {
       }
 
       const left = snapPoints[index] ?? 0;
+      programmaticScrollAtRef.current = Date.now();
       scroller.scrollTo({ left, behavior: "smooth" });
     };
 
@@ -75,10 +93,11 @@ export function SpotlightAutoCarousel({ children, intervalMs = 4200 }: Props) {
 
     return () => {
       window.clearInterval(id);
-      scroller.removeEventListener("scroll", onUserIntent);
       scroller.removeEventListener("touchstart", onUserIntent);
       scroller.removeEventListener("pointerdown", onUserIntent);
+      scroller.removeEventListener("wheel", onUserIntent);
       window.removeEventListener("resize", onResize);
+      observer.disconnect();
     };
   }, [childCount, intervalMs]);
 
