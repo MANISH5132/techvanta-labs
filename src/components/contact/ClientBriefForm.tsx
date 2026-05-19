@@ -113,6 +113,7 @@ function ButtonIcon({ kind }: { kind: "submit" | "reset" }) {
 export function ClientBriefForm() {
   const [form, setForm] = useState<FormState>(initialState);
   const [popup, setPopup] = useState<{ title: string; message: string; tone: "error" | "success" } | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const fieldStatus = useMemo<Record<keyof FormState, FieldStatus>>(() => {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -177,20 +178,71 @@ export function ClientBriefForm() {
     return true;
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (isSubmitting) return;
     if (!validate()) return;
 
-    setPopup({
-      tone: "success",
-      title: "Message ready",
-      message: "Your details look good. We’ll contact you shortly.",
-    });
-    setForm(initialState);
+    setIsSubmitting(true);
+    setPopup(null);
+
+    try {
+      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "21e8f04c-a0c3-4538-a1c3-e75413d91ce4";
+
+      const payload = {
+        access_key: accessKey,
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        address: form.address.trim(),
+        message: form.message.trim(),
+        Name: form.name.trim(),
+        Email: form.email.trim(),
+        "Mobile Number": form.phone.trim(),
+        Address: form.address.trim(),
+        Message: form.message.trim(),
+      };
+
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = (await response.json().catch(() => null)) as null | { success?: boolean; message?: string };
+
+      if (!response.ok || !data?.success) {
+        const message =
+          data?.message?.trim() ||
+          "We couldn't submit your message right now. Please try again in a moment.";
+        setPopup({
+          tone: "error",
+          title: "Submission failed",
+          message,
+        });
+        return;
+      }
+
+      setPopup({
+        tone: "success",
+        title: "Message sent",
+        message: data.message?.trim() || "Thanks — we received your message and will get back to you soon.",
+      });
+      setForm(initialState);
+    } catch {
+      setPopup({
+        tone: "error",
+        title: "Network error",
+        message: "Please check your connection and try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   function handleReset() {
+    if (isSubmitting) return;
     setForm(initialState);
     setPopup(null);
   }
@@ -282,14 +334,19 @@ export function ClientBriefForm() {
             <div className="sm:col-span-2 flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="submit"
+                disabled={isSubmitting}
+                aria-busy={isSubmitting ? "true" : "false"}
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-[0_10px_20px_rgba(37,99,235,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_14px_24px_rgba(37,99,235,0.22)]"
               >
-                <ButtonIcon kind="submit" />
+                <span className={isSubmitting ? "animate-spin" : undefined}>
+                  <ButtonIcon kind="submit" />
+                </span>
                 Submit
               </button>
               <button
                 type="button"
                 onClick={handleReset}
+                disabled={isSubmitting}
                 className="group inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700 hover:shadow-md"
               >
                 <ButtonIcon kind="reset" />
