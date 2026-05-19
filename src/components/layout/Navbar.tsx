@@ -137,7 +137,7 @@ export function Navbar() {
               >
                 <NavIcon
                   label={link.label}
-                  className={`h-4 w-4 shrink-0 opacity-75 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110 group-hover:opacity-100 ${
+                  className={`h-4 w-4 shrink-0 opacity-75 transition-all duration-300 group-hover:rotate-[360deg] group-hover:scale-110 group-hover:opacity-100 motion-reduce:transform-none ${
                     active ? "opacity-100" : ""
                   }`}
                 />
@@ -211,7 +211,7 @@ export function Navbar() {
                   >
                     <NavIcon
                       label={link.label}
-                      className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
+                      className="h-4 w-4 transition-transform duration-300 group-hover:rotate-[360deg] group-hover:scale-110 motion-reduce:transform-none"
                     />
                   </span>
                   <span className="inline-block whitespace-nowrap transition-transform duration-300 group-hover:translate-x-0.5">
