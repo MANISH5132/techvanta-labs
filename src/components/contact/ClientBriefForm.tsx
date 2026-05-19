@@ -355,7 +355,9 @@ export function ClientBriefForm() {
                 disabled={isSubmitting}
                 className="group inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700 hover:shadow-md"
               >
-                <ButtonIcon kind="reset" />
+                <span className="transition-transform duration-300 group-hover:rotate-[360deg] motion-reduce:transform-none">
+                  <ButtonIcon kind="reset" />
+                </span>
                 Reset
               </button>
               <p className="text-sm leading-6 text-slate-500">
