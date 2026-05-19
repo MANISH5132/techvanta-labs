@@ -336,11 +336,9 @@ export function ClientBriefForm() {
                 type="submit"
                 disabled={isSubmitting}
                 aria-busy={isSubmitting ? "true" : "false"}
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-[0_10px_20px_rgba(37,99,235,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_14px_24px_rgba(37,99,235,0.22)]"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-[0_10px_20px_rgba(37,99,235,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_14px_24px_rgba(37,99,235,0.22)] disabled:cursor-wait disabled:opacity-100"
               >
-                <span className={isSubmitting ? "animate-spin" : undefined}>
-                  <ButtonIcon kind="submit" />
-                </span>
+                <ButtonIcon kind="submit" />
                 Submit
               </button>
               <button
