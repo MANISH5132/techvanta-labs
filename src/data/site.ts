@@ -111,7 +111,7 @@ export const site = {
     },
     whyChooseUsPreview: {
       eyebrow: "Why Choose Us",
-      title: "Reliable delivery backed by clear communication.",
+      title: "Future-ready solutions designed for real business impact",
       description:
         "We combine experienced execution, tailored thinking, and support that keeps projects moving.",
       items: [
