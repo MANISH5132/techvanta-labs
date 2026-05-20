@@ -1101,7 +1101,7 @@ export function Homepage() {
                         </span>
                         <div>
                           <p className="text-sm font-semibold leading-6 text-slate-950">{point.title}</p>
-                          <p className="mt-1 text-sm leading-6 text-justify text-slate-600">
+                          <p className="mt-1 text-center text-sm leading-6 text-slate-600">
                             {point.description}
                           </p>
                         </div>
@@ -1126,11 +1126,11 @@ export function Homepage() {
                     />
                   ))}
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,23,42,0.04)_0%,rgba(15,23,42,0)_40%,rgba(15,23,42,0.16)_100%)]" />
-                  <div className="absolute bottom-5 left-1/2 w-[min(100%-2.5rem,28rem)] -translate-x-1/2 rounded-2xl border border-white/40 bg-white/90 px-4 py-3 shadow-[0_18px_40px_rgba(15,23,42,0.16)] backdrop-blur">
+                  <div className="absolute bottom-5 left-1/2 w-[min(100%-2.5rem,28rem)] -translate-x-1/2 rounded-2xl border border-white/40 bg-white/90 px-4 py-3 text-center shadow-[0_18px_40px_rgba(15,23,42,0.16)] backdrop-blur">
                     <p className="text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
                       {aboutPoints[activeAboutIndex].title}
                     </p>
-                    <p className="mt-1 text-sm font-medium leading-6 text-justify text-slate-950">
+                    <p className="mt-1 text-sm font-medium leading-6 text-slate-950">
                       {aboutPoints[activeAboutIndex].description}
                     </p>
                   </div>
