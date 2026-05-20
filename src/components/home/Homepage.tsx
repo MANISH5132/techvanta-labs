@@ -1096,7 +1096,7 @@ export function Homepage() {
                         onFocus={() => setActiveAboutIndex(index)}
                         tabIndex={0}
                       >
-                        <p className="text-sm font-semibold leading-6 text-slate-950 transition-colors duration-300 group-hover:text-white">
+                        <p className="text-base font-bold leading-6 text-slate-950 transition-colors duration-300 group-hover:text-white">
                           {point.title}
                         </p>
                         <p className="mt-2 text-center text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-white/90">
