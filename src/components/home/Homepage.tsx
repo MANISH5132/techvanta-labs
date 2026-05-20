@@ -1146,8 +1146,8 @@ export function Homepage() {
           <Reveal>
             <SectionLabel
               eyebrow="Process"
-              title="A compact timeline that reads cleanly on every screen."
-              description="Horizontal on desktop, vertical on mobile, with crisp connectors and no dead space."
+              title="A streamlined journey from idea to execution"
+              description="We follow a structured and transparent approach that ensures clarity, efficient delivery, and long-term reliability across every project."
             />
           </Reveal>
 
