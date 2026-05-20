@@ -111,7 +111,7 @@ export function Navbar() {
           className="flex max-w-[min(220px,70vw)] shrink-0 items-center gap-2 whitespace-nowrap text-[16px] font-semibold tracking-tight text-slate-950 transition-colors duration-200 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 sm:max-w-none sm:text-[18px] lg:text-[20px]"
         >
           <Image
-            src="/brand/techvanta-mark.svg"
+            src="/brand/techvanta-mark.png"
             alt=""
             aria-hidden="true"
             width={32}

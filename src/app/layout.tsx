@@ -89,7 +89,7 @@ export default function RootLayout({
         <div aria-hidden="true" className="site-watermark">
           <div className="site-watermark__image">
             <Image
-              src="/brand/techvanta-mark.svg"
+              src="/brand/techvanta-mark.png"
               alt=""
               fill
               sizes="(max-width: 1024px) 70vw, 720px"

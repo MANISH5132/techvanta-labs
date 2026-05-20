@@ -267,7 +267,7 @@ export function Footer() {
           <div>
             <div className="flex items-center justify-center gap-2">
               <Image
-                src="/brand/techvanta-mark.svg"
+                src="/brand/techvanta-mark.png"
                 alt=""
                 aria-hidden="true"
                 width={44}
@@ -317,7 +317,7 @@ export function Footer() {
             <div>
               <div className="flex items-center gap-2">
                 <Image
-                  src="/brand/techvanta-mark.svg"
+                  src="/brand/techvanta-mark.png"
                   alt=""
                   aria-hidden="true"
                   width={48}
@@ -374,7 +374,7 @@ export function Footer() {
             <div>
               <div className="flex items-center gap-3">
                 <Image
-                  src="/brand/techvanta-mark.svg"
+                  src="/brand/techvanta-mark.png"
                   alt=""
                   aria-hidden="true"
                   width={56}
