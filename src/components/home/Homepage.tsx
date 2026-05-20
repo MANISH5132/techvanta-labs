@@ -218,11 +218,46 @@ const products: Product[] = [
 ];
 
 const steps: Step[] = [
-  { title: "Discover", description: "Understand goals, users, constraints." },
-  { title: "Design", description: "Shape flows, screens, and direction." },
-  { title: "Develop", description: "Build reliable features with clean handoff." },
-  { title: "Deploy", description: "Ship with confidence and stability checks." },
-  { title: "Support", description: "Monitor, improve, and keep momentum." },
+  {
+    title: "Discover",
+    description:
+      "We begin by understanding your business goals, operational challenges, target users, and project requirements to define the right solution strategy.",
+  },
+  {
+    title: "Research",
+    description:
+      "We analyze industry trends, competitor solutions, technical feasibility, and user expectations to create a strong project foundation.",
+  },
+  {
+    title: "Plan",
+    description:
+      "We prepare detailed project roadmaps, timelines, technology stacks, workflows, and delivery milestones to ensure smooth execution.",
+  },
+  {
+    title: "Design",
+    description:
+      "We craft intuitive UI/UX designs, scalable architectures, and user-centric experiences aligned with your brand and business objectives.",
+  },
+  {
+    title: "Develop",
+    description:
+      "We build secure, scalable, and high-performance applications using modern technologies and best development practices.",
+  },
+  {
+    title: "Test",
+    description:
+      "We perform comprehensive quality assurance, security validation, and performance testing to ensure reliability and seamless user experience.",
+  },
+  {
+    title: "Deploy",
+    description:
+      "We execute controlled deployments with optimized infrastructure setup, monitoring, and stability checks for a smooth product launch.",
+  },
+  {
+    title: "Support & Enhance",
+    description:
+      "We provide continuous maintenance, monitoring, updates, and feature enhancements to ensure long-term performance and business growth.",
+  },
 ];
 
 const aboutPoints: AboutPoint[] = [
@@ -1152,14 +1187,13 @@ export function Homepage() {
             <div className="absolute left-5 top-0 h-full w-px bg-gradient-to-b from-blue-200 via-blue-500 to-blue-200 md:hidden" />
             <div className="absolute left-0 top-8 hidden h-px w-full bg-gradient-to-r from-blue-200 via-blue-500 to-blue-200 lg:block" />
 
-            <div className="grid gap-4 lg:grid-cols-5">
+            <div className="grid gap-4 lg:grid-cols-4">
               {steps.map((step, index) => (
                 <Reveal key={step.title} delay={index * 70}>
-                  <article className="group relative rounded-[24px] border border-blue-100 bg-white p-5 pl-14 shadow-sm transition-all duration-300 hover:-translate-y-1 lg:pl-5">
-                    <div className="mobile-card-icon absolute left-3 top-5 flex h-8 w-8 items-center justify-center rounded-full border border-blue-200 bg-white text-xs font-semibold text-blue-700 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white lg:static lg:mb-4 lg:h-10 lg:w-10">
-                      {String(index + 1).padStart(2, "0")}
-                    </div>
-                    <p className="card-title text-slate-950">{step.title}</p>
+                  <article className="rounded-[24px] border border-blue-100 bg-white p-5 shadow-sm transition-transform duration-300 hover:-translate-y-1">
+                    <p className="card-title text-slate-950">
+                      {String(index + 1).padStart(2, "0")} — {step.title}
+                    </p>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{step.description}</p>
                   </article>
                 </Reveal>
