@@ -77,7 +77,7 @@ export const site = {
       eyebrow: "About Us",
       title: "Innovative technology solutions tailored for modern business success",
       description:
-        "Based in Bhopal and serving clients across India, TechVanta Labs builds practical digital systems that help teams work smarter.",
+        "Empowering businesses with innovative, scalable, and future-ready digital solutions that drive efficiency, growth, and operational excellence.",
       points: [
         "Custom Software",
         "Web & Mobile Apps",
