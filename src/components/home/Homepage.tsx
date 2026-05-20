@@ -52,13 +52,6 @@ type AboutPoint = {
   imageAlt: string;
 };
 
-type Expert = {
-  title: string;
-  description: string;
-  icon: "BI" | "Cloud" | "Cyber" | "Analytics" | "App";
-  detail: string;
-};
-
 type Proof = {
   number: string;
   title: string;
@@ -295,56 +288,6 @@ const aboutPoints: AboutPoint[] = [
   },
 ];
 
-const expertise: Expert[] = [
-  {
-    title: "Business Intelligence",
-    description: "Decision layers, reporting views, and executive clarity.",
-    icon: "BI",
-    detail: "Live metrics and board-ready visibility.",
-  },
-  {
-    title: "Cloud Computing",
-    description: "Modern infrastructure built for elasticity and speed.",
-    icon: "Cloud",
-    detail: "Scalable foundations with low friction.",
-  },
-  {
-    title: "Cyber Security",
-    description: "Safer products with practical controls and visibility.",
-    icon: "Cyber",
-    detail: "Protection without slowing teams down.",
-  },
-  {
-    title: "Business Analytics",
-    description: "Sharper insight from cleaner data and better models.",
-    icon: "Analytics",
-    detail: "Trend spotting and performance tracking.",
-  },
-  {
-    title: "App Development",
-    description: "Mobile-first experiences with polished product flow.",
-    icon: "App",
-    detail: "Native-feel experiences with premium finish.",
-  },
-];
-
-const expertiseHoverImages: Record<string, string> = {
-  "Business Intelligence":
-    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
-  "Cloud Computing":
-    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
-  "Cyber Security":
-    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
-  "Business Analytics":
-    "https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&w=1400&q=80",
-  "App Development":
-    "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=80",
-};
-
-function getExpertiseHoverImage(title: string) {
-  return expertiseHoverImages[title] ?? expertiseHoverImages["Business Intelligence"];
-}
-
 const proofs: Proof[] = [
   {
     number: "01",
@@ -445,62 +388,6 @@ function HeroIcon({ kind }: { kind: Service["icon"] }) {
             strokeLinejoin="round"
           />
           <path d="m9.5 12 1.8 1.8 3.4-3.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    default:
-      return null;
-  }
-}
-
-function ExpertIcon({ kind }: { kind: Expert["icon"] }) {
-  const common = "h-6 w-6 text-slate-500 transition-colors duration-200 group-hover:text-white";
-
-  switch (kind) {
-    case "BI":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
-          <path d="M5 19V5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M5 19h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M8 15h2V9H8v6Zm4 0h2V6h-2v9Zm4 0h2v-4h-2v4Z" fill="currentColor" />
-        </svg>
-      );
-    case "Cloud":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
-          <path
-            d="M7.5 18.5h9.2a3.3 3.3 0 0 0 .5-6.56 5.5 5.5 0 0 0-10.7 1.2A2.9 2.9 0 0 0 7.5 18.5Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    case "Cyber":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
-          <path
-            d="M12 3l6 2.2v5.5c0 4.2-2.7 7.9-6 9.3-3.3-1.4-6-5.1-6-9.3V5.2L12 3Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          />
-          <path d="m9.5 12 1.8 1.8 3.2-3.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "Analytics":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
-          <path d="M5 19V5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M5 19h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M8 15l3-3 3 2 4-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "App":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
-          <rect x="6.5" y="3.5" width="11" height="17" rx="2" stroke="currentColor" strokeWidth="1.8" />
-          <path d="M10 7h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M9 16h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
       );
     default:
@@ -1201,62 +1088,6 @@ export function Homepage() {
                 </Reveal>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="expertise" className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
-        <div className={shell}>
-          <Reveal>
-            <SectionLabel
-              eyebrow={site.expertisePage.eyebrow}
-              title={site.expertisePage.title}
-              description={site.expertisePage.description}
-            />
-          </Reveal>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-6">
-            {expertise.map((item, index) => (
-              <Reveal
-                key={item.title}
-                delay={index * 70}
-                className="w-full md:w-[calc(50%-0.75rem)] xl:w-[calc(33.333%-1rem)] max-w-[24rem]"
-              >
-                <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(37,99,235,0.12)]">
-                  <div
-                    className="hover-image-overlay pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-300"
-                    style={{ backgroundImage: `url(${getExpertiseHoverImage(item.title)})` }}
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/55 to-slate-950/75" />
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
-                  </div>
-
-                  <div className="relative z-10">
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="mobile-card-icon rounded-2xl border border-blue-100 bg-blue-50 p-3 shadow-sm transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:backdrop-blur-sm">
-                        <ExpertIcon kind={item.icon} />
-                      </div>
-                    </div>
-
-                    <h3 className="card-title mt-5 text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="relative z-10 mt-5 grid gap-3">
-                    <div className="flex items-center justify-between rounded-2xl bg-blue-50 px-4 py-3 transition-colors duration-300 group-hover:bg-slate-950/45 group-hover:backdrop-blur-md">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-700 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
-                        {item.detail}
-                      </span>
-                      <span className="h-2.5 w-2.5 rounded-full bg-blue-600 transition-colors duration-300 group-hover:bg-white" />
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
