@@ -195,36 +195,6 @@ svg {
   transition: opacity 300ms ease;
 }
 
-.site-watermark {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-  opacity: 0.14;
-  width: 100vw;
-  height: 100vh;
-}
-
-.site-watermark__image {
-  position: fixed;
-  left: 50vw;
-  top: 50vh;
-  transform: translate(-50%, -50%);
-  width: min(70vw, 720px);
-  aspect-ratio: 1 / 1;
-  opacity: 1;
-}
-
-@supports (height: 100dvh) {
-  .site-watermark {
-    height: 100dvh;
-  }
-
-  .site-watermark__image {
-    top: 50dvh;
-  }
-}
-
 @media (hover: hover) and (pointer: fine) {
   .group:hover .hover-image-overlay {
     opacity: 1;

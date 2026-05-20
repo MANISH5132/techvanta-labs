@@ -111,12 +111,12 @@ export function Navbar() {
           className="flex max-w-[min(220px,70vw)] shrink-0 items-center gap-2 whitespace-nowrap text-[16px] font-semibold tracking-tight text-slate-950 transition-colors duration-200 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 sm:max-w-none sm:text-[18px] lg:text-[20px]"
         >
           <Image
-            src="/brand/techvanta-mark.png"
+            src="/brand/techvanta-mark.svg"
             alt=""
             aria-hidden="true"
             width={32}
             height={32}
-            className="h-7 w-7 shrink-0 rounded-full object-cover object-[50%_55%] bg-white sm:h-8 sm:w-8"
+            className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
             priority
           />
           <span className="truncate">{site.companyInfo.name}</span>

@@ -267,12 +267,12 @@ export function Footer() {
           <div>
             <div className="flex items-center justify-center gap-2">
               <Image
-                src="/brand/techvanta-mark.png"
+                src="/brand/techvanta-mark.svg"
                 alt=""
                 aria-hidden="true"
                 width={44}
                 height={44}
-                className="h-10 w-10 shrink-0 rounded-full object-cover object-[50%_55%] bg-white"
+                className="h-10 w-10 shrink-0 object-contain"
               />
               <p className="text-center text-2xl font-semibold tracking-[-0.04em] text-slate-950 transition-colors duration-200 hover:text-blue-700">
                 {site.companyInfo.name}
@@ -317,13 +317,13 @@ export function Footer() {
             <div>
               <div className="flex items-center gap-2">
                 <Image
-                  src="/brand/techvanta-mark.png"
+                  src="/brand/techvanta-mark.svg"
                   alt=""
                   aria-hidden="true"
                   width={48}
-                height={48}
-                className="h-11 w-11 shrink-0 rounded-full object-cover object-[50%_55%] bg-white"
-              />
+                  height={48}
+                  className="h-11 w-11 shrink-0 object-contain"
+                />
                 <p className="text-2xl font-semibold tracking-[-0.05em] text-slate-950 transition-colors duration-200 hover:text-blue-700 sm:text-3xl">
                   {site.companyInfo.name}
                 </p>
@@ -374,13 +374,13 @@ export function Footer() {
             <div>
               <div className="flex items-center gap-3">
                 <Image
-                  src="/brand/techvanta-mark.png"
+                  src="/brand/techvanta-mark.svg"
                   alt=""
                   aria-hidden="true"
                   width={56}
-                height={56}
-                className="h-12 w-12 shrink-0 rounded-full object-cover object-[50%_55%] bg-white"
-              />
+                  height={56}
+                  className="h-12 w-12 shrink-0 object-contain"
+                />
                 <p className="whitespace-nowrap text-3xl font-semibold tracking-[-0.05em] text-slate-950 transition-colors duration-200 hover:text-blue-700 sm:text-4xl">
                   {site.companyInfo.name}
                 </p>
