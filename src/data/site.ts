@@ -113,7 +113,7 @@ export const site = {
       eyebrow: "Why Choose Us",
       title: "Future-ready solutions designed for real business impact",
       description:
-        "We combine experienced execution, tailored thinking, and support that keeps projects moving.",
+        "We deliver scalable, secure, and customized digital solutions that help businesses streamline operations, improve efficiency, and achieve sustainable growth through technology innovation.",
       items: [
         "Experienced team",
         "Tailored solutions",
