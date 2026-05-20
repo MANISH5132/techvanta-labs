@@ -1187,14 +1187,16 @@ export function Homepage() {
             <div className="absolute left-5 top-0 h-full w-px bg-gradient-to-b from-blue-200 via-blue-500 to-blue-200 md:hidden" />
             <div className="absolute left-0 top-8 hidden h-px w-full bg-gradient-to-r from-blue-200 via-blue-500 to-blue-200 lg:block" />
 
-            <div className="grid gap-4 lg:grid-cols-4">
+            <div className="grid auto-rows-fr gap-4 lg:grid-cols-4">
               {steps.map((step, index) => (
                 <Reveal key={step.title} delay={index * 70}>
-                  <article className="rounded-[24px] border border-blue-100 bg-white p-5 shadow-sm transition-transform duration-300 hover:-translate-y-1">
+                  <article className="flex h-full flex-col rounded-[24px] border border-blue-100 bg-white p-5 shadow-sm transition-transform duration-300 hover:-translate-y-1">
                     <p className="card-title text-slate-950">
-                      {String(index + 1).padStart(2, "0")} — {step.title}
+                      <span className="tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="mx-2 text-[0.9em] font-normal text-slate-400">-</span>
+                      <span>{step.title}</span>
                     </p>
-                    <p className="mt-2 text-sm leading-6 text-slate-600">{step.description}</p>
+                    <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{step.description}</p>
                   </article>
                 </Reveal>
               ))}
