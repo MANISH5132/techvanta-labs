@@ -75,13 +75,14 @@ export const site = {
     },
     aboutPreview: {
       eyebrow: "About Us",
-      title: "Built for clarity, scale, and long-term value.",
+      title: "Innovative technology solutions tailored for modern business success",
       description:
         "Based in Bhopal and serving clients across India, TechVanta Labs builds practical digital systems that help teams work smarter.",
       points: [
-        "Custom software and enterprise platforms",
-        "Web and mobile experiences built for real use",
-        "Support that stays client-focused",
+        "Custom Software",
+        "Web & Mobile Apps",
+        "Enterprise Platforms",
+        "Digital Transformation",
       ],
     },
     servicesPreview: {

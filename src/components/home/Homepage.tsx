@@ -227,25 +227,36 @@ const steps: Step[] = [
 
 const aboutPoints: AboutPoint[] = [
   {
-    title: "Custom software and enterprise platforms",
-    description: "Built to keep delivery clear, practical, and easy for teams to adopt.",
+    title: "Custom Software",
+    description:
+      "Tailored software solutions designed to streamline operations, improve productivity, and support scalable business growth.",
     image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Developer planning a custom software platform on a laptop",
+      "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Developer working on custom software code in a modern workspace",
   },
   {
-    title: "Web and mobile experiences built for real use",
-    description: "Interfaces designed to feel polished, intuitive, and fast on any device.",
+    title: "Web & Mobile Apps",
+    description:
+      "Modern, responsive, and user-friendly web and mobile applications built for performance, accessibility, and seamless digital experiences.",
     image:
-      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Team reviewing a modern web and mobile product interface",
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Team collaborating on a web and mobile application design review",
   },
   {
-    title: "Support that stays client-focused",
-    description: "Partnership and after-launch support shaped around long-term success.",
+    title: "Enterprise Platforms",
+    description:
+      "Robust ERP, CRM, and LMS platforms that simplify business management, automate workflows, and enhance operational efficiency.",
     image:
-      "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Team collaborating on support and delivery planning",
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Business dashboards and analytics on a laptop screen representing enterprise platforms",
+  },
+  {
+    title: "Digital Transformation",
+    description:
+      "Future-ready technology solutions that strengthen digital presence, optimize processes, and accelerate business innovation and growth.",
+    image:
+      "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Modern workspace with devices representing digital transformation and innovation",
   },
 ];
 
@@ -1080,9 +1091,7 @@ export function Homepage() {
                     {aboutPoints.map((point, index) => (
                       <div
                         key={point.title}
-                        className={`flex items-start gap-4 rounded-2xl border border-blue-100 bg-white p-4 shadow-sm transition-transform duration-300 hover:-translate-y-0.5 ${
-                          index === 2 ? "sm:col-span-2" : ""
-                        }`}
+                        className="flex items-start gap-4 rounded-2xl border border-blue-100 bg-white p-4 shadow-sm transition-transform duration-300 hover:-translate-y-0.5"
                         onMouseEnter={() => setActiveAboutIndex(index)}
                         onFocus={() => setActiveAboutIndex(index)}
                         tabIndex={0}
