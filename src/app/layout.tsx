@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -85,6 +86,18 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <body className="min-h-full overflow-x-hidden bg-white text-black antialiased">
+        <div aria-hidden="true" className="site-watermark">
+          <div className="site-watermark__image">
+            <Image
+              src="/brand/techvanta-mark.svg"
+              alt=""
+              fill
+              sizes="(max-width: 1024px) 70vw, 720px"
+              className="object-contain"
+              priority={false}
+            />
+          </div>
+        </div>
         <div className="relative z-10 flex min-h-screen flex-col">
           <a
             href="#content"
