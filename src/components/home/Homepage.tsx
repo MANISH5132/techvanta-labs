@@ -1091,13 +1091,17 @@ export function Homepage() {
                     {aboutPoints.map((point, index) => (
                       <div
                         key={point.title}
-                        className="flex flex-col items-center rounded-2xl border border-blue-100 bg-white p-5 text-center shadow-sm transition-transform duration-300 hover:-translate-y-0.5"
+                        className="group flex flex-col items-center rounded-2xl border border-blue-100 bg-white p-5 text-center shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-600 hover:bg-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
                         onMouseEnter={() => setActiveAboutIndex(index)}
                         onFocus={() => setActiveAboutIndex(index)}
                         tabIndex={0}
                       >
-                        <p className="text-sm font-semibold leading-6 text-slate-950">{point.title}</p>
-                        <p className="mt-2 text-center text-sm leading-6 text-slate-600">{point.description}</p>
+                        <p className="text-sm font-semibold leading-6 text-slate-950 transition-colors duration-300 group-hover:text-white">
+                          {point.title}
+                        </p>
+                        <p className="mt-2 text-center text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-white/90">
+                          {point.description}
+                        </p>
                       </div>
                     ))}
                   </div>
