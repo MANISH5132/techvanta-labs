@@ -23,7 +23,7 @@ export function ProductsPreview() {
               <div className="inline-flex rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-white">
                 Premium Product
               </div>
-              <h3 className="mt-6 text-2xl font-semibold tracking-tight text-slate-950">
+              <h3 className="card-title mt-6 text-slate-950">
                 {product.title}
               </h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">{product.description}</p>

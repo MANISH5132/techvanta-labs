@@ -21,7 +21,7 @@ export function ServicesPreview() {
               className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)]"
             >
               <div className="h-2 w-20 rounded-full bg-blue-600/80" />
-              <h3 className="mt-6 text-xl font-semibold tracking-tight text-slate-950">
+              <h3 className="card-title mt-6 text-slate-950">
                 {item}
               </h3>
             </article>

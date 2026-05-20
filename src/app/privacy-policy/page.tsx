@@ -28,7 +28,7 @@ function PolicySection({
         <div className="mobile-card-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-blue-600 transition-all duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
           {icon}
         </div>
-        <h2 className="text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">{title}</h2>
+        <h2 className="card-title text-slate-950">{title}</h2>
       </div>
       <div className="mt-4 space-y-4 text-sm leading-7 text-slate-600 sm:text-base">{children}</div>
     </section>

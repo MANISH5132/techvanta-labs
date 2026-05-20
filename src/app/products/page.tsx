@@ -204,7 +204,7 @@ function SpotlightCard({
           <div className="mobile-card-icon inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:shadow-[0_0_0_6px_rgba(255,255,255,0.10)]">
             <ProductIcon kind={product.icon} />
           </div>
-          <h3 className="mt-4 line-clamp-1 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+          <h3 className="card-title mt-4 line-clamp-1 text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
             {product.title}
           </h3>
           <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
@@ -329,7 +329,7 @@ export default async function ProductsPage({
                   <div className="mobile-card-icon relative z-10 inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:shadow-[0_0_0_6px_rgba(255,255,255,0.10)]">
                     <ProductIcon kind={item.icon} />
                   </div>
-                  <h3 className="relative mt-4 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">{item.title}</h3>
+                  <h3 className="card-title relative mt-4 text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">{item.title}</h3>
                   <p className="relative mt-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{item.description}</p>
                   <p className="relative mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{item.summary}</p>
                   <p className="relative mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{item.spotlight}</p>

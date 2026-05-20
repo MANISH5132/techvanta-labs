@@ -272,3 +272,9 @@ svg {
     opacity: 0;
   }
 }
+
+@layer components {
+  .card-title {
+    @apply text-lg font-bold tracking-tight sm:text-xl;
+  }
+}

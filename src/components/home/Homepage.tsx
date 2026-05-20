@@ -591,7 +591,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
             </div>
 
             <div className="mt-5 flex-1">
-              <h3 className="text-[1.15rem] font-semibold tracking-tight text-slate-950">
+              <h3 className="card-title text-slate-950">
                 {product.title}
               </h3>
               <p className="mt-2 max-w-[16rem] text-sm leading-6 text-slate-600">
@@ -678,7 +678,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
                 <span className="inline-flex rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-[11px] font-semibold uppercase leading-none tracking-[0.22em] text-slate-700 shadow-sm">
                   {product.badge}
                 </span>
-                <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">
+                <h3 className="card-title mt-4 text-slate-950">
                   {product.title}
                 </h3>
                 <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">
@@ -974,7 +974,7 @@ export function Homepage() {
                       </div>
                       <span className="text-blue-600 transition-transform duration-300 group-hover:translate-x-1">→</span>
                     </div>
-                    <h3 className="mt-5 text-lg font-semibold tracking-tight text-slate-950">{service.title}</h3>
+                    <h3 className="card-title mt-5 text-slate-950">{service.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{service.description}</p>
                     {service.image ? (
                       <div className="mt-4 overflow-hidden rounded-xl border border-blue-100">
@@ -1096,7 +1096,7 @@ export function Homepage() {
                         onFocus={() => setActiveAboutIndex(index)}
                         tabIndex={0}
                       >
-                        <p className="text-base font-bold leading-6 text-slate-950 transition-colors duration-300 group-hover:text-white">
+                        <p className="card-title leading-6 text-slate-950 transition-colors duration-300 group-hover:text-white">
                           {point.title}
                         </p>
                         <p className="mt-2 text-center text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-white/90">
@@ -1159,7 +1159,7 @@ export function Homepage() {
                     <div className="mobile-card-icon absolute left-3 top-5 flex h-8 w-8 items-center justify-center rounded-full border border-blue-200 bg-white text-xs font-semibold text-blue-700 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white lg:static lg:mb-4 lg:h-10 lg:w-10">
                       {String(index + 1).padStart(2, "0")}
                     </div>
-                    <p className="text-lg font-semibold text-slate-950">{step.title}</p>
+                    <p className="card-title text-slate-950">{step.title}</p>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{step.description}</p>
                   </article>
                 </Reveal>
@@ -1202,7 +1202,7 @@ export function Homepage() {
                       </div>
                     </div>
 
-                    <h3 className="mt-5 text-xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+                    <h3 className="card-title mt-5 text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
                       {item.title}
                     </h3>
                     <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
@@ -1247,7 +1247,7 @@ export function Homepage() {
                       {proof.number}
                     </span>
                   </div>
-                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-slate-950">{proof.title}</h3>
+                  <h3 className="card-title mt-5 text-slate-950">{proof.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{proof.description}</p>
                 </article>
               </Reveal>

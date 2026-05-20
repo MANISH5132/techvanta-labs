@@ -144,7 +144,7 @@ export default function WhyChooseUsPage() {
                     <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-2.5 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
                       <WhyChooseUsMiniIcon kind={card.kind} />
                     </div>
-                    <p className="mt-4 text-xs font-semibold uppercase tracking-[0.22em] text-blue-600 transition-colors duration-300 group-hover:text-blue-700">
+                    <p className="card-title mt-4 text-blue-600 transition-colors duration-300 group-hover:text-blue-700">
                       {card.title}
                     </p>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{card.description}</p>
@@ -175,7 +175,7 @@ export default function WhyChooseUsPage() {
                 <div className="mobile-card-icon inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
                   <WhyChooseUsIcon kind={item.title.includes("Team") ? "Team" : item.title.includes("Tailored") ? "Tailored" : item.title.includes("Scalable") ? "Scale" : "Support"} />
                 </div>
-                <h3 className="mt-4 min-h-[3rem] text-lg font-semibold leading-6 tracking-tight text-slate-950">
+                <h3 className="card-title mt-4 min-h-[3rem] leading-6 text-slate-950">
                   {item.title}
                 </h3>
                 <p className="mt-3 min-h-[5.25rem] text-sm leading-7 text-slate-600">

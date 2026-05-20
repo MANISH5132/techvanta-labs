@@ -213,7 +213,7 @@ function SectionCard({
           <SectionIcon kind={icon} />
         </div>
         <h3
-          className={`mt-5 text-xl font-semibold tracking-tight transition-colors duration-300 ${
+          className={`card-title mt-5 transition-colors duration-300 ${
             inverse ? "text-white" : hasHoverImage ? "text-slate-950 group-hover:text-white" : "text-slate-950"
           }`}
         >
@@ -434,7 +434,7 @@ export default async function ServicesPage({
                       </div>
                     </div>
 
-                    <h3 className="mt-6 text-2xl font-semibold tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+                    <h3 className="card-title mt-6 text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
                       {item.title}
                     </h3>
                     <p className="mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">

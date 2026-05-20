@@ -52,7 +52,7 @@ export function LegalPage({
               key={section.title}
               className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <h2 className="text-xl font-semibold tracking-tight text-slate-950">
+              <h2 className="card-title text-slate-950">
                 {section.title}
               </h2>
               {section.text ? (

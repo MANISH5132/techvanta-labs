@@ -56,7 +56,7 @@ export function MobileSliderCard({
         <div className={`flex min-h-[108px] flex-col items-center justify-start px-2 py-4 ${containerClassName}`}>
           <h2
             style={twoLineClamp}
-            className="w-full max-w-[15rem] text-[1.15rem] font-semibold leading-[1.22] tracking-[-0.03em] text-slate-950 sm:max-w-[18rem] sm:text-[1.25rem]"
+            className="card-title w-full max-w-[15rem] leading-[1.22] text-slate-950 sm:max-w-[18rem]"
           >
             {title}
           </h2>

@@ -264,7 +264,7 @@ export function ClientBriefForm() {
             >
               {popup.tone === "error" ? "Missing Details" : "Success"}
             </p>
-            <h4 id="contact-popup-title" className="mt-3 text-xl font-semibold tracking-tight text-slate-950">
+            <h4 id="contact-popup-title" className="card-title mt-3 text-slate-950">
               {popup.title}
             </h4>
             <p className="mt-3 text-sm leading-6 text-slate-600">{popup.message}</p>
@@ -281,7 +281,7 @@ export function ClientBriefForm() {
 
       <div className="mx-auto mt-8 max-w-4xl rounded-[1.75rem] border border-slate-200 bg-white p-4 shadow-[0_14px_30px_rgba(15,23,42,0.06)] sm:p-5 lg:p-6">
         <div>
-          <h3 className="text-lg font-semibold tracking-tight text-blue-600 sm:text-xl">
+          <h3 className="card-title text-blue-600">
             Contact Us
           </h3>
 

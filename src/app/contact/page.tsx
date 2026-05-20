@@ -93,7 +93,7 @@ function ExpectationCard({
       <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-2 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
         <ExpectationIcon kind={kind} />
       </div>
-      <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em] text-blue-600 transition-colors duration-300 group-hover:text-blue-700">
+      <p className="card-title mt-4 text-blue-600 transition-colors duration-300 group-hover:text-blue-700">
         {title}
       </p>
       <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
@@ -122,7 +122,7 @@ function ContactMethodCard({
         <ContactIcon kind={kind} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-slate-950">{label}</p>
+        <p className="card-title text-slate-950">{label}</p>
         {lines?.length ? (
           <div className="mt-2 space-y-1 text-sm leading-6 text-slate-600">
             {lines.map((line) => (

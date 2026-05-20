@@ -65,7 +65,7 @@ export function WhyChooseUsVisual() {
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-blue-600">
           {slide.label}
         </p>
-        <p className="mt-2 text-sm font-semibold tracking-tight text-slate-950">{slide.title}</p>
+        <p className="card-title mt-2 text-slate-950">{slide.title}</p>
         <p className="mt-1 text-sm leading-7 text-justify text-slate-600">{slide.description}</p>
       </div>
     </div>
