@@ -196,7 +196,7 @@ export function ServicesSlider({ initialSlide }: { initialSlide?: string }) {
                 <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 text-balance sm:text-4xl">
                   {slide.rightTitle}
                 </h2>
-                <p className="mt-4 text-base leading-7 text-left text-slate-600">
+                <p className="mt-4 text-base leading-7 text-justify text-slate-600">
                   {slide.description}
                 </p>
               </div>
