@@ -95,7 +95,7 @@ export function ServicesSlider({ initialSlide }: { initialSlide?: string }) {
         <div className={`${shell} relative`}>
           <Reveal>
             <div className="max-w-5xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-blue-700 shadow-sm backdrop-blur">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-blue-700">
                 <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
                 Services
               </div>

@@ -29,7 +29,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 function AccentPill({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-blue-700 shadow-sm">
+    <span className="inline-flex items-center text-xs font-semibold uppercase tracking-[0.22em] text-blue-700">
       {label}
     </span>
   );
