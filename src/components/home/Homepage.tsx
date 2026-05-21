@@ -1115,13 +1115,9 @@ export function Homepage() {
                       <ProofIcon kind={proof.icon} />
                     </div>
 
-                    <h3 className="card-title min-w-0 flex-1 text-slate-950">
+                    <h3 className="card-title min-w-0 flex-1 truncate whitespace-nowrap text-slate-950">
                       {proof.title}
                     </h3>
-
-                    <span className="rounded-2xl px-3 py-1 text-4xl font-semibold tracking-tight text-blue-100 transition-all duration-300 group-hover:bg-blue-50 group-hover:text-blue-600 group-hover:shadow-[0_0_0_6px_rgba(37,99,235,0.08)]">
-                      {proof.number}
-                    </span>
                   </div>
 
                   <p className="mt-4 text-sm leading-6 text-slate-600">{proof.description}</p>
