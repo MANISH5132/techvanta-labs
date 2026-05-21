@@ -376,16 +376,13 @@ export default function AboutPage() {
                       </div>
                       <div className="min-w-0 pt-1">
                         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-blue-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
-                            {item.step}
-                          </p>
                           <h3 className="card-title text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
                             {item.title}
                           </h3>
                         </div>
                       </div>
                     </div>
-                    <p className="mt-4 text-sm leading-7 text-justify text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+                    <p className="mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
                       {item.description}
                     </p>
                   </div>
