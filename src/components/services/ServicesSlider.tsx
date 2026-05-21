@@ -24,9 +24,9 @@ const slides: Slide[] = [
   {
     label: "Services",
     heading: "What We Provide",
-    rightTitle: "Services Built for Growth",
+    rightTitle: "End-to-End Solutions for Modern Businesses",
     description:
-      "Custom software, websites, apps, branding, and marketing tailored to real business goals.",
+      "From custom software and websites to mobile apps and digital marketing, we deliver scalable solutions that drive engagement, generate leads, and accelerate business growth.",
     image: sliderImages.home.strategy,
     imageAlt: "Team collaborating on a services roadmap with laptops and notes",
     imageClassName: "object-cover object-right",
@@ -34,8 +34,9 @@ const slides: Slide[] = [
   {
     label: "Software",
     heading: "Custom Software Development",
-    rightTitle: "Custom Software That Fits",
-    description: "Web and desktop software aligned with your workflows and operations.",
+    rightTitle: "Custom Development",
+    description:
+      "Tailored web and desktop software solutions designed to streamline operations, improve efficiency, and support scalable business growth.",
     image: sliderImages.services.software,
     imageAlt: "Developer building a custom software solution on a laptop",
     imageClassName: "object-cover",
@@ -43,9 +44,9 @@ const slides: Slide[] = [
   {
     label: "Web & Mobile",
     heading: "Website and App Development",
-    rightTitle: "Web and Mobile Delivery",
+    rightTitle: "Web & App Development",
     description:
-      "Responsive websites and practical mobile apps built for daily use.",
+      "Modern websites and custom mobile applications designed for performance, user engagement, seamless experiences, and long-term business growth.",
     image: sliderImages.services.webMobile,
     imageAlt: "Team collaborating on a website and app interface design",
     imageClassName: "object-cover",
@@ -53,9 +54,9 @@ const slides: Slide[] = [
   {
     label: "Growth",
     heading: "Branding and Marketing",
-    rightTitle: "Branding That Converts",
+    rightTitle: "Branding & Marketing",
     description:
-      "Graphic design, branding, and digital marketing that help attract leads.",
+      "Creative branding and digital marketing solutions that strengthen brand identity, increase visibility, and drive customer engagement and business growth.",
     image: sliderImages.services.growth,
     imageAlt: "Marketing team planning branding and digital growth campaigns",
     imageClassName: "object-cover",
