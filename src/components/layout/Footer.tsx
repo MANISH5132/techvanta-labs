@@ -307,7 +307,7 @@ export function Footer() {
           <div className="mt-8 border-t border-blue-100 pt-5 text-center text-sm text-slate-600">
             <p>{copyright}</p>
             <p className="mt-2">
-              TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.
+              118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, Madhya Pradesh.
             </p>
           </div>
         </div>
@@ -352,7 +352,7 @@ export function Footer() {
                   Contact
                 </p>
                 <p className="mt-2.5 text-sm leading-6 text-slate-600">
-                  TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.
+                  118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, Madhya Pradesh.
                 </p>
               </div>
             </div>
@@ -418,7 +418,7 @@ export function Footer() {
             <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
               <p className="text-sm text-slate-600">{copyright}</p>
               <p className="text-sm text-slate-600">
-                TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.
+                118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, Madhya Pradesh.
               </p>
             </div>
           </div>
