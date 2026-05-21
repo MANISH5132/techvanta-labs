@@ -204,7 +204,7 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h3 className="text-[15px] font-semibold uppercase tracking-[0.22em] text-slate-950">
+      <h3 className="text-[15px] font-bold uppercase tracking-[0.22em] text-slate-950">
         {title}
       </h3>
       <div className="mt-6 h-px w-24 bg-blue-200" />
@@ -231,7 +231,7 @@ function FooterAccordion({
 }) {
   return (
     <details className="group border-b border-blue-100 py-4 last:border-b-0">
-      <summary className="relative flex cursor-pointer list-none items-center rounded-xl py-1 pr-11 text-[15px] font-semibold uppercase tracking-[0.18em] text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4">
+      <summary className="relative flex cursor-pointer list-none items-center rounded-xl py-1 pr-11 text-[15px] font-bold uppercase tracking-[0.18em] text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4">
         <span className="absolute inset-x-0 text-center">{title}</span>
         <span className="absolute right-0 grid h-8 w-8 place-items-center rounded-full bg-blue-600 text-white transition-transform duration-200 group-open:rotate-45">
           <svg viewBox="0 0 20 20" aria-hidden="true" className="h-4 w-4">
