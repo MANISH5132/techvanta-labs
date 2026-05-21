@@ -204,16 +204,20 @@ export default function AboutPage() {
   const highlightsHoverImages: Record<string, string> = {
     "Purpose-Driven Engineering":
       "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80",
-    "Transparency That Inspires Confidence":
+    "Client-Centric Approach":
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80",
+    "Transparent Collaboration":
       "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80",
     "Practical Innovation":
       "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
-    "Security by Design":
+    "Security & Reliability":
       "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
-    "Client-First Approach":
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80",
-    "Quality Without Compromise":
+    "Quality Excellence":
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
+    "Scalable Technology":
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+    "Future-Ready Vision":
+      "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1400&q=80",
     "Collaborative Growth":
       "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80",
   };
@@ -226,43 +230,55 @@ export default function AboutPage() {
     {
       title: "Purpose-Driven Engineering",
       description:
-        "Every solution we create begins with understanding real business challenges. We build technology focused on clarity, efficiency, and measurable impact.",
+        "We build meaningful technology solutions focused on solving real business challenges with clarity, efficiency, and measurable impact.",
       icon: "Mission",
     },
     {
-      title: "Transparency That Inspires Confidence",
+      title: "Client-Centric Approach",
       description:
-        "From communication to workflows and data management, we maintain transparency that strengthens accountability and builds lasting client trust.",
+        "Every solution is tailored around client goals, operational needs, and long-term business growth strategies.",
+      icon: "Support",
+    },
+    {
+      title: "Transparent Collaboration",
+      description:
+        "We maintain clear communication, accountability, and transparency throughout every project lifecycle and engagement.",
       icon: "Vision",
     },
     {
       title: "Practical Innovation",
       description:
-        "We leverage modern technologies like cloud, automation, analytics, and mobile solutions to solve genuine business problems with practical innovation.",
+        "We leverage modern technologies and automation to create solutions that deliver real business value and usability.",
       icon: "Corporate",
     },
     {
-      title: "Security by Design",
+      title: "Security & Reliability",
       description:
-        "Security is embedded into every layer of our solutions to safeguard critical data, business operations, and organizational reputation.",
+        "Security, stability, and data protection are embedded into every application, workflow, and digital experience we deliver.",
       icon: "Security",
     },
     {
-      title: "Client-First Approach",
+      title: "Quality Excellence",
       description:
-        "Our success is driven by client success. We prioritize responsiveness, collaboration, and long-term partnerships throughout every engagement.",
-      icon: "Support",
+        "We follow rigorous quality standards to ensure scalable, high-performance, and dependable digital solutions.",
+      icon: "Financial",
     },
     {
-      title: "Quality Without Compromise",
+      title: "Scalable Technology",
       description:
-        "We maintain high standards of reliability, scalability, and performance across every solution, from enterprise platforms to business applications.",
-      icon: "Financial",
+        "Our solutions are designed to adapt, scale, and evolve alongside growing business and operational requirements.",
+      icon: "Future",
+    },
+    {
+      title: "Future-Ready Vision",
+      description:
+        "We help organizations embrace digital transformation through intelligent, adaptable, and future-focused technology solutions.",
+      icon: "Future",
     },
     {
       title: "Collaborative Growth",
       description:
-        "We believe impactful solutions emerge through teamwork, open communication, and strong collaboration with clients, teams, and communities.",
+        "We believe long-term success comes through teamwork, innovation, trusted partnerships, and shared business growth.",
       icon: "Government",
     },
   ];
