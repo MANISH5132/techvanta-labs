@@ -291,28 +291,28 @@ const aboutPoints: AboutPoint[] = [
 const proofs: Proof[] = [
   {
     number: "01",
-    title: "Skilled & Future-Ready Team",
+    title: "Expert Team",
     description:
       "Experienced professionals delivering modern, reliable, and high-quality technology solutions.",
     icon: "Team",
   },
   {
     number: "02",
-    title: "Business-Focused Solutions",
+    title: "Tailored Solutions",
     description:
       "Customized digital solutions aligned with your business goals and operational needs.",
     icon: "Tailored",
   },
   {
     number: "03",
-    title: "Scalable & Reliable Execution",
+    title: "Reliable Delivery",
     description:
       "Secure, scalable, and performance-driven solutions delivered within committed timelines.",
     icon: "Scale",
   },
   {
     number: "04",
-    title: "Transparent Communication & Support",
+    title: "Client Support",
     description:
       "Clear communication, proactive support, and long-term collaboration focused on client success.",
     icon: "Support",
