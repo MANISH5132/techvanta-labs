@@ -1110,16 +1110,21 @@ export function Homepage() {
             {proofs.map((proof, index) => (
               <Reveal key={proof.title} delay={index * 70}>
                 <article className="group flex h-full flex-col rounded-[24px] border border-blue-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(37,99,235,0.12)]">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
                     <div className="mobile-card-icon rounded-2xl border border-blue-100 bg-white p-3 shadow-sm transition-colors duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
                       <ProofIcon kind={proof.icon} />
                     </div>
+
+                    <h3 className="card-title min-w-0 flex-1 text-slate-950">
+                      {proof.title}
+                    </h3>
+
                     <span className="rounded-2xl px-3 py-1 text-4xl font-semibold tracking-tight text-blue-100 transition-all duration-300 group-hover:bg-blue-50 group-hover:text-blue-600 group-hover:shadow-[0_0_0_6px_rgba(37,99,235,0.08)]">
                       {proof.number}
                     </span>
                   </div>
-                  <h3 className="card-title mt-5 text-slate-950">{proof.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{proof.description}</p>
+
+                  <p className="mt-4 text-sm leading-6 text-slate-600">{proof.description}</p>
                 </article>
               </Reveal>
             ))}
