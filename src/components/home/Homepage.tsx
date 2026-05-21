@@ -293,28 +293,28 @@ const proofs: Proof[] = [
     number: "01",
     title: "Skilled & Future-Ready Team",
     description:
-      "Our experienced professionals leverage modern technologies and industry best practices to deliver reliable and high-quality digital solutions.",
+      "Experienced professionals delivering modern, reliable, and high-quality technology solutions.",
     icon: "Team",
   },
   {
     number: "02",
     title: "Business-Focused Solutions",
     description:
-      "We build customized software aligned with your operational goals, ensuring practical, scalable, and cost-effective outcomes.",
+      "Customized digital solutions aligned with your business goals and operational needs.",
     icon: "Tailored",
   },
   {
     number: "03",
     title: "Scalable & Reliable Execution",
     description:
-      "From startups to enterprise projects, we deliver secure, scalable, and performance-driven solutions within defined timelines.",
+      "Secure, scalable, and performance-driven solutions delivered within committed timelines.",
     icon: "Scale",
   },
   {
     number: "04",
     title: "Transparent Communication & Support",
     description:
-      "We believe in clear communication, proactive support, and long-term partnerships to ensure smooth collaboration and client success.",
+      "Clear communication, proactive support, and long-term collaboration focused on client success.",
     icon: "Support",
   },
 ];
