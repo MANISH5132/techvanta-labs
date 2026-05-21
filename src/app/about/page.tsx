@@ -370,16 +370,22 @@ export default function AboutPage() {
                   </div>
 
                   <div className="relative z-10">
-                    <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:backdrop-blur-sm">
-                      <AboutIcon kind={item.icon} />
+                    <div className="flex items-start gap-4">
+                      <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:backdrop-blur-sm">
+                        <AboutIcon kind={item.icon} />
+                      </div>
+                      <div className="min-w-0 pt-1">
+                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-blue-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+                            {item.step}
+                          </p>
+                          <h3 className="card-title text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+                            {item.title}
+                          </h3>
+                        </div>
+                      </div>
                     </div>
-                    <p className="mt-4 text-xs font-semibold uppercase tracking-[0.28em] text-blue-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
-                      {item.step}
-                    </p>
-                    <h3 className="card-title mt-4 text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 max-w-[18rem] text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+                    <p className="mt-4 text-sm leading-7 text-justify text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
                       {item.description}
                     </p>
                   </div>
