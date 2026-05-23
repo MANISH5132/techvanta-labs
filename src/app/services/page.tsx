@@ -536,6 +536,7 @@ export default async function ServicesPage({
                 key={item.title}
                 title={item.title}
                 description={item.description}
+                details={item.details}
                 icon={item.icon}
               />
             ))}
