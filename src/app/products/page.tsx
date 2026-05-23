@@ -38,6 +38,7 @@ function getProductHoverImage(title: string) {
 const productLogoByTitle: Record<string, string> = {
   MyMeet: "/products/mymeetlogo.png",
   TicketDesk24: "/products/ticketdesk24.png",
+  FinEdge: "/products/finedge.png",
   Jullix: "/products/jullix.png",
 };
 
