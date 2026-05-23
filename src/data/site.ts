@@ -370,8 +370,7 @@ export const site = {
     title: "Digital Expertise",
     description:
       "Modern technology solutions designed to improve efficiency, innovation, and scalable business growth.",
-    intro:
-      "Modern technology solutions designed to improve efficiency, innovation, and scalable business growth.",
+    intro: "",
     highlights: [
       "Industry-focused technology solutions",
       "Scalable digital transformation",

@@ -179,8 +179,8 @@ export default function ExpertisePage() {
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
               {site.expertisePage.title}
             </h2>
-            <p className="mt-4 whitespace-pre-line text-justify text-base leading-8 text-slate-600">
-              {site.expertisePage.intro}
+            <p className="mt-4 text-base leading-8 text-slate-600">
+              {site.expertisePage.description}
             </p>
             {site.expertisePage.highlights?.length ? (
               <ul className="mt-5 space-y-2 text-base leading-7 text-slate-600">
