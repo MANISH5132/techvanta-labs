@@ -268,86 +268,73 @@ export const site = {
         icon: "Video",
         title: "MyMeet",
         description:
-          "Video meetings with smart attendance tracking for teams and educators.",
+          "Smart video meetings with seamless collaboration and automated attendance tracking for teams, educators, and organizations.",
         href: "https://mymeet.techvantalabs.com",
         summary:
-          "Host HD video meetings, stream live, and track attendance automatically from a clean admin dashboard.",
-        spotlight:
-          "Built for organizations that need reliable meetings, easy joining, and exportable attendance reports.",
+          "Reliable HD meetings, live streaming, and centralized attendance insights through a modern and easy-to-use platform.",
+        spotlight: "",
         features: [
           "HD video meetings with LiveKit/WebRTC",
-          "Smart attendance tracking (join/leave, duration)",
-          "Live streaming and in-meeting chat",
-          "Exportable attendance reports",
+          "Automated attendance and session tracking",
+          "Live streaming with in-meeting chat support",
         ],
       },
       {
         icon: "Helpdesk",
         title: "TicketDesk24",
         description:
-          "AI-powered helpdesk and ticket management SaaS for IT support and operations teams.",
+          "AI-powered helpdesk platform for streamlined support operations and efficient ticket management.",
         href: "https://ticketdesk24.com/about",
         summary:
-          "Streamline support operations with smart automation, SLA management, and team collaboration in one platform.",
-        spotlight:
-          "Built for teams that need structure at scale: email-to-ticket, Kanban workflows, analytics dashboards, and secure access controls.",
+          "Centralize support workflows, SLAs, automation, and team collaboration in one scalable platform.",
+        spotlight: "",
         features: [
-          "AI-powered ticketing (BYOK) with summaries and auto-categorization",
-          "SLA tracking with escalations",
-          "Kanban board workflow and team collaboration",
-          "Multi-tenant workspaces with RBAC and audit-ready logs",
+          "AI-powered ticket categorization",
+          "SLA tracking and escalations",
+          "Kanban workflow management",
         ],
       },
       {
         icon: "Finance",
         title: "FinEdge",
         description:
-          "A unified lead management platform for financial services teams.",
+          "Unified lead management platform built for financial services and customer engagement teams.",
         summary:
-          "This CRM system strengthens operational efficiency, customer engagement, and reliable lead lifecycle management.",
-        spotlight:
-          "Lead intake, assignment, follow-ups, quick search, reporting, and audit trails work together in one platform.",
+          "Simplify lead tracking, assignments, follow-ups, and reporting through a centralized and efficient CRM solution.",
+        spotlight: "",
         features: [
-          "Centralized lead intake with complete client and product details",
-          "Automated lead assignment based on expertise and rules",
-          "Full follow-up history with callbacks and status updates",
-          "Dashboards and quick search for real-time visibility",
+          "Centralized lead lifecycle management",
+          "Automated lead assignment workflows",
+          "Follow-up tracking with audit history",
         ],
       },
       {
         icon: "Jewellery",
         title: "Jullix",
         description:
-          "Jullix simplifies jewellery inventory, box tracking, rack management, and operational control through one smart platform.",
+          "Smart jewellery inventory platform for efficient box tracking, rack management, and operational control.",
         href: "https://jullixweb.mktpls.com/",
         summary:
-          "A centralized platform for jewellery showrooms to track boxes, racks, and movements with real-time visibility.",
-        spotlight:
-          "Inventory tracking, rack allocation, master data controls, and reporting work together to reduce leakage and improve operations.",
+          "Manage inventory movements, allocations, and showroom operations with centralized visibility and streamlined workflows.",
+        spotlight: "",
         features: [
-          "Centralized jewellery box and inventory tracking system",
-          "Smart rack allocation and box assignment management",
-          "User, location, and master data management modules",
-          "Real-time dashboard with inventory and movement insights",
-          "Secure registration, finance tracking, and operational reporting",
-          "Optimized workflows for jewellery showrooms and inventory operations",
+          "Centralized jewellery inventory tracking",
+          "Smart rack and box management",
+          "Master data and reporting controls",
         ],
       },
       {
         icon: "Government",
         title: "Lekha ERP",
         description:
-          "Lekha ERP simplifies GST billing, accounting, inventory, and business operations with one intelligent platform.",
+          "GST-ready ERP platform designed to simplify billing, accounting, inventory, and business operations.",
         summary:
-          "A GST-ready ERP that unifies billing, accounting, stock, and compliance workflows so teams work faster with fewer errors.",
-        spotlight:
-          "Integrated e-invoicing, e-way bills, and tax reporting combine with smart inventory tracking for real-time operational control.",
+          "Manage compliance, invoicing, stock tracking, and financial workflows through one intelligent and centralized system.",
+        spotlight: "",
         features: [
-          "GST-ready ERP for billing, accounting, inventory, and compliance management",
-          "Integrated e-invoicing, e-way bill, and tax reporting workflows",
-          "Smart stock and batch tracking with expiry and serial management",
-          "Industry-focused features for retail, pharmacy, jewellery, and manufacturing",
-          "Real-time accounting, ledgers, and business reporting in one platform",
+          "GST billing and accounting management",
+          "E-invoicing and e-way bill integration",
+          "Smart inventory and batch tracking",
         ],
       },
     ],
