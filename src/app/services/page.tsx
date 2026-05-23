@@ -403,11 +403,11 @@ export default async function ServicesPage({
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               {site.servicesPage.title}
             </h2>
-            <p className="mt-4 text-base leading-8 text-slate-600">
+            <p className="mt-4 text-base leading-8 text-justify text-slate-600">
               {site.servicesPage.description}
             </p>
             {site.servicesPage.intro.split("\n").map((paragraph) => (
-              <p key={paragraph} className="mt-4 text-base leading-8 text-slate-600">
+              <p key={paragraph} className="mt-4 text-base leading-8 text-justify text-slate-600">
                 {paragraph}
               </p>
             ))}
