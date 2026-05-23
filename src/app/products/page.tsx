@@ -279,9 +279,11 @@ export default async function ProductsPage({
             title={site.productsPage.title}
             description={site.productsPage.description}
           />
-          <p className="mt-5 max-w-4xl text-base leading-8 text-slate-600">
-            {site.productsPage.intro}
-          </p>
+          {site.productsPage.intro ? (
+            <p className="mt-5 max-w-4xl text-base leading-8 text-slate-600">
+              {site.productsPage.intro}
+            </p>
+          ) : null}
 
           <div className="mt-8 md:hidden">
             <SpotlightAutoCarousel>

@@ -258,11 +258,11 @@ export const site = {
   },
   productsPage: {
     eyebrow: "Product Spotlight",
-    title: "Products",
+    title: "Our Products",
     description:
-      "Selected product solutions designed to simplify specific business processes and improve day-to-day oversight.",
+      "Explore our range of intelligent, scalable, and business-focused digital products designed to simplify operations, improve efficiency, and support organizational growth. From enterprise management platforms and workflow automation tools to communication systems and industry-specific solutions, our products are built with modern technology, secure architecture, and user-centric experiences to meet evolving business needs across diverse industries.",
     intro:
-      "Each product is shaped around a real operational use case so businesses can work with more clarity, control, and efficiency.",
+      "",
     items: [
       {
         icon: "Video",
