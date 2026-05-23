@@ -229,24 +229,26 @@ function SectionCard({
       ) : null}
 
       <div className="relative z-10">
-        <div
-          className={`inline-flex rounded-2xl p-3 shadow-sm ring-1 ring-inset transition-colors duration-300 [&>svg]:h-6 [&>svg]:w-6 ${
-            inverse
-              ? "mobile-card-icon bg-white/10 text-slate-300 ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
-              : "mobile-card-icon bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600"
-          }`}
-        >
-          <SectionIcon kind={icon} />
+        <div className="flex items-center gap-4">
+          <div
+            className={`inline-flex shrink-0 rounded-2xl p-3 shadow-sm ring-1 ring-inset transition-colors duration-300 [&>svg]:h-6 [&>svg]:w-6 ${
+              inverse
+                ? "mobile-card-icon bg-white/10 text-slate-300 ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
+                : "mobile-card-icon bg-white text-blue-700 ring-blue-100 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600"
+            }`}
+          >
+            <SectionIcon kind={icon} />
+          </div>
+          <h3
+            className={`card-title min-w-0 flex-1 transition-colors duration-300 ${
+              inverse ? "text-white" : hasHoverImage ? "text-slate-950 group-hover:text-white" : "text-slate-950"
+            }`}
+          >
+            {title}
+          </h3>
         </div>
-        <h3
-          className={`card-title mt-5 transition-colors duration-300 ${
-            inverse ? "text-white" : hasHoverImage ? "text-slate-950 group-hover:text-white" : "text-slate-950"
-          }`}
-        >
-          {title}
-        </h3>
         <p
-          className={`mt-3 text-sm leading-7 transition-colors duration-300 ${
+          className={`mt-4 text-sm leading-7 transition-colors duration-300 ${
             inverse ? "text-slate-300" : hasHoverImage ? "text-slate-600 group-hover:text-slate-200" : "text-slate-600"
           }`}
         >
