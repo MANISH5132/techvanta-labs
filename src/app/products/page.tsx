@@ -149,14 +149,25 @@ function ProductCardIcon({
         src="/products/mymeetlogo.png"
         alt=""
         aria-hidden="true"
-        width={24}
-        height={24}
-        className="h-6 w-6 object-contain transition-transform duration-300 group-hover:scale-105"
+        fill
+        sizes="48px"
+        className="object-cover"
       />
     );
   }
 
   return <ProductIcon kind={kind} />;
+}
+
+function getProductIconWrapperClassName(title: string) {
+  const base =
+    "mobile-card-icon inline-flex self-start rounded-2xl bg-white text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:shadow-[0_0_0_6px_rgba(255,255,255,0.10)]";
+
+  if (title === "MyMeet") {
+    return `${base} relative h-12 w-12 overflow-hidden p-0`;
+  }
+
+  return `${base} p-3`;
 }
 
 function CommitmentIcon({ kind }: { kind: string }) {
@@ -225,7 +236,7 @@ function SpotlightCard({
 
       <div className="relative z-10 flex h-full flex-col">
         <div className="flex-1">
-          <div className="mobile-card-icon inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:shadow-[0_0_0_6px_rgba(255,255,255,0.10)]">
+          <div className={getProductIconWrapperClassName(product.title)}>
             <ProductCardIcon title={product.title} kind={product.icon} />
           </div>
           <h3 className="card-title mt-4 line-clamp-1 text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
@@ -352,7 +363,7 @@ export default async function ProductsPage({
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
                   </div>
 
-                  <div className="mobile-card-icon relative z-10 inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:shadow-[0_0_0_6px_rgba(255,255,255,0.10)]">
+                  <div className={`${getProductIconWrapperClassName(item.title)} relative z-10`}>
                     <ProductCardIcon title={item.title} kind={item.icon} />
                   </div>
                   <h3 className="card-title relative mt-4 text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">{item.title}</h3>
