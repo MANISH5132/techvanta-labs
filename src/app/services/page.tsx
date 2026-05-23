@@ -35,39 +35,6 @@ function AccentPill({ label }: { label: string }) {
   );
 }
 
-const expertiseItems = [
-  {
-    icon: "BI",
-    title: "Business Intelligence",
-    description:
-      "Dashboards, visual analytics, and reporting that turn raw data into usable insights.",
-  },
-  {
-    icon: "Cloud",
-    title: "Cloud Computing",
-    description:
-      "Secure and scalable cloud environments designed around your operational needs.",
-  },
-  {
-    icon: "Cyber",
-    title: "Cyber Security",
-    description:
-      "Security-focused systems, monitoring, and safeguards that protect data and operations.",
-  },
-  {
-    icon: "Analytics",
-    title: "Business Analytics",
-    description:
-      "Analysis and interpretation that support smarter planning and stronger decisions.",
-  },
-  {
-    icon: "App",
-    title: "App Development",
-    description:
-      "Mobile and web applications built for usability, performance, and long-term value.",
-  },
-];
-
 function slugifyAnchor(value: string) {
   return value
     .toLowerCase()
@@ -91,23 +58,6 @@ const serviceHoverImages: Record<string, string> = {
 
 function getServiceHoverImage(title: string) {
   return serviceHoverImages[title] ?? serviceHoverImages["Custom Software Development"];
-}
-
-const expertiseHoverImages: Record<string, string> = {
-  "Business Intelligence":
-    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
-  "Cloud Computing":
-    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
-  "Cyber Security":
-    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
-  "Business Analytics":
-    "https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&w=1400&q=80",
-  "App Development":
-    "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1400&q=80",
-};
-
-function getExpertiseHoverImage(title: string) {
-  return expertiseHoverImages[title] ?? expertiseHoverImages["Business Intelligence"];
 }
 
 const commitmentItems = [
@@ -154,33 +104,6 @@ const commitmentItems = [
       "Commitment to quality",
       "Client-first approach",
     ],
-  },
-];
-
-const reasons = [
-  {
-    icon: "Team",
-    title: "Experienced & Dedicated Team",
-    description:
-      "Skilled professionals with ongoing learning and practical delivery discipline.",
-  },
-  {
-    icon: "Target",
-    title: "Tailored Solutions",
-    description:
-      "We design around your requirements rather than forcing a template or one-size-fits-all setup.",
-  },
-  {
-    icon: "Scale",
-    title: "Scalable & Reliable Delivery",
-    description:
-      "Our delivery approach is built to support growth, stability, and on-time completion.",
-  },
-  {
-    icon: "Support",
-    title: "Client-Centric Support",
-    description:
-      "Responsive support and clear communication remain part of the experience after launch.",
   },
 ];
 
@@ -533,64 +456,6 @@ export default async function ServicesPage({
                 title={item.title}
                 description={item.description}
                 details={item.details}
-                icon={item.icon}
-              />
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
-        <Container>
-          <div className="max-w-3xl">
-            <AccentPill label="Our Expertise" />
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              Technical capabilities that help organizations work smarter.
-            </h2>
-            <p className="mt-4 text-base leading-8 text-slate-600">
-              Our expertise spans analytics, security, cloud, and app development so we can build
-              solutions that are secure, insightful, and ready for growth.
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:flex xl:flex-wrap xl:justify-center">
-            {expertiseItems.map((item) => (
-              <div
-                key={item.title}
-                id={slugifyAnchor(item.title)}
-                className="anchor-target w-full xl:w-[380px]"
-              >
-                <SectionCard
-                  title={item.title}
-                  description={item.description}
-                  icon={item.icon}
-                  hoverImage={getExpertiseHoverImage(item.title)}
-                />
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
-        <Container>
-          <div className="max-w-3xl">
-            <AccentPill label="Why TechVanta Labs" />
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              What makes our delivery stand out.
-            </h2>
-            <p className="mt-4 text-base leading-8 text-slate-600">
-              The document emphasizes hands-on support, realistic planning, and work shaped around
-              your business goals. That&apos;s the lens we bring to every engagement.
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {reasons.map((item) => (
-              <SectionCard
-                key={item.title}
-                title={item.title}
-                description={item.description}
                 icon={item.icon}
               />
             ))}
