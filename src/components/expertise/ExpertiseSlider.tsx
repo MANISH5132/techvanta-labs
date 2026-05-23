@@ -21,45 +21,45 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    label: "BI",
+    label: "Business Intelligence",
     heading: "Smart Insights for Better Decisions",
-    rightTitle: "Smart Insights for Better Decisions",
+    rightTitle: "Business Intelligence",
     description:
       "Interactive dashboards and analytics that turn data into actionable business insights.",
     image: sliderImages.expertise.businessIntelligence,
     imageAlt: "Analytics dashboard displayed on a large screen",
   },
   {
-    label: "Cloud",
+    label: "Cloud Solutions",
     heading: "Scalable Cloud Infrastructure",
-    rightTitle: "Scalable Cloud Infrastructure",
+    rightTitle: "Cloud Solutions",
     description:
       "Secure and scalable cloud infrastructure designed for performance, flexibility, and growth.",
     image: sliderImages.expertise.cloudComputing,
     imageAlt: "Cloud infrastructure and digital network visualization",
   },
   {
-    label: "Cyber",
+    label: "Cyber Security",
     heading: "Secure & Protected Digital Operations",
-    rightTitle: "Secure & Protected Digital Operations",
+    rightTitle: "Cyber Security",
     description:
       "Advanced security solutions that protect systems, applications, and business-critical data.",
     image: sliderImages.expertise.cyberSecurity,
     imageAlt: "Secure technology workspace with cyber security visuals",
   },
   {
-    label: "Analytics",
+    label: "Business Analytics",
     heading: "Data-Driven Business Growth",
-    rightTitle: "Data-Driven Business Growth",
+    rightTitle: "Business Analytics",
     description:
       "Data-driven analytics and reporting to improve decision-making and operational efficiency.",
     image: sliderImages.expertise.businessAnalytics,
     imageAlt: "Data analytics and reporting dashboard visualization",
   },
   {
-    label: "Apps",
+    label: "App Development",
     heading: "Modern Apps for Connected Businesses",
-    rightTitle: "Modern Apps for Connected Businesses",
+    rightTitle: "App Development",
     description:
       "Custom mobile and web applications built for seamless user experiences and scalability.",
     image: sliderImages.expertise.appDevelopment,
