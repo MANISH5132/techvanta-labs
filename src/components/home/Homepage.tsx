@@ -1084,8 +1084,7 @@ export function Homepage() {
                   <article className="flex h-full flex-col rounded-[24px] border border-blue-100 bg-white p-5 shadow-sm transition-transform duration-300 hover:-translate-y-1">
                     <p className="card-title text-slate-950">
                       <span className="tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-                      <span className="mx-2 text-[0.9em] font-normal text-slate-400">-</span>
-                      <span>{step.title}</span>
+                      <span className="ml-3">{step.title}</span>
                     </p>
                     <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{step.description}</p>
                   </article>
