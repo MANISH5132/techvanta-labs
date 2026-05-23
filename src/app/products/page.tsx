@@ -466,7 +466,7 @@ export default async function ProductsPage({
                   <div className="mobile-card-icon inline-flex shrink-0 self-start rounded-2xl bg-white p-3 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
                     <CommitmentIcon kind={item.icon} />
                   </div>
-                  <h3 className="card-title min-w-0 flex-1 truncate text-slate-950">
+                  <h3 className="card-title min-w-0 flex-1 leading-snug text-slate-950">
                     {item.title}
                   </h3>
                 </div>

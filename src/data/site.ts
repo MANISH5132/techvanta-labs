@@ -347,19 +347,19 @@ export const site = {
       },
       {
         icon: "Briefcase",
-        title: "Business-Driven Solutions",
+        title: "Business Focus",
         description:
           "Technology recommendations and solutions aligned with practical business goals, operational efficiency, and measurable outcomes.",
       },
       {
         icon: "Message",
-        title: "Transparent Communication",
+        title: "Clear Communication",
         description:
           "Clear, professional, and jargon-free communication that keeps clients informed throughout every stage of engagement.",
       },
       {
         icon: "Shield",
-        title: "Commitment to Excellence",
+        title: "Trusted Service",
         description:
           "Dedicated to delivering reliable solutions, proactive support, and long-term partnerships focused on client success.",
       },
