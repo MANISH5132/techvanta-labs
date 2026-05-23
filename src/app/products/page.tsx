@@ -462,10 +462,14 @@ export default async function ProductsPage({
                 key={item.title}
                 className="group rounded-[1.4rem] border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]"
               >
-                <div className="mobile-card-icon inline-flex self-start rounded-2xl bg-white p-3 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
-                  <CommitmentIcon kind={item.icon} />
+                <div className="flex items-center gap-3">
+                  <div className="mobile-card-icon inline-flex shrink-0 self-start rounded-2xl bg-white p-3 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                    <CommitmentIcon kind={item.icon} />
+                  </div>
+                  <h3 className="card-title min-w-0 flex-1 truncate text-slate-950">
+                    {item.title}
+                  </h3>
                 </div>
-                <p className="mt-4 text-sm font-semibold text-slate-950">{item.title}</p>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
               </article>
             ))}
