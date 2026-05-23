@@ -22,43 +22,53 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    label: "Services",
-    heading: "What We Provide",
-    rightTitle: "End-to-End Solutions for Modern Businesses",
+    label: "Digital Services",
+    heading: "Digital Services",
+    rightTitle: "Digital Services",
     description:
-      "From custom software and websites to mobile apps and digital marketing, we deliver scalable solutions that drive engagement, generate leads, and accelerate business growth.",
-    image: sliderImages.home.strategy,
-    imageAlt: "Team collaborating on a services roadmap with laptops and notes",
-    imageClassName: "object-cover object-right",
+      "End-to-end digital solutions designed to enhance business growth, visibility, and operational efficiency.",
+    image: sliderImages.services.overview,
+    imageAlt: "Team reviewing digital service strategy and performance dashboards",
+    imageClassName: "object-cover",
   },
   {
-    label: "Software",
-    heading: "Custom Software Development",
+    label: "Custom Development",
+    heading: "Custom Development",
     rightTitle: "Custom Development",
     description:
-      "Tailored web and desktop software solutions designed to streamline operations, improve efficiency, and support scalable business growth.",
+      "Scalable web and desktop software tailored to streamline workflows and support business operations.",
     image: sliderImages.services.software,
     imageAlt: "Developer building a custom software solution on a laptop",
     imageClassName: "object-cover",
   },
   {
-    label: "Web & Mobile",
-    heading: "Website and App Development",
-    rightTitle: "Web & App Development",
+    label: "Web & Apps",
+    heading: "Web & Apps",
+    rightTitle: "Web & Apps",
     description:
-      "Modern websites and custom mobile applications designed for performance, user engagement, seamless experiences, and long-term business growth.",
+      "Modern websites and mobile applications built for performance, engagement, and seamless user experiences.",
     image: sliderImages.services.webMobile,
     imageAlt: "Team collaborating on a website and app interface design",
     imageClassName: "object-cover",
   },
   {
-    label: "Growth",
-    heading: "Branding and Marketing",
-    rightTitle: "Branding & Marketing",
+    label: "Creative Branding",
+    heading: "Creative Branding",
+    rightTitle: "Creative Branding",
     description:
-      "Creative branding and digital marketing solutions that strengthen brand identity, increase visibility, and drive customer engagement and business growth.",
+      "Professional branding and design solutions that strengthen business identity across digital and offline platforms.",
     image: sliderImages.services.growth,
     imageAlt: "Marketing team planning branding and digital growth campaigns",
+    imageClassName: "object-cover",
+  },
+  {
+    label: "Digital Marketing",
+    heading: "Digital Marketing",
+    rightTitle: "Digital Marketing",
+    description:
+      "Strategic marketing solutions focused on increasing reach, generating leads, and driving customer engagement.",
+    image: sliderImages.services.growth,
+    imageAlt: "Team analyzing digital marketing performance and lead generation strategy",
     imageClassName: "object-cover",
   },
 ];
