@@ -194,25 +194,6 @@ export default function ExpertisePage() {
             ) : null}
           </div>
 
-          <div className="mt-8 rounded-[1.6rem] border border-blue-100 bg-white p-6 shadow-sm">
-            <h3 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
-              {site.expertisePage.title}
-            </h3>
-            <p className="mt-3 text-base leading-8 text-slate-600">
-              {site.expertisePage.description}
-            </p>
-            {site.expertisePage.highlights?.length ? (
-              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                {site.expertisePage.highlights.map((point) => (
-                  <li key={point} className="flex gap-3 text-base leading-7 text-slate-600">
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-
           <div className="mt-8 flex flex-wrap justify-center gap-5">
             {site.expertisePage.items.map((item) => (
               <article
