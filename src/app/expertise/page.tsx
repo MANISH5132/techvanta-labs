@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo";
 const expertiseHoverImages: Record<string, string> = {
   "Business Intelligence":
     "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
-  "Cloud Computing":
+  "Cloud Solutions":
     "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
   "Cyber Security":
     "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",

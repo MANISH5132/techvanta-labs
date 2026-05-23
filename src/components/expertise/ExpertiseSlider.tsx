@@ -23,36 +23,45 @@ const slides: Slide[] = [
   {
     label: "BI",
     heading: "Business Intelligence",
-    rightTitle: "Insights That Improve Decisions",
+    rightTitle: "Business Intelligence",
     description:
-      "Dashboards, visual analytics, and reporting that help teams see what matters sooner.",
+      "Interactive dashboards and analytics that turn data into actionable business insights.",
     image: sliderImages.expertise.businessIntelligence,
     imageAlt: "Analytics dashboard displayed on a large screen",
   },
   {
     label: "Cloud",
-    heading: "Cloud Computing",
-    rightTitle: "Scalable Cloud Environments",
+    heading: "Cloud Solutions",
+    rightTitle: "Cloud Solutions",
     description:
-      "Secure cloud environments tailored to your operations, performance, and growth needs.",
+      "Secure and scalable cloud infrastructure designed for performance, flexibility, and growth.",
     image: sliderImages.expertise.cloudComputing,
     imageAlt: "Cloud infrastructure and digital network visualization",
   },
   {
     label: "Cyber",
     heading: "Cyber Security",
-    rightTitle: "Security Built Into the Stack",
+    rightTitle: "Cyber Security",
     description:
-      "Practical safeguards that protect systems, data, and applications without slowing teams down.",
+      "Advanced security solutions that protect systems, applications, and business-critical data.",
     image: sliderImages.expertise.cyberSecurity,
     imageAlt: "Secure technology workspace with cyber security visuals",
   },
   {
+    label: "Analytics",
+    heading: "Business Analytics",
+    rightTitle: "Business Analytics",
+    description:
+      "Data-driven analytics and reporting to improve decision-making and operational efficiency.",
+    image: sliderImages.expertise.businessAnalytics,
+    imageAlt: "Data analytics and reporting dashboard visualization",
+  },
+  {
     label: "Apps",
     heading: "App Development",
-    rightTitle: "High-Quality Mobile and Web Apps",
+    rightTitle: "App Development",
     description:
-      "Usable, scalable applications designed around your business needs and user flow.",
+      "Custom mobile and web applications built for seamless user experiences and scalability.",
     image: sliderImages.expertise.appDevelopment,
     imageAlt: "Developer building an application on a laptop",
   },

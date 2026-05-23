@@ -377,31 +377,31 @@ export const site = {
         icon: "Chart",
         title: "Business Intelligence",
         description:
-          "We transform raw data into meaningful insights through intuitive dashboards, visual analytics, and automated reporting.",
+          "Interactive dashboards and analytics that turn data into actionable business insights.",
       },
       {
         icon: "Cloud",
-        title: "Cloud Computing",
+        title: "Cloud Solutions",
         description:
-          "We design and implement secure, scalable cloud environments tailored to your operational needs.",
+          "Secure and scalable cloud infrastructure designed for performance, flexibility, and growth.",
       },
       {
         icon: "Shield",
         title: "Cyber Security",
         description:
-          "We strengthen your digital ecosystem with robust security frameworks that safeguard systems, data, and applications.",
+          "Advanced security solutions that protect systems, applications, and business-critical data.",
       },
       {
         icon: "Analytics",
         title: "Business Analytics",
         description:
-          "We help organizations make smarter decisions through advanced analytics, predictive modeling, and data interpretation.",
+          "Data-driven analytics and reporting to improve decision-making and operational efficiency.",
       },
       {
         icon: "App",
         title: "App Development",
         description:
-          "We build high-quality mobile and web applications tailored to your business needs.",
+          "Custom mobile and web applications built for seamless user experiences and scalability.",
       },
     ],
     reasons: [
