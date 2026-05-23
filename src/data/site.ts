@@ -366,17 +366,13 @@ export const site = {
     ],
   },
   expertisePage: {
-    eyebrow: "Digital Expertise",
-    title: "Digital Expertise",
+    eyebrow: "Our Experties",
+    title: "Experties",
     description:
-      "Modern technology solutions designed to improve efficiency, innovation, and scalable business growth.",
-    intro:
       "",
-    highlights: [
-      "Industry-focused technology solutions",
-      "Scalable digital transformation",
-      "Future-ready business systems",
-    ],
+    intro:
+      "We combine industry knowledge with modern technology expertise to deliver digital solutions that help businesses innovate, streamline operations, and achieve sustainable growth. Our approach focuses on building practical, scalable, and future-ready systems tailored to evolving business needs.\nFrom business intelligence and cloud computing to cybersecurity, analytics, and application development, we provide comprehensive technology capabilities designed to improve efficiency, strengthen decision-making, and enhance operational reliability across organizations of all sizes.\nOur solutions are engineered with a strong emphasis on performance, security, and scalability, enabling businesses to adapt confidently in a fast-changing digital landscape while maintaining long-term operational success and competitive advantage.",
+    highlights: [],
     items: [
       {
         icon: "Chart",
