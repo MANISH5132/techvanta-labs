@@ -35,6 +35,12 @@ function getProductHoverImage(title: string) {
   return productHoverImages[title] ?? productHoverImages.MyMeet;
 }
 
+const productLogoByTitle: Record<string, string> = {
+  MyMeet: "/products/mymeetlogo.png",
+  TicketDesk24: "/products/ticketdesk24.png",
+  Jullix: "/products/jullix-v2.png",
+};
+
 function ProductIcon({ kind }: { kind: string }) {
   const common = "h-6 w-6 transition-all duration-300";
 
@@ -143,10 +149,11 @@ function ProductCardIcon({
   title: string;
   kind: string;
 }) {
-  if (title === "MyMeet") {
+  const logoSrc = productLogoByTitle[title];
+  if (logoSrc) {
     return (
       <Image
-        src="/products/mymeetlogo.png"
+        src={logoSrc}
         alt=""
         aria-hidden="true"
         fill
@@ -163,7 +170,7 @@ function getProductIconWrapperClassName(title: string) {
   const base =
     "mobile-card-icon inline-flex self-start rounded-2xl bg-white text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:shadow-[0_0_0_6px_rgba(255,255,255,0.10)]";
 
-  if (title === "MyMeet") {
+  if (productLogoByTitle[title]) {
     return `${base} relative h-12 w-12 overflow-hidden p-0`;
   }
 
