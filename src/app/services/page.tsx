@@ -430,12 +430,12 @@ export default async function ServicesPage({
                   </div>
 
                   <div className="relative z-10">
-                    <div className="flex items-start gap-4">
+                    <div className="flex items-center gap-4">
                       <div className="mobile-card-icon shrink-0 rounded-2xl bg-white p-4 text-blue-700 shadow-sm ring-1 ring-inset ring-blue-100 transition-colors duration-300 [&>svg]:h-6 [&>svg]:w-6 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:backdrop-blur-sm">
                         <ServiceIcon kind={item.icon} />
                       </div>
 
-                      <h3 className="card-title mt-1 min-w-0 flex-1 text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+                      <h3 className="card-title min-w-0 flex-1 text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
                         {item.title}
                       </h3>
                     </div>
