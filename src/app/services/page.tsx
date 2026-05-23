@@ -115,48 +115,44 @@ const commitmentItems = [
     icon: "Support",
     title: "Rapid Support",
     description:
-      "Quick response and reliable assistance to ensure minimal downtime and uninterrupted business operations.",
+      "Fast and reliable support to minimize downtime and maintain smooth operations.",
     details: [
-      "Emergency support within one hour",
-      "Remote issue resolution assistance",
-      "Fast response across communication channels",
-      "Dedicated support for critical issues",
+      "Quick response time",
+      "Remote issue resolution",
+      "Dedicated technical assistance",
     ],
   },
   {
     icon: "Briefcase",
-    title: "Business-Driven Approach",
+    title: "Business Focus",
     description:
-      "Every solution is designed with a clear focus on business value, efficiency, and measurable outcomes.",
+      "Solutions designed around business goals, efficiency, and long-term growth.",
     details: [
-      "Goal-oriented technology solutions",
-      "Process-focused implementation strategy",
-      "Practical and scalable recommendations",
-      "Growth-driven digital transformation",
+      "Goal-driven strategies",
+      "Scalable implementations",
+      "Practical technology solutions",
     ],
   },
   {
     icon: "Message",
-    title: "Transparent Communication",
+    title: "Clear Communication",
     description:
-      "We communicate clearly and professionally, ensuring clients always understand the process, updates, and solutions provided.",
+      "Transparent communication ensuring clarity throughout every project and support process.",
     details: [
-      "Clear and simple communication",
-      "Regular project and support updates",
-      "Non-technical explanations when needed",
-      "Collaborative and transparent engagement",
+      "Simple and clear updates",
+      "Transparent collaboration",
+      "Client-friendly communication",
     ],
   },
   {
     icon: "Shield",
-    title: "Client Satisfaction",
+    title: "Client Commitment",
     description:
-      "We prioritize long-term relationships by delivering dependable solutions, proactive support, and a seamless client experience.",
+      "Long-term partnerships focused on trust, reliability, and client success.",
     details: [
-      "Commitment to service excellence",
-      "Reliable and hassle-free support",
-      "Long-term technology partnership",
-      "Focus on client success and trust",
+      "Reliable ongoing support",
+      "Commitment to quality",
+      "Client-first approach",
     ],
   },
 ];
