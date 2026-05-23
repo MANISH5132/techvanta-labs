@@ -113,27 +113,51 @@ function getExpertiseHoverImage(title: string) {
 const commitmentItems = [
   {
     icon: "Support",
-    title: "Quick Response",
+    title: "Rapid Support",
     description:
-      "Emergency support is handled quickly, with a real person responding by chat or email.",
+      "Quick response and reliable assistance to ensure minimal downtime and uninterrupted business operations.",
+    details: [
+      "Emergency support within one hour",
+      "Remote issue resolution assistance",
+      "Fast response across communication channels",
+      "Dedicated support for critical issues",
+    ],
   },
   {
     icon: "Briefcase",
-    title: "Business-Oriented Solutions",
+    title: "Business-Driven Approach",
     description:
-      "Every recommendation is grounded in a clear understanding of your business benefits.",
+      "Every solution is designed with a clear focus on business value, efficiency, and measurable outcomes.",
+    details: [
+      "Goal-oriented technology solutions",
+      "Process-focused implementation strategy",
+      "Practical and scalable recommendations",
+      "Growth-driven digital transformation",
+    ],
   },
   {
     icon: "Message",
-    title: "Clear Communication",
+    title: "Transparent Communication",
     description:
-      "We explain issues in plain language so you always know what is happening and why.",
+      "We communicate clearly and professionally, ensuring clients always understand the process, updates, and solutions provided.",
+    details: [
+      "Clear and simple communication",
+      "Regular project and support updates",
+      "Non-technical explanations when needed",
+      "Collaborative and transparent engagement",
+    ],
   },
   {
     icon: "Shield",
-    title: "Satisfaction Guarantee",
+    title: "Client Satisfaction",
     description:
-      "We aim for complete client satisfaction through practical delivery and responsive support.",
+      "We prioritize long-term relationships by delivering dependable solutions, proactive support, and a seamless client experience.",
+    details: [
+      "Commitment to service excellence",
+      "Reliable and hassle-free support",
+      "Long-term technology partnership",
+      "Focus on client success and trust",
+    ],
   },
 ];
 
@@ -168,12 +192,14 @@ function SectionCard({
   title,
   description,
   icon,
+  details,
   hoverImage,
   inverse = false,
 }: {
   title: string;
   description: string;
   icon: string;
+  details?: string[];
   hoverImage?: string;
   inverse?: boolean;
 }) {
@@ -226,6 +252,34 @@ function SectionCard({
         >
           {description}
         </p>
+        {details?.length ? (
+          <ul className="mt-5 space-y-3">
+            {details.map((detail) => (
+              <li
+                key={detail}
+                className={`flex gap-3 text-sm leading-6 transition-colors duration-300 ${
+                  inverse
+                    ? "text-slate-300"
+                    : hasHoverImage
+                      ? "text-slate-600 group-hover:text-slate-200"
+                      : "text-slate-600"
+                }`}
+              >
+                <span
+                  className={`mt-2 h-2 w-2 shrink-0 rounded-full transition-colors duration-300 ${
+                    inverse
+                      ? "bg-blue-500"
+                      : hasHoverImage
+                        ? "bg-blue-600 group-hover:bg-blue-300"
+                        : "bg-blue-600"
+                  }`}
+                  aria-hidden="true"
+                />
+                <span className="min-w-0 flex-1">{detail}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </article>
   );
@@ -467,11 +521,10 @@ export default async function ServicesPage({
           <div className="max-w-3xl">
             <AccentPill label="Client Commitment & Support" />
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              What TechVanta Labs stands for.
+              What TechVanta Labs stands for
             </h2>
             <p className="mt-4 text-base leading-8 text-slate-600">
-              We prioritize responsive support, clear communication, and business-first guidance so
-              every engagement feels practical and dependable.
+              At TechVanta Labs, we are committed to delivering reliable technology, transparent communication, proactive support, and long-term partnerships that help businesses grow with confidence and operational excellence.
             </p>
           </div>
 
