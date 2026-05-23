@@ -57,8 +57,8 @@ const slides: Slide[] = [
     rightTitle: "Creative Branding",
     description:
       "Professional branding and design solutions that strengthen business identity across digital and offline platforms.",
-    image: sliderImages.services.growth,
-    imageAlt: "Marketing team planning branding and digital growth campaigns",
+    image: sliderImages.services.branding,
+    imageAlt: "Designer working on brand identity and visual design assets",
     imageClassName: "object-cover",
   },
   {
@@ -67,7 +67,7 @@ const slides: Slide[] = [
     rightTitle: "Digital Marketing",
     description:
       "Strategic marketing solutions focused on increasing reach, generating leads, and driving customer engagement.",
-    image: sliderImages.services.growth,
+    image: sliderImages.services.marketing,
     imageAlt: "Team analyzing digital marketing performance and lead generation strategy",
     imageClassName: "object-cover",
   },
@@ -146,7 +146,7 @@ export function ServicesSlider({ initialSlide }: { initialSlide?: string }) {
             onSelect={setActiveIndex}
           />
 
-          <div className="mt-8 hidden grid items-center gap-10 xl:grid lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] landscape:mt-5 landscape:gap-6">
+          <div className="mt-8 hidden grid items-center gap-7 xl:grid lg:grid-cols-[180px_minmax(0,1fr)_minmax(280px,340px)] landscape:mt-5 landscape:gap-6">
             <Reveal>
               <div className="relative hidden xl:block">
               <div className="absolute left-7 top-3 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-blue-200 via-blue-400 to-blue-200" />
