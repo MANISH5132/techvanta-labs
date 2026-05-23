@@ -38,7 +38,7 @@ function getProductHoverImage(title: string) {
 const productLogoByTitle: Record<string, string> = {
   MyMeet: "/products/mymeetlogo.png",
   TicketDesk24: "/products/ticketdesk24.png",
-  Jullix: "/products/jullix-v2.png",
+  Jullix: "/products/jullix.png",
 };
 
 function ProductIcon({ kind }: { kind: string }) {
