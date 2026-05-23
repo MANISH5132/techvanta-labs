@@ -366,42 +366,72 @@ export const site = {
     ],
   },
   expertisePage: {
-    eyebrow: "Our Expertise",
-    title: "Expertise",
+    eyebrow: "Digital Expertise",
+    title: "Digital Expertise",
     description:
-      "We bring deep domain expertise across modern digital technologies that help organizations innovate, optimize operations, and scale effectively.",
+      "Modern technology solutions designed to improve efficiency, innovation, and scalable business growth.",
     intro:
-      "We combine industry knowledge with modern technology expertise to deliver digital solutions that help businesses innovate, streamline operations, and achieve sustainable growth. Our approach focuses on building practical, scalable, and future-ready systems tailored to evolving business needs.\nFrom business intelligence and cloud computing to cybersecurity, analytics, and application development, we provide comprehensive technology capabilities designed to improve efficiency, strengthen decision-making, and enhance operational reliability across organizations of all sizes.\nOur solutions are engineered with a strong emphasis on performance, security, and scalability, enabling businesses to adapt confidently in a fast-changing digital landscape while maintaining long-term operational success and competitive advantage.",
+      "Modern technology solutions designed to improve efficiency, innovation, and scalable business growth.",
+    highlights: [
+      "Industry-focused technology solutions",
+      "Scalable digital transformation",
+      "Future-ready business systems",
+    ],
     items: [
       {
         icon: "Chart",
         title: "Business Intelligence",
         description:
-          "Interactive dashboards and analytics that turn data into actionable business insights.",
+          "Transform business data into actionable insights through intuitive analytics and reporting tools.",
+        details: [
+          "Interactive performance dashboards",
+          "Automated reporting systems",
+          "Trend and growth analysis",
+        ],
       },
       {
         icon: "Cloud",
-        title: "Cloud Solutions",
+        title: "Cloud Computing",
         description:
-          "Secure and scalable cloud infrastructure designed for performance, flexibility, and growth.",
+          "Secure and scalable cloud solutions optimized for flexibility, reliability, and operational efficiency.",
+        details: [
+          "Cloud migration services",
+          "Scalable infrastructure management",
+          "Optimized cloud environments",
+        ],
       },
       {
         icon: "Shield",
         title: "Cyber Security",
         description:
-          "Advanced security solutions that protect systems, applications, and business-critical data.",
+          "Comprehensive security solutions protecting systems, applications, and critical business information.",
+        details: [
+          "Threat prevention strategies",
+          "Risk and compliance management",
+          "Continuous security monitoring",
+        ],
       },
       {
         icon: "Analytics",
         title: "Business Analytics",
         description:
-          "Data-driven analytics and reporting to improve decision-making and operational efficiency.",
+          "Advanced analytics solutions enabling smarter planning, forecasting, and strategic decision-making.",
+        details: [
+          "Predictive business analytics",
+          "Customer behavior insights",
+          "Operational performance analysis",
+        ],
       },
       {
         icon: "App",
         title: "App Development",
         description:
-          "Custom mobile and web applications built for seamless user experiences and scalability.",
+          "Custom web and mobile applications delivering seamless, scalable, and user-focused digital experiences.",
+        details: [
+          "Mobile and web applications",
+          "Scalable application architecture",
+          "User-centric digital experiences",
+        ],
       },
     ],
     reasons: [

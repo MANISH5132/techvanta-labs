@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo";
 const expertiseHoverImages: Record<string, string> = {
   "Business Intelligence":
     "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
-  "Cloud Solutions":
+  "Cloud Computing":
     "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
   "Cyber Security":
     "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
@@ -110,6 +110,16 @@ export default function ExpertisePage() {
             <p className="mt-4 whitespace-pre-line text-justify text-base leading-8 text-slate-600">
               {site.expertisePage.intro}
             </p>
+            {site.expertisePage.highlights?.length ? (
+              <ul className="mt-5 space-y-2 text-base leading-7 text-slate-600">
+                {site.expertisePage.highlights.map((point) => (
+                  <li key={point} className="flex gap-3">
+                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
 
           <div className="mt-8 flex flex-wrap justify-center gap-5">
@@ -136,6 +146,19 @@ export default function ExpertisePage() {
                   <p className="mt-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
                     {item.description}
                   </p>
+                  {item.details?.length ? (
+                    <ul className="mt-4 space-y-2">
+                      {item.details.map((detail) => (
+                        <li
+                          key={detail}
+                          className="flex gap-3 text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
+                        >
+                          <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-colors duration-300 group-hover:bg-white" aria-hidden="true" />
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                   <div className="mt-6 h-px w-16 bg-gradient-to-r from-blue-600 to-transparent opacity-100 transition-opacity duration-300 group-hover:opacity-80" />
                 </div>
               </article>
