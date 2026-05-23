@@ -176,11 +176,11 @@ export const site = {
   },
   servicesPage: {
     eyebrow: "What We Provide - Services",
-    title: "Services",
+    title: "Our Services",
     description:
-      "We deliver software design, development, website creation, and digital marketing aligned to your goals.",
+      "We provide end-to-end digital solutions including custom software development, modern websites, mobile applications, branding, and digital marketing services tailored to diverse business needs.",
     intro:
-      "Our services are designed to help businesses grow with systems that are practical, scalable, and easy to adopt.",
+      "Our solutions are designed to streamline operations, strengthen brand presence, improve customer engagement, and support long-term business growth through scalable and future-ready technology.\nBeyond development, we focus on delivering business-oriented strategies that help organizations generate leads, increase visibility, and achieve measurable results through integrated digital experiences.",
     items: [
       {
         icon: "Code",

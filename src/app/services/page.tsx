@@ -406,9 +406,11 @@ export default async function ServicesPage({
             <p className="mt-4 text-base leading-8 text-slate-600">
               {site.servicesPage.description}
             </p>
-            <p className="mt-4 text-base leading-8 text-slate-600">
-              {site.servicesPage.intro}
-            </p>
+            {site.servicesPage.intro.split("\n").map((paragraph) => (
+              <p key={paragraph} className="mt-4 text-base leading-8 text-slate-600">
+                {paragraph}
+              </p>
+            ))}
           </div>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
