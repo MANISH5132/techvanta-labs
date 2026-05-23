@@ -22,7 +22,7 @@ type Slide = {
 const slides: Slide[] = [
   {
     label: "BI",
-    heading: "Business Intelligence",
+    heading: "Smart Insights for Better Decisions",
     rightTitle: "Smart Insights for Better Decisions",
     description:
       "Interactive dashboards and analytics that turn data into actionable business insights.",
@@ -31,7 +31,7 @@ const slides: Slide[] = [
   },
   {
     label: "Cloud",
-    heading: "Cloud Solutions",
+    heading: "Scalable Cloud Infrastructure",
     rightTitle: "Scalable Cloud Infrastructure",
     description:
       "Secure and scalable cloud infrastructure designed for performance, flexibility, and growth.",
@@ -40,7 +40,7 @@ const slides: Slide[] = [
   },
   {
     label: "Cyber",
-    heading: "Cyber Security",
+    heading: "Secure & Protected Digital Operations",
     rightTitle: "Secure & Protected Digital Operations",
     description:
       "Advanced security solutions that protect systems, applications, and business-critical data.",
@@ -49,7 +49,7 @@ const slides: Slide[] = [
   },
   {
     label: "Analytics",
-    heading: "Business Analytics",
+    heading: "Data-Driven Business Growth",
     rightTitle: "Data-Driven Business Growth",
     description:
       "Data-driven analytics and reporting to improve decision-making and operational efficiency.",
@@ -58,7 +58,7 @@ const slides: Slide[] = [
   },
   {
     label: "Apps",
-    heading: "App Development",
+    heading: "Modern Apps for Connected Businesses",
     rightTitle: "Modern Apps for Connected Businesses",
     description:
       "Custom mobile and web applications built for seamless user experiences and scalability.",
