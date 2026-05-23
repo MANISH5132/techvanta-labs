@@ -23,45 +23,45 @@ const slides: Slide[] = [
   {
     label: "MyMeet",
     heading: "Video Meetings with Smart Attendance",
-    rightTitle: "MyMeet for Teams and Educators",
+    rightTitle: "Smart Video Meetings for Modern Teams",
     description:
-      "Host HD video meetings, stream live, and track attendance automatically in one platform.",
+      "Conduct seamless HD video meetings, live sessions, and virtual collaborations with integrated attendance tracking, secure connectivity, and a smooth experience designed for teams, educators, and businesses.",
     image: sliderImages.products.mymeet,
     imageAlt: "Online video meeting with participants and a shared screen",
   },
   {
     label: "TicketDesk24",
     heading: "AI-Powered Helpdesk & Ticketing",
-    rightTitle: "TicketDesk24 for Support Operations",
+    rightTitle: "Smart Helpdesk & Ticket Management",
     description:
-      "A modern helpdesk platform with SLAs, automation, and dashboards for faster resolution.",
+      "Streamline support operations with an intelligent ticketing platform featuring SLA management, automation, analytics, and centralized dashboards for faster response and efficient issue resolution.",
     image: sliderImages.products.ticketDesk24,
     imageAlt: "Support team using a helpdesk dashboard and customer messages",
   },
   {
     label: "FinEdge",
     heading: "Financial Services Lead Management",
-    rightTitle: "FinEdge for Lead Follow-Up and Oversight",
+    rightTitle: "Smart Financial Lead Management",
     description:
-      "FinEdge keeps lead intake, assignment, and follow-up in one place for faster response.",
+      "Manage lead acquisition, assignment, follow-ups, and customer engagement through a centralized platform designed to improve response efficiency, tracking visibility, and operational productivity.",
     image: sliderImages.products.finedge,
     imageAlt: "Financial team reviewing lead management data on a dashboard",
   },
   {
     label: "Jullix",
     heading: "Jewellery Inventory & Box Tracking",
-    rightTitle: "Jullix for Jewellery Operations",
+    rightTitle: "Smart Jewellery Inventory Management",
     description:
-      "Track jewellery boxes, racks, and movements with real-time visibility and reporting.",
+      "Manage jewellery inventory, box allocation, movement tracking, and stock visibility through a centralized system designed for operational accuracy and real-time monitoring.",
     image: sliderImages.products.jullix,
     imageAlt: "Jewellery inventory operations dashboard with box tracking",
   },
   {
     label: "Lekha ERP",
     heading: "GST Billing + Accounting, Unified",
-    rightTitle: "Lekha ERP for Billing and Inventory",
+    rightTitle: "Smart ERP for Billing & Accounting",
     description:
-      "A GST-ready ERP for billing, accounting, inventory, and compliance—built for real business workflows.",
+      "Streamline billing, accounting, inventory, and GST compliance through an integrated ERP platform built for efficient and scalable business operations.",
     image: sliderImages.products.lekhaErp,
     imageAlt: "Business team reviewing billing and inventory workflows on a dashboard",
   },
