@@ -159,7 +159,7 @@ function SectionCard({
             <SectionIcon kind={icon} />
           </div>
           <h3
-            className={`card-title min-w-0 flex-1 transition-colors duration-300 ${
+            className={`card-title min-w-0 flex-1 whitespace-nowrap transition-colors duration-300 ${
               inverse ? "text-white" : hasHoverImage ? "text-slate-950 group-hover:text-white" : "text-slate-950"
             }`}
           >
