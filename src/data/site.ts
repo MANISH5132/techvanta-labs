@@ -183,39 +183,76 @@ export const site = {
       "Our solutions are designed to streamline operations, strengthen brand presence, improve customer engagement, and support long-term business growth through scalable and future-ready technology.\nBeyond development, we focus on delivering business-oriented strategies that help organizations generate leads, increase visibility, and achieve measurable results through integrated digital experiences.",
     items: [
       {
-        icon: "Code",
-        title: "Custom Software Development",
+        icon: "Globe",
+        title: "Digital Solutions",
         description:
-          "Bespoke web and desktop solutions aligned to workflows, operations, and business goals.",
-        details: ["Built for startups and enterprises", "Supports process efficiency and scale"],
+          "Comprehensive technology services designed to improve efficiency, visibility, and long-term business growth.",
+        details: [
+          "End-to-end digital services",
+          "Business-oriented technology solutions",
+          "Scalable and future-ready approach",
+          "Cost-effective service delivery",
+        ],
+      },
+      {
+        icon: "Code",
+        title: "Custom Software",
+        description:
+          "Tailored web and desktop applications built around your operational and business requirements.",
+        details: [
+          "Custom ERP and CRM systems",
+          "Workflow automation solutions",
+          "Scalable business applications",
+          "Secure and reliable architecture",
+        ],
       },
       {
         icon: "Globe",
         title: "Website Development",
         description:
-          "Modern responsive websites that reflect your brand and create a strong digital presence.",
-        details: ["Usability-first structure", "Performance and visual polish"],
+          "Modern and responsive websites focused on usability, branding, and online business presence.",
+        details: [
+          "Responsive UI/UX design",
+          "SEO-friendly website structure",
+          "Fast and optimized performance",
+          "Brand-focused web experiences",
+        ],
       },
       {
         icon: "Mobile",
-        title: "Mobile App Development",
+        title: "Mobile Applications",
         description:
-          "Practical mobile applications for customer-facing experiences and internal tools.",
-        details: ["User experience focused", "Maintainable and scalable"],
+          "User-friendly mobile applications designed for accessibility, engagement, and business productivity.",
+        details: [
+          "Android and iOS applications",
+          "Business and utility apps",
+          "Seamless user experience",
+          "Long-term scalability and support",
+        ],
       },
       {
         icon: "Design",
-        title: "Creative & Branding Services",
+        title: "Creative Branding",
         description:
-          "Graphic design and outdoor branding that keep your identity consistent across touchpoints.",
-        details: ["Digital and offline brand support", "Promotional and physical branding"],
+          "Professional branding solutions that strengthen visual identity across digital and offline platforms.",
+        details: [
+          "Graphic and promotional design",
+          "Outdoor and print branding",
+          "Consistent brand identity",
+          "Creative marketing materials",
+        ],
       },
       {
         icon: "Growth",
         title: "Digital Marketing",
         description:
-          "Marketing support that helps expand reach, attract qualified leads, and improve sales.",
-        details: ["Social and e-commerce integrations", "Supports a unified growth strategy"],
+          "Strategic marketing services focused on lead generation, visibility, and customer engagement.",
+        details: [
+          "Social media marketing",
+          "E-commerce integrations",
+          "Performance-driven campaigns",
+          "Lead generation strategies",
+        ],
       },
     ],
   },
