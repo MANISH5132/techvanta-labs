@@ -79,13 +79,14 @@ export function ExpertisePreview() {
               </div>
 
               <div className="relative z-10">
-                <div className="mobile-card-icon inline-flex rounded-2xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15">
-                  <ExpertiseIcon kind={item.icon} />
+                <div className="flex items-center gap-3">
+                  <div className="mobile-card-icon inline-flex shrink-0 rounded-2xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-colors group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15">
+                    <ExpertiseIcon kind={item.icon} />
+                  </div>
+                  <h3 className="card-title min-w-0 flex-1 text-slate-950 transition-colors duration-300 group-hover:text-white">
+                    {item.title}
+                  </h3>
                 </div>
-
-                <h3 className="card-title mt-6 text-slate-950 transition-colors duration-300 group-hover:text-white">
-                  {item.title}
-                </h3>
                 <p className="mt-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-200">
                   {item.description}
                 </p>
