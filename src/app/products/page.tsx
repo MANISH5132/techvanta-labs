@@ -40,6 +40,7 @@ const productLogoByTitle: Record<string, string> = {
   TicketDesk24: "/products/ticketdesk24.png",
   FinEdge: "/products/finedge.png",
   Jullix: "/products/jullix.png",
+  "Lekha ERP": "/products/lekhalogo.png",
 };
 
 function ProductIcon({ kind }: { kind: string }) {
