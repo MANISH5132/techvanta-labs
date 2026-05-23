@@ -63,46 +63,46 @@ function getServiceHoverImage(title: string) {
 const commitmentItems = [
   {
     icon: "Support",
-    title: "Rapid Support",
+    title: "Rapid Response",
     description:
-      "Fast and reliable support to minimize downtime and maintain smooth operations.",
+      "Fast and dependable support to ensure smooth operations and minimal business disruption when it matters most.",
     details: [
-      "Quick response time",
-      "Remote issue resolution",
-      "Dedicated technical assistance",
+      "Fast response and triage",
+      "Reliable ongoing assistance",
+      "Minimized operational downtime",
     ],
   },
   {
     icon: "Briefcase",
-    title: "Business Focus",
+    title: "Business-Driven Solutions",
     description:
-      "Solutions designed around business goals, efficiency, and long-term growth.",
+      "Technology recommendations and solutions aligned with practical business goals, operational efficiency, and measurable outcomes.",
     details: [
-      "Goal-driven strategies",
-      "Scalable implementations",
-      "Practical technology solutions",
+      "Aligned with business goals",
+      "Operational efficiency focus",
+      "Measurable outcomes mindset",
     ],
   },
   {
     icon: "Message",
-    title: "Clear Communication",
+    title: "Transparent Communication",
     description:
-      "Transparent communication ensuring clarity throughout every project and support process.",
+      "Clear, professional, and jargon-free communication that keeps clients informed throughout every stage of engagement.",
     details: [
-      "Simple and clear updates",
+      "Clear project updates",
       "Transparent collaboration",
-      "Client-friendly communication",
+      "Jargon-free explanations",
     ],
   },
   {
     icon: "Shield",
-    title: "Client Commitment",
+    title: "Commitment to Excellence",
     description:
-      "Long-term partnerships focused on trust, reliability, and client success.",
+      "Dedicated to delivering reliable solutions, proactive support, and long-term partnerships focused on client success.",
     details: [
-      "Reliable ongoing support",
-      "Commitment to quality",
-      "Client-first approach",
+      "Reliable solutions delivery",
+      "Proactive support approach",
+      "Long-term client success",
     ],
   },
 ];
@@ -442,10 +442,10 @@ export default async function ServicesPage({
           <div className="max-w-3xl">
             <AccentPill label="Client Commitment & Support" />
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              What TechVanta Labs stands for
+              Your Success, Our Commitment
             </h2>
             <p className="mt-4 text-base leading-8 text-slate-600">
-              At TechVanta Labs, we are committed to delivering reliable technology, transparent communication, proactive support, and long-term partnerships that help businesses grow with confidence and operational excellence.
+              At TechVanta Labs, we believe in building long-term partnerships through reliable technology, transparent communication, responsive support, and business-focused digital solutions that create measurable impact and lasting value.
             </p>
           </div>
 

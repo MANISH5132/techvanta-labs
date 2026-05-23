@@ -341,23 +341,27 @@ export const site = {
     commitments: [
       {
         icon: "Support",
-        title: "Quick response",
-        description: "Emergency support within one hour when it matters most.",
+        title: "Rapid Response",
+        description:
+          "Fast and dependable support to ensure smooth operations and minimal business disruption when it matters most.",
       },
       {
         icon: "Briefcase",
-        title: "Business-oriented",
-        description: "Recommendations grounded in clear business benefits.",
+        title: "Business-Driven Solutions",
+        description:
+          "Technology recommendations and solutions aligned with practical business goals, operational efficiency, and measurable outcomes.",
       },
       {
         icon: "Message",
-        title: "Clear communication",
-        description: "Plain-English support, without the technical jargon.",
+        title: "Transparent Communication",
+        description:
+          "Clear, professional, and jargon-free communication that keeps clients informed throughout every stage of engagement.",
       },
       {
         icon: "Shield",
-        title: "Satisfaction guarantee",
-        description: "We aim for complete client satisfaction and no hassles.",
+        title: "Commitment to Excellence",
+        description:
+          "Dedicated to delivering reliable solutions, proactive support, and long-term partnerships focused on client success.",
       },
     ],
   },

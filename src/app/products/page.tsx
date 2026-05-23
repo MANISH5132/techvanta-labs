@@ -449,8 +449,11 @@ export default async function ProductsPage({
               Client Commitment
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-              What TechVanta Labs stands for
+              Your Success, Our Commitment
             </h2>
+            <p className="mt-4 text-base leading-8 text-slate-600">
+              At TechVanta Labs, we believe in building long-term partnerships through reliable technology, transparent communication, responsive support, and business-focused digital solutions that create measurable impact and lasting value.
+            </p>
           </div>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
