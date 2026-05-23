@@ -371,7 +371,7 @@ export const site = {
     description:
       "We bring deep domain expertise across modern digital technologies that help organizations innovate, optimize operations, and scale effectively.",
     intro:
-      "Our solutions are built to empower businesses with stronger insights, enhanced security, and future-ready digital capabilities.",
+      "We combine industry knowledge with modern technology expertise to deliver digital solutions that help businesses innovate, streamline operations, and achieve sustainable growth. Our approach focuses on building practical, scalable, and future-ready systems tailored to evolving business needs.\n\nFrom business intelligence and cloud computing to cybersecurity, analytics, and application development, we provide comprehensive technology capabilities designed to improve efficiency, strengthen decision-making, and enhance operational reliability across organizations of all sizes.\n\nOur solutions are engineered with a strong emphasis on performance, security, and scalability, enabling businesses to adapt confidently in a fast-changing digital landscape while maintaining long-term operational success and competitive advantage.",
     items: [
       {
         icon: "Chart",
