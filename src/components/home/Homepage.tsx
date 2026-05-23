@@ -1075,9 +1075,6 @@ export function Homepage() {
           </Reveal>
 
           <div className="relative mt-8">
-            <div className="absolute left-5 top-0 h-full w-px bg-gradient-to-b from-blue-200 via-blue-500 to-blue-200 md:hidden" />
-            <div className="absolute left-0 top-8 hidden h-px w-full bg-gradient-to-r from-blue-200 via-blue-500 to-blue-200 lg:block" />
-
             <div className="grid auto-rows-fr gap-4 lg:grid-cols-4">
               {steps.map((step, index) => (
                 <Reveal key={step.title} delay={index * 70}>
