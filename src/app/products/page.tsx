@@ -243,12 +243,14 @@ function SpotlightCard({
 
       <div className="relative z-10 flex h-full flex-col">
         <div className="flex-1">
-          <div className={getProductIconWrapperClassName(product.title)}>
-            <ProductCardIcon title={product.title} kind={product.icon} />
+          <div className="flex items-center gap-3">
+            <div className={getProductIconWrapperClassName(product.title)}>
+              <ProductCardIcon title={product.title} kind={product.icon} />
+            </div>
+            <h3 className="card-title min-w-0 flex-1 truncate text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+              {product.title}
+            </h3>
           </div>
-          <h3 className="card-title mt-4 line-clamp-1 text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
-            {product.title}
-          </h3>
           <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
             {product.description}
           </p>
@@ -370,10 +372,14 @@ export default async function ProductsPage({
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(0,0,0,0.08),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(0,0,0,0.20),transparent_55%)]" />
                   </div>
 
-                  <div className={`${getProductIconWrapperClassName(item.title)} relative z-10`}>
-                    <ProductCardIcon title={item.title} kind={item.icon} />
+                  <div className="relative z-10 flex items-center gap-3">
+                    <div className={getProductIconWrapperClassName(item.title)}>
+                      <ProductCardIcon title={item.title} kind={item.icon} />
+                    </div>
+                    <h3 className="card-title min-w-0 flex-1 truncate text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+                      {item.title}
+                    </h3>
                   </div>
-                  <h3 className="card-title relative mt-4 text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">{item.title}</h3>
                   <p className="relative mt-3 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{item.description}</p>
                   <p className="relative mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">{item.summary}</p>
                   {item.spotlight ? (
