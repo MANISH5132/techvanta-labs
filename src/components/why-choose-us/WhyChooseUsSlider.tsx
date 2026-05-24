@@ -21,7 +21,7 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    label: "Team",
+    label: "Expert Team",
     heading: "Experienced & Dedicated Team",
     rightTitle: "A Team That Stays Current",
     description:
@@ -30,7 +30,7 @@ const slides: Slide[] = [
     imageAlt: "Collaborative team discussing a project strategy in a modern workspace",
   },
   {
-    label: "Tailored",
+    label: "Tailored Solutions",
     heading: "Tailored Solutions",
     rightTitle: "Built Around Your Needs",
     description:
@@ -39,7 +39,7 @@ const slides: Slide[] = [
     imageAlt: "Developer planning a custom digital solution on a laptop",
   },
   {
-    label: "Scale",
+    label: "Reliable Delivery",
     heading: "Scalable & Reliable Delivery",
     rightTitle: "Delivery That Supports Growth",
     description:
@@ -48,7 +48,7 @@ const slides: Slide[] = [
     imageAlt: "Technology dashboard and infrastructure visuals in a modern office setting",
   },
   {
-    label: "Support",
+    label: "Dedicated Support",
     heading: "Client-Centric Support",
     rightTitle: "Support That Stays Close",
     description:
