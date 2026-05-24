@@ -203,11 +203,11 @@ export default function ContactPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
                 What You Can Expect
               </p>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+              <p className="mt-4 max-w-2xl text-[16px] leading-8 text-slate-600 sm:text-[16px]">
                 We deliver custom software, modern websites, mobile apps, and enterprise platforms
                 with transparent communication, dedicated support, and a client-first approach.
               </p>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+              <p className="mt-4 max-w-2xl text-[16px] leading-8 text-slate-600 sm:text-[16px]">
                 Based in {site.companyInfo.location}, we serve clients across India and help teams
                 streamline operations, strengthen their brand, and accelerate growth.
               </p>
