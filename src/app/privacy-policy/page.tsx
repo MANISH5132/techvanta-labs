@@ -30,7 +30,9 @@ function PolicySection({
         </div>
         <h2 className="card-title text-slate-950">{title}</h2>
       </div>
-      <div className="mt-4 space-y-4 text-sm leading-7 text-slate-600 sm:text-base">{children}</div>
+      <div className="mt-4 space-y-4 text-justify text-sm leading-7 text-slate-600 sm:text-base">
+        {children}
+      </div>
     </section>
   );
 }
@@ -226,7 +228,6 @@ export default function PrivacyPage() {
 
           <div className="mt-8 grid gap-6">
             <PolicySection icon={<ShieldIcon />} title="Overview">
-              <p className="font-semibold text-slate-950">Overview:</p>
               <p>
                 TechVanta Labs Pvt. Ltd. (“TechVanta Labs”, “Company”, “we”, “our”, or “us”) is
                 committed to protecting the privacy, confidentiality, and security of personal
