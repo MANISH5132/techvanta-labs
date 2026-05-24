@@ -23,7 +23,7 @@ const slides: Slide[] = [
   {
     label: "Expert Team",
     heading: "Experienced & Dedicated Team",
-    rightTitle: "A Team That Stays Current",
+    rightTitle: "Skilled Technology Experts",
     description:
       "Our team consists exclusively of experienced professionals who benefit from ongoing training to stay current with the latest technologies.",
     image: sliderImages.whyChooseUs.team,
@@ -32,7 +32,7 @@ const slides: Slide[] = [
   {
     label: "Tailored Solutions",
     heading: "Tailored Solutions",
-    rightTitle: "Built Around Your Needs",
+    rightTitle: "Business-Focused Solutions",
     description:
       "We don’t do one-size-fits-all; we take time to understand your business requirements, then build software tailored specifically to those needs.",
     image: sliderImages.whyChooseUs.tailored,
@@ -41,7 +41,7 @@ const slides: Slide[] = [
   {
     label: "Reliable Delivery",
     heading: "Scalable & Reliable Delivery",
-    rightTitle: "Delivery That Supports Growth",
+    rightTitle: "Scalable Project Delivery",
     description:
       "We craft solutions designed to support expansion while remaining reliable, scalable, and efficient.",
     image: sliderImages.whyChooseUs.scalable,
@@ -50,7 +50,7 @@ const slides: Slide[] = [
   {
     label: "Dedicated Support",
     heading: "Client-Centric Support",
-    rightTitle: "Support That Stays Close",
+    rightTitle: "Client-First Support",
     description:
       "We prioritize your satisfaction with timely support, clear communication in plain English or Hindi, and remote issue resolution.",
     image: sliderImages.whyChooseUs.support,
