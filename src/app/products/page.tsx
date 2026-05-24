@@ -19,15 +19,15 @@ function slugifyAnchor(value: string) {
 
 const productHoverImages: Record<string, string> = {
   MyMeet:
-    "/illustrations/products-hover-mymeet.svg",
+    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80",
   TicketDesk24:
-    "/illustrations/products-hover-ticketdesk24.svg",
+    "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=80",
   FinEdge:
-    "/illustrations/products-hover-finedge.svg",
+    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
   Jullix:
-    "/illustrations/products-hover-jullix.svg",
+    "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1400&q=80",
   "Lekha ERP":
-    "/illustrations/products-hover-lekha-erp.svg",
+    "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
 };
 
 function getProductHoverImage(title: string) {

@@ -11,17 +11,17 @@ import { buildPageMetadata } from "@/lib/seo";
 
 const expertiseHoverImages: Record<string, string> = {
   "Digital Expertise":
-    "/illustrations/expertise-hover-digital-expertise.svg",
+    "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
   "Business Intelligence":
-    "/illustrations/expertise-hover-business-intelligence.svg",
+    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
   "Cloud Computing":
-    "/illustrations/expertise-hover-cloud-computing.svg",
+    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
   "Cyber Security":
-    "/illustrations/expertise-hover-cyber-security.svg",
+    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
   "Business Analytics":
-    "/illustrations/expertise-hover-business-analytics.svg",
+    "https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&w=1400&q=80",
   "App Development":
-    "/illustrations/expertise-hover-app-development.svg",
+    "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=80",
 };
 
 function getExpertiseHoverImage(title: string) {

@@ -121,21 +121,21 @@ function AboutIcon({ kind, className = "" }: { kind: string; className?: string 
 export default function AboutPage() {
   const approachHoverImages: Record<string, string> = {
     Discover:
-      "/illustrations/about-gallery-01.svg",
+      "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=80",
     Plan:
-      "/illustrations/about-gallery-02.svg",
+      "https://images.unsplash.com/photo-1484417894907-623942c8ee29?auto=format&fit=crop&w=1400&q=80",
     Build:
-      "/illustrations/about-gallery-03.svg",
+      "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1400&q=80",
     Test:
-      "/illustrations/about-gallery-04.svg",
+      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=80",
     Deploy:
-      "/illustrations/about-gallery-05.svg",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
     Optimize:
-      "/illustrations/about-gallery-06.svg",
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
     Collaborate:
-      "/illustrations/about-gallery-07.svg",
+      "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1400&q=80",
     Evolve:
-      "/illustrations/about-gallery-08.svg",
+      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1400&q=80",
   };
 
   function getApproachHoverImage(title: string) {
@@ -203,23 +203,23 @@ export default function AboutPage() {
 
   const highlightsHoverImages: Record<string, string> = {
     "Purpose-Driven Engineering":
-      "/illustrations/about-highlight-purpose-driven-engineering.svg",
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80",
     "Client-Centric Approach":
-      "/illustrations/about-highlight-client-centric-approach.svg",
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80",
     "Transparent Collaboration":
-      "/illustrations/about-highlight-transparent-collaboration.svg",
+      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80",
     "Practical Innovation":
-      "/illustrations/about-highlight-practical-innovation.svg",
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
     "Security & Reliability":
-      "/illustrations/about-highlight-security-and-reliability.svg",
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
     "Quality Excellence":
-      "/illustrations/about-highlight-quality-excellence.svg",
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
     "Scalable Technology":
-      "/illustrations/about-highlight-scalable-technology.svg",
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
     "Future-Ready Vision":
-      "/illustrations/about-highlight-future-ready-vision.svg",
+      "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1400&q=80",
     "Collaborative Growth":
-      "/illustrations/about-highlight-collaborative-growth.svg",
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80",
   };
 
   function getHighlightHoverImage(title: string) {
