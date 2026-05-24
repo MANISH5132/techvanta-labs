@@ -290,7 +290,7 @@ export default function TermsPage() {
           </div>
 
           <div className="mt-8 grid gap-6">
-            <TermsSection icon={<ShieldIcon />} title="1. Agreement to Terms">
+            <TermsSection icon={<ShieldIcon />} title="Agreement to Terms">
               <p>
                 These Terms & Conditions (“Terms”, “Agreement”, or “Terms & Conditions”) govern your access
                 to and use of the website TechVanta Labs, including any associated platforms, applications,
@@ -308,7 +308,7 @@ export default function TermsPage() {
               </p>
             </TermsSection>
 
-            <TermsSection icon={<DocumentIcon />} title="2. Ownership & Intellectual Property Rights">
+            <TermsSection icon={<DocumentIcon />} title="Ownership & Intellectual Property Rights">
               <p>
                 All content available through the Service, including software, text, graphics, images,
                 video, trademarks, logos, and other materials, is the exclusive property of TechVanta Labs or
@@ -328,7 +328,7 @@ export default function TermsPage() {
               </p>
             </TermsSection>
 
-            <TermsSection icon={<UseIcon />} title="3. Permitted Use">
+            <TermsSection icon={<UseIcon />} title="Permitted Use">
               <p>You agree to use the Service solely for lawful and legitimate purposes.</p>
               <p>You must not:</p>
               <BulletList
@@ -345,7 +345,7 @@ export default function TermsPage() {
               </p>
             </TermsSection>
 
-            <TermsSection icon={<AdviceIcon />} title="4. No Offer, Solicitation, or Professional Advice">
+            <TermsSection icon={<AdviceIcon />} title="No Offer, Solicitation, or Professional Advice">
               <p>The information on this website is provided for general informational purposes only.</p>
               <p>Nothing displayed here constitutes:</p>
               <BulletList
@@ -360,7 +360,7 @@ export default function TermsPage() {
               </p>
             </TermsSection>
 
-            <TermsSection icon={<LockIcon />} title="5. Privacy & Data Protection">
+            <TermsSection icon={<LockIcon />} title="Privacy & Data Protection">
               <p>
                 Your use of the Service is also governed by our Privacy Policy, which outlines how we
                 collect, use, store, and protect your information.
@@ -368,7 +368,7 @@ export default function TermsPage() {
               <p>By using the website, you consent to the data practices described in our Privacy Policy.</p>
             </TermsSection>
 
-            <TermsSection icon={<WarningIcon />} title="6. Disclaimers">
+            <TermsSection icon={<WarningIcon />} title="Disclaimers">
               <p>
                 The Service and all associated content are provided {`"`}as is{`"`} and {`"`}as available{`"`} without
                 warranties of any kind, express or implied.
@@ -387,7 +387,7 @@ export default function TermsPage() {
               </p>
             </TermsSection>
 
-            <TermsSection icon={<ScaleIcon />} title="7. Limitation of Liability">
+            <TermsSection icon={<ScaleIcon />} title="Limitation of Liability">
               <p>To the fullest extent permitted by applicable law:</p>
               <BulletList
                 items={[
@@ -398,13 +398,13 @@ export default function TermsPage() {
               />
             </TermsSection>
 
-            <TermsSection icon={<UpdateIcon />} title="8. Changes, Corrections & Updates">
+            <TermsSection icon={<UpdateIcon />} title="Changes, Corrections & Updates">
               <p>TechVanta Labs may revise or update the Service, its content, or these Terms at any time without prior notice.</p>
               <p>We do not guarantee that the content is free from errors or omissions.</p>
               <p>Continued use of the Service after changes are posted constitutes acceptance of the updated Terms.</p>
             </TermsSection>
 
-            <TermsSection icon={<LinkIcon />} title="9. Third-Party Links & External Websites">
+            <TermsSection icon={<LinkIcon />} title="Third-Party Links & External Websites">
               <p>
                 The Service may contain links to third-party websites or services for your convenience.
               </p>
@@ -419,7 +419,7 @@ export default function TermsPage() {
               <p>Use of third-party sites is at your own risk.</p>
             </TermsSection>
 
-            <TermsSection icon={<StopIcon />} title="10. Termination of Access">
+            <TermsSection icon={<StopIcon />} title="Termination of Access">
               <p>
                 We may suspend or terminate your access to the Service at our sole discretion, without prior
                 notice, if we believe you have violated these Terms or engaged in unlawful activity.
@@ -427,7 +427,7 @@ export default function TermsPage() {
               <p>Upon termination, your right to use the Service will cease immediately.</p>
             </TermsSection>
 
-            <TermsSection icon={<GavelIcon />} title="11. Governing Law & Jurisdiction">
+            <TermsSection icon={<GavelIcon />} title="Governing Law & Jurisdiction">
               <p>
                 These Terms shall be governed by and interpreted in accordance with the laws of India,
                 without regard to its conflict-of-law rules.
@@ -435,7 +435,7 @@ export default function TermsPage() {
               <p>Any disputes shall be subject to the exclusive jurisdiction of the courts in Bhopal, Madhya Pradesh.</p>
             </TermsSection>
 
-            <TermsSection icon={<DocumentIcon />} title="12. Entire Agreement">
+            <TermsSection icon={<DocumentIcon />} title="Entire Agreement">
               <p>
                 These Terms, together with our Privacy Policy and any applicable agreements or service
                 contracts, constitute the entire agreement between you and TechVanta Labs regarding your use
@@ -443,7 +443,7 @@ export default function TermsPage() {
               </p>
             </TermsSection>
 
-            <TermsSection icon={<ShieldIcon />} title="13. Contact Information">
+            <TermsSection icon={<ShieldIcon />} title="Contact Information">
               <p>For questions regarding these Terms, please contact:</p>
               <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5 text-sm leading-7 text-slate-600">
                 <p className="font-semibold text-slate-950">{site.contactInfo.company}</p>
