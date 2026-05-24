@@ -364,7 +364,7 @@ export function ClientBriefForm() {
 	                Our team will review your inquiry and respond via{" "}
 	                <a
 	                  href={`mailto:${site.contactInfo.email}`}
-	                  className="font-medium text-blue-600 underline underline-offset-2 transition-colors hover:text-blue-700"
+	                  className="font-medium text-blue-600 transition-colors hover:text-blue-700"
 	                >
 	                  {site.contactInfo.email}
 	                </a>

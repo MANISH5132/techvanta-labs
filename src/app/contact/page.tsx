@@ -243,7 +243,7 @@ export default function ContactPage() {
 	                  kind="email"
 	                  label="Email"
 	                  value={site.contactInfo.email}
-	                  valueClassName="font-medium text-blue-600 underline underline-offset-2 transition-colors group-hover:text-blue-700"
+	                  valueClassName="font-medium text-blue-600 transition-colors group-hover:text-blue-700"
 	                  href={`mailto:${site.contactInfo.email}`}
 	                />
 	                <ContactMethodCard
