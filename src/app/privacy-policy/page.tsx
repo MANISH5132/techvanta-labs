@@ -472,12 +472,12 @@ export default function PrivacyPage() {
                 <p className="font-semibold text-slate-950">TechVanta Labs Pvt. Ltd.</p>
                 <p>
                   Email:{" "}
-                  <a
-                    className="font-medium text-blue-600 underline-offset-4 hover:underline"
-                    href="mailto:info@techvantalabs.com"
-                  >
-                    info@techvantalabs.com
-                  </a>
+	                  <a
+	                    className="font-medium text-blue-600 no-underline transition-colors hover:text-blue-700"
+	                    href="mailto:info@techvantalabs.com"
+	                  >
+	                    info@techvantalabs.com
+	                  </a>
                 </p>
                 <p>
                   Address: 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh, India.

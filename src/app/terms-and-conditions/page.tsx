@@ -496,12 +496,12 @@ export default function TermsPage() {
                 <p className="font-semibold text-slate-950">TechVanta Labs Pvt. Ltd.</p>
                 <p>
                   Email:{" "}
-                  <a
-                    href="mailto:info@techvantalabs.com"
-                    className="font-medium text-slate-950 underline underline-offset-4"
-                  >
-                    info@techvantalabs.com
-                  </a>
+	                  <a
+	                    href="mailto:info@techvantalabs.com"
+	                    className="font-medium text-blue-600 no-underline transition-colors hover:text-blue-700"
+	                  >
+	                    info@techvantalabs.com
+	                  </a>
                 </p>
                 <p>Address: 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh, India.</p>
               </div>
