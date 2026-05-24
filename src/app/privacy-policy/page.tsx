@@ -367,38 +367,40 @@ export default function PrivacyPage() {
 
             <PolicySection icon={<LockIcon />} title="Data Security">
               <p>
-                We implement industry-standard security measures to protect your information,
-                including:
+                TechVanta Labs implements commercially reasonable and industry-standard security
+                measures to protect personal information from unauthorized access, disclosure,
+                alteration, misuse, or destruction. Security practices may include:
               </p>
               <BulletList
                 items={[
-                  "Encryption of sensitive data during transmission",
-                  "Role-based access controls within our organization",
-                  "Regular system audits, security assessments, and monitoring",
-                  "Secure server infrastructure and compliance-oriented practices",
+                  "Encryption of sensitive information during transmission",
+                  "Secure server infrastructure and network protections",
+                  "Role-based access controls and authentication mechanisms",
+                  "Continuous monitoring, vulnerability assessments, and system audits",
+                  "Internal confidentiality obligations and employee data protection policies",
                 ]}
               />
               <p>
-                All employees handling personal information are required to maintain strict
-                confidentiality and follow internal data protection guidelines.
-              </p>
-              <p>
-                Despite our efforts, no digital system is completely secure. Users share information
-                at their own risk.
+                While we strive to maintain a high level of security, no electronic transmission or
+                storage system can be guaranteed to be completely secure. Users acknowledge that
+                they share information at their own discretion and risk.
               </p>
             </PolicySection>
 
             <PolicySection icon={<ClockIcon />} title="Data Retention">
-              <p>We retain personal data only for as long as necessary to:</p>
+              <p>We retain personal information only for as long as reasonably necessary to:</p>
               <BulletList
                 items={[
-                  "Fulfill the purposes outlined in this policy",
-                  "Meet legal, regulatory, or contractual obligations",
-                  "Maintain operational and security records",
+                  "Fulfill the purposes outlined in this Privacy Policy",
+                  "Comply with legal, contractual, tax, or regulatory obligations",
+                  "Resolve disputes and enforce agreements",
+                  "Maintain security, audit, and operational records",
                 ]}
               />
               <p>
-                Once data is no longer required, it is securely deleted or anonymized.
+                Upon completion of the applicable retention period, information may be securely
+                deleted, anonymized, or archived in accordance with applicable laws and internal
+                policies.
               </p>
             </PolicySection>
 
