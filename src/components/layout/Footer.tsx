@@ -278,7 +278,7 @@ export function Footer() {
                 {site.companyInfo.name}
               </p>
             </div>
-            <p className="mt-3 text-center text-sm leading-6 text-slate-600">
+            <p className="mt-3 text-justify text-sm leading-6 text-slate-600">
               Forging The Future of Intelligent Technology - TechVanta Labs delivers scalable
               digital solutions, combining innovation, technical expertise, and client-focused
               support to help businesses streamline operations, strengthen brand presence, and
@@ -331,7 +331,7 @@ export function Footer() {
                   {site.companyInfo.name}
                 </p>
               </div>
-              <p className="mt-4 mx-auto max-w-lg text-center text-pretty text-[14px] leading-7 text-slate-600 sm:text-[15px] sm:leading-7">
+              <p className="mt-4 mx-auto max-w-lg text-justify text-pretty text-[14px] leading-7 text-slate-600 sm:text-[15px] sm:leading-7">
                 Forging The Future of Intelligent Technology - TechVanta Labs delivers scalable
                 digital solutions, combining innovation, technical expertise, and client-focused
                 support to help businesses streamline operations, strengthen brand presence, and
@@ -391,7 +391,7 @@ export function Footer() {
                   {site.companyInfo.name}
                 </p>
               </div>
-              <p className="mt-6 mx-auto max-w-md text-center text-pretty text-[16px] leading-8 text-slate-600">
+              <p className="mt-6 mx-auto max-w-md text-justify text-pretty text-[16px] leading-8 text-slate-600">
                 Forging The Future of Intelligent Technology - TechVanta Labs delivers scalable
                 digital solutions, combining innovation, technical expertise, and client-focused
                 support to help businesses streamline operations, strengthen brand presence, and
