@@ -375,6 +375,17 @@ export const site = {
     highlights: [],
     items: [
       {
+        icon: "Digital",
+        title: "Digital Expertise",
+        description:
+          "Modern technology solutions designed to improve efficiency, innovation, and scalable business growth.",
+        details: [
+          "Industry-focused technology solutions",
+          "Scalable digital transformation",
+          "Future-ready business systems",
+        ],
+      },
+      {
         icon: "Chart",
         title: "Business Intelligence",
         description:

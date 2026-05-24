@@ -16,6 +16,8 @@ import { site } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 const expertiseHoverImages: Record<string, string> = {
+  "Digital Expertise":
+    "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1400&q=80",
   "Business Intelligence":
     "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
   "Cloud Computing":
@@ -36,6 +38,14 @@ function ExpertiseIcon({ kind }: { kind: string }) {
   const common = "h-6 w-6 transition-all duration-300";
 
   switch (kind) {
+    case "Digital":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <path d="M7 7h10v10H7V7Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M9 3v2M15 3v2M9 19v2M15 19v2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M3 9h2M3 15h2M19 9h2M19 15h2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
     case "Chart":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
