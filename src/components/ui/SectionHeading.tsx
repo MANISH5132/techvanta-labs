@@ -22,7 +22,7 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={[
-            "text-xs font-semibold uppercase tracking-[0.3em] text-blue-600",
+            "tv-eyebrow",
             eyebrowClassName,
           ]
             .filter(Boolean)
@@ -33,7 +33,7 @@ export function SectionHeading({
       ) : null}
       <h2
         className={[
-          "mt-2 text-3xl font-semibold leading-[1.04] tracking-[-0.04em] text-slate-950 text-balance sm:text-4xl lg:text-5xl",
+          "tv-hero-title mt-2",
           titleClassName,
         ]
           .filter(Boolean)
@@ -44,7 +44,7 @@ export function SectionHeading({
       {description ? (
         <p
           className={[
-            "mt-4 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8",
+            "tv-hero-body mt-4 max-w-3xl",
             descriptionClassName,
           ]
             .filter(Boolean)

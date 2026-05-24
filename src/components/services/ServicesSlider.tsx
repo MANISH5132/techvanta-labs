@@ -106,11 +106,11 @@ export function ServicesSlider({ initialSlide }: { initialSlide?: string }) {
         <div className={`${shell} relative`}>
           <Reveal>
             <div className="max-w-5xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-blue-700">
+              <div className="inline-flex items-center gap-2 tv-eyebrow text-blue-700">
                 <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
                 Services
               </div>
-              <h1 className="mt-6 hidden text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[0.95] tracking-tight text-slate-950 text-balance sm:block landscape:mt-4 landscape:text-[clamp(2rem,4.5vw,3.5rem)]">
+              <h1 className="mt-6 hidden tv-hero-title sm:block landscape:mt-4">
                 {slide.heading}
               </h1>
             </div>
@@ -200,13 +200,13 @@ export function ServicesSlider({ initialSlide }: { initialSlide?: string }) {
 
             <Reveal>
               <div className="flex flex-col justify-center">
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
+                <p className="tv-eyebrow">
                   {slide.label}
                 </p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 text-balance sm:text-4xl">
+                <h2 className="mt-4 tv-hero-title">
                   {slide.rightTitle}
                 </h2>
-                <p className="mt-4 text-base leading-7 text-justify text-slate-600">
+                <p className="mt-4 tv-hero-body text-justify">
                   {slide.description}
                 </p>
               </div>

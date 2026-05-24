@@ -115,20 +115,20 @@ export default function ExpertisePage() {
       <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-9 xl:py-12">
         <Container>
           <div className="max-w-4xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
+            <p className="tv-eyebrow">
               {site.expertisePage.eyebrow}
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+            <h2 className="mt-4 tv-hero-title">
               {site.expertisePage.title}
             </h2>
             {site.expertisePage.intro ? (
               site.expertisePage.intro.split("\n").map((paragraph) => (
-                <p key={paragraph} className="mt-4 text-justify text-base leading-8 text-slate-600">
+                <p key={paragraph} className="mt-4 tv-hero-body text-justify">
                   {paragraph}
                 </p>
               ))
             ) : site.expertisePage.description ? (
-              <p className="mt-4 text-base leading-8 text-slate-600">
+              <p className="mt-4 tv-hero-body">
                 {site.expertisePage.description}
               </p>
             ) : null}
