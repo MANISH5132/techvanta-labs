@@ -397,7 +397,7 @@ export default function PrivacyPage() {
                   "Maintain security, audit, and operational records",
                 ]}
               />
-              <p>
+              <p className="font-semibold text-slate-950">
                 Upon completion of the applicable retention period, information may be securely
                 deleted, anonymized, or archived in accordance with applicable laws and internal
                 policies.
