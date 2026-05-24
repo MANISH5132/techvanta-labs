@@ -292,16 +292,20 @@ export default function TermsPage() {
           <div className="mt-8 grid gap-6">
             <TermsSection icon={<ShieldIcon />} title="1. Agreement to Terms">
               <p>
-                These Terms & Conditions govern your access to and use of the website{" "}
-                <span className="font-medium text-slate-950">https://www.techvantalabs.com</span>{" "}
-                and any associated platforms, applications, products, or services operated by TechVanta Labs
-                ({`"`}we{`"`}, {`"`}our{`"`}, or {`"`}the Company{`"`}).
+                These Terms & Conditions (“Terms”, “Agreement”, or “Terms & Conditions”) govern your access
+                to and use of the website TechVanta Labs, including any associated platforms, applications,
+                software, products, content, or services operated by TechVanta Labs Pvt. Ltd. (“TechVanta
+                Labs”, “Company”, “we”, “our”, or “us”).
               </p>
               <p>
-                By accessing, browsing, or using this website or any of our services ({`"`}Service{`"`}),
-                you acknowledge that you have read, understood, and agree to be legally bound by these Terms.
+                By accessing, browsing, or using our website or Services, you acknowledge that you have
+                read, understood, and agreed to be legally bound by these Terms & Conditions and all
+                applicable laws and regulations.
               </p>
-              <p>If you do not agree, please discontinue use of the Service immediately.</p>
+              <p className="font-semibold text-slate-950">
+                If you do not agree with any part of these Terms, you must discontinue use of the Services
+                immediately.
+              </p>
             </TermsSection>
 
             <TermsSection icon={<DocumentIcon />} title="2. Ownership & Intellectual Property Rights">
