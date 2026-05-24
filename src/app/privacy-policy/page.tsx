@@ -447,6 +447,15 @@ export default function PrivacyPage() {
               </p>
             </PolicySection>
 
+            <PolicySection icon={<UpdateIcon />} title="Changes to This Privacy Policy">
+              <p>TechVanta Labs may update this Privacy Policy at any time.</p>
+              <p>Any changes will be posted on this page with the updated date.</p>
+              <p>
+                Continued use of the Service after changes indicates acceptance of the updated
+                policy.
+              </p>
+            </PolicySection>
+
             <PolicySection icon={<ContactIcon />} title="Contact Information">
               <p>For questions or concerns regarding this Privacy Policy, please contact:</p>
               <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5 text-sm leading-7 text-slate-600">
