@@ -346,7 +346,7 @@ export default function TermsPage() {
                   "Engage in activities that violate applicable laws, regulations, or third-party rights",
                 ]}
               />
-              <p>
+              <p className="font-semibold text-slate-950">
                 Violation of these Terms may result in suspension or termination of access and may expose
                 the user to civil or criminal liability.
               </p>
