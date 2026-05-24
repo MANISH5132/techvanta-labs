@@ -175,7 +175,7 @@ export default function PrivacyPage() {
             <SectionHeading
               title="Privacy Policy"
               description="This Privacy Policy outlines how TechVanta Labs collects, processes, stores, uses, and safeguards user information across our website, applications, and related digital services, ensuring transparency, security, and responsible data handling practices."
-              descriptionClassName="text-justify"
+              descriptionClassName="text-justify text-[16px] leading-7 sm:text-[16px] sm:leading-7"
             />
           </div>
 
