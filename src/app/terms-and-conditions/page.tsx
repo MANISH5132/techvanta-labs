@@ -310,38 +310,45 @@ export default function TermsPage() {
 
             <TermsSection icon={<DocumentIcon />} title="Ownership & Intellectual Property Rights">
               <p>
-                All content available through the Service, including software, text, graphics, images,
-                video, trademarks, logos, and other materials, is the exclusive property of TechVanta Labs or
-                its licensors and is protected under applicable copyright, trademark, and intellectual
-                property laws.
+                All content, materials, and intellectual property available through the Services, including
+                but not limited to software, source code, text, graphics, logos, trademarks, icons, images,
+                videos, designs, user interfaces, databases, and documentation, are the exclusive property
+                of TechVanta Labs or its respective licensors and are protected under applicable
+                intellectual property, copyright, trademark, and related laws.
               </p>
-              <p>You may not:</p>
+              <p>Users shall not, without prior written authorization from TechVanta Labs:</p>
               <BulletList
                 items={[
-                  "Copy, reproduce, modify, distribute, or display any content without prior written permission.",
-                  "Remove, obscure, or alter any copyright or proprietary notices.",
-                  "Use any Company trademarks without authorization.",
+                  "Copy, reproduce, republish, distribute, modify, transmit, display, or commercially exploit any content",
+                  "Reverse engineer, decompile, or attempt to derive source code from any Service component",
+                  "Remove, alter, or obscure copyright notices, trademarks, or proprietary markings",
+                  "Use Company branding, trademarks, or logos in any manner that may imply affiliation or endorsement",
                 ]}
               />
               <p className="font-semibold text-slate-950">
-                Any unauthorized use of the Service or its content is strictly prohibited.
+                Any unauthorized use of Company content, intellectual property, or Services is strictly
+                prohibited and may result in legal action under applicable laws.
               </p>
             </TermsSection>
 
             <TermsSection icon={<UseIcon />} title="Permitted Use">
-              <p>You agree to use the Service solely for lawful and legitimate purposes.</p>
-              <p>You must not:</p>
+              <p>
+                Users agree to access and use the Services solely for lawful purposes and in compliance with
+                these Terms & Conditions.
+              </p>
+              <p>Users must not:</p>
               <BulletList
                 items={[
-                  "Interfere with the Service’s security features or infrastructure",
-                  "Attempt to gain unauthorized access to Company systems",
-                  "Use automated tools (bots, crawlers, scripts) to access or extract data",
-                  "Upload or transmit harmful or malicious code",
+                  "Interfere with or disrupt the integrity, security, or performance of the Services",
+                  "Attempt unauthorized access to systems, servers, databases, or networks",
+                  "Use automated scripts, bots, crawlers, scrapers, or similar technologies without authorization",
+                  "Upload, distribute, or transmit viruses, malware, or harmful code",
+                  "Engage in activities that violate applicable laws, regulations, or third-party rights",
                 ]}
               />
               <p>
-                Violation of these obligations may result in immediate termination of access and potential
-                legal action.
+                Violation of these Terms may result in suspension or termination of access and may expose
+                the user to civil or criminal liability.
               </p>
             </TermsSection>
 
