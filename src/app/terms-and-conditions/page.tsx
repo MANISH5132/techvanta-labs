@@ -230,7 +230,7 @@ function InfoCard({
         </div>
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">{label}</p>
       </div>
-      <p className="card-title mt-2 text-slate-950">{value}</p>
+      <p className="mt-2 text-sm font-semibold text-slate-950">{value}</p>
     </div>
   );
 }
