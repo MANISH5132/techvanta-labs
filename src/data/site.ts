@@ -486,7 +486,7 @@ export const site = {
     website: "www.techvantalabs.com",
     email: "info@techvantalabs.com",
     phones: ["+91-8109697020"],
-    address: "118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.",
+    address: "118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh, India.",
   },
   legal: {
     terms: {
@@ -557,7 +557,7 @@ export const site = {
       contact: {
         company: "TechVanta Labs Pvt Ltd",
         email: "info@techvantalabs.com",
-        address: "118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.",
+        address: "118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh, India.",
       },
     },
     privacy: {
@@ -601,7 +601,7 @@ export const site = {
           title: "Updates & Contact",
           text: [
             "We may update the Privacy Policy from time to time and post the revised version on this page.",
-            "TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.",
+            "TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh, India.",
           ],
         },
       ],
@@ -609,7 +609,7 @@ export const site = {
       contact: {
         company: "TechVanta Labs Pvt Ltd",
         email: "info@techvantalabs.com",
-        address: "118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.",
+        address: "118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh, India.",
       },
     },
     cancellation: {
@@ -660,7 +660,7 @@ export const site = {
           title: "Contact Information",
           text: [
             "For cancellation or refund inquiries, contact info@techvantalabs.com.",
-            "TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.",
+            "TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh, India.",
           ],
         },
       ],
@@ -668,7 +668,7 @@ export const site = {
       contact: {
         company: "TechVanta Labs Pvt Ltd",
         email: "info@techvantalabs.com",
-        address: "118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.",
+        address: "118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh, India.",
       },
     },
   },
