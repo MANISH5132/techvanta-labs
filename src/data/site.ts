@@ -451,24 +451,24 @@ export const site = {
       "We develop custom software solutions tailored to the unique operational needs of small and growing businesses, helping them improve efficiency, streamline workflows, and support scalable growth.\n\nBeyond development, we provide reliable technical support and ongoing assistance to ensure smooth system performance, stability, and uninterrupted business operations.",
     items: [
       {
-        title: "Expert Team",
+        title: "Strategic Expertise",
         description:
-          "Our team combines practical experience with continuous learning, so every project is handled with current skills, clear ownership, and steady delivery.",
+          "Experienced professionals delivering practical, scalable, and future-ready technology solutions aligned with evolving business needs.",
       },
       {
-        title: "Tailored Solutions",
+        title: "Customized Execution",
         description:
-          "We build around your business requirements, shaping software that fits real workflows and stays realistic for budgets and timelines.",
+          "Solutions designed specifically around operational workflows, business objectives, and long-term organizational growth strategies.",
       },
       {
-        title: "Reliable Delivery",
+        title: "Proven Reliability",
         description:
-          "We design solutions that stay reliable as you grow, with delivery that remains efficient, stable, and easy to expand.",
+          "Structured project execution focused on quality, timely delivery, performance optimization, and scalable digital transformation.",
       },
       {
-        title: "Client Support",
+        title: "Collaborative Support",
         description:
-          "We stay close after launch with timely support, plain communication, and remote issue resolution whenever you need it.",
+          "Proactive communication and dependable assistance ensuring smooth coordination, faster resolutions, and long-term client relationships.",
       },
     ],
   },

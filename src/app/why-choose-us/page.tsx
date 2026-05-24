@@ -95,6 +95,28 @@ function WhyChooseUsMiniIcon({ kind }: { kind: "Reliable" | "Tailored" | "Suppor
   }
 }
 
+function getUniqueCardIconKind(title: string) {
+  const normalizedTitle = title.trim().toLowerCase();
+
+  if (normalizedTitle.includes("expert") || normalizedTitle.includes("expertise") || normalizedTitle.includes("team")) {
+    return "Team";
+  }
+
+  if (normalizedTitle.includes("custom") || normalizedTitle.includes("tailored") || normalizedTitle.includes("execution")) {
+    return "Tailored";
+  }
+
+  if (normalizedTitle.includes("reliab") || normalizedTitle.includes("scale")) {
+    return "Scale";
+  }
+
+  if (normalizedTitle.includes("support") || normalizedTitle.includes("collabor")) {
+    return "Support";
+  }
+
+  return "Support";
+}
+
 export default function WhyChooseUsPage() {
   const summaryCards = [
     {
@@ -174,7 +196,7 @@ export default function WhyChooseUsPage() {
                 className="group flex h-full min-h-[18rem] flex-col rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]"
               >
                 <div className="mobile-card-icon inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
-                  <WhyChooseUsIcon kind={item.title.includes("Team") ? "Team" : item.title.includes("Tailored") ? "Tailored" : item.title.includes("Scalable") ? "Scale" : "Support"} />
+                  <WhyChooseUsIcon kind={getUniqueCardIconKind(item.title)} />
                 </div>
                 <h3 className="card-title mt-4 min-h-[3rem] leading-6 text-slate-950">
                   {item.title}
