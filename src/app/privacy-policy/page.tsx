@@ -248,7 +248,7 @@ export default function PrivacyPage() {
                 interaction with our Services.
               </p>
 
-              <h3 className="text-base font-bold text-blue-600 sm:text-lg">
+              <h3 className="text-base font-medium text-blue-600 sm:text-lg">
                 Information Provided Directly by Users
               </h3>
               <p>We may collect information voluntarily provided by users, including but not limited to:</p>
@@ -261,7 +261,7 @@ export default function PrivacyPage() {
                 ]}
               />
 
-              <h3 className="text-base font-bold text-blue-600 sm:text-lg">
+              <h3 className="text-base font-medium text-blue-600 sm:text-lg">
                 Automatically Collected Information
               </h3>
               <p>
@@ -282,7 +282,7 @@ export default function PrivacyPage() {
                 trends, enhance user experience, and maintain service reliability and security.
               </p>
 
-              <h3 className="text-base font-bold text-blue-600 sm:text-lg">
+              <h3 className="text-base font-medium text-blue-600 sm:text-lg">
                 Cookies and Tracking Technologies
               </h3>
               <p>
