@@ -438,30 +438,42 @@ export default function PrivacyPage() {
               </p>
             </PolicySection>
 
-            <PolicySection icon={<UpdateIcon />} title="Changes to This Privacy Policy">
-              <p>TechVanta Labs may update this Privacy Policy at any time.</p>
-              <p>Any changes will be posted on this page with the updated date.</p>
+            <PolicySection icon={<ShieldIcon />} title="Children’s Privacy">
               <p>
-                Continued use of the Service after changes indicates acceptance of the updated
-                policy.
+                Our Services are not intentionally directed toward individuals below the age
+                required under applicable law without appropriate parental or guardian consent. We
+                do not knowingly collect personal information from minors in violation of
+                applicable regulations.
+              </p>
+              <p>
+                If we become aware that information has been collected inappropriately, we may take
+                reasonable steps to delete such information.
               </p>
             </PolicySection>
 
             <PolicySection icon={<UpdateIcon />} title="Changes to This Privacy Policy">
-              <p>TechVanta Labs may update this Privacy Policy at any time.</p>
-              <p>Any changes will be posted on this page with the updated date.</p>
               <p>
-                Continued use of the Service after changes indicates acceptance of the updated
-                policy.
+                TechVanta Labs reserves the right to modify, update, or revise this Privacy Policy
+                at any time to reflect operational, legal, technological, or regulatory changes.
+              </p>
+              <p>
+                Updated versions of the Privacy Policy will be published on this page along with
+                the revised “Last Updated” date. Continued use of the Services after such changes
+                constitutes acceptance of the updated policy.
               </p>
             </PolicySection>
 
             <PolicySection icon={<ContactIcon />} title="Contact Information">
-              <p>For questions or concerns regarding this Privacy Policy, please contact:</p>
+              <p>
+                For any questions, concerns, requests, or complaints related to this Privacy Policy
+                or data protection practices, please contact:
+              </p>
               <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5 text-sm leading-7 text-slate-600">
-                <p className="font-semibold text-slate-950">{site.contactInfo.company}</p>
-                <p>Email: {site.contactInfo.email}</p>
-                <p>Address: {site.contactInfo.address}</p>
+                <p className="font-semibold text-slate-950">TechVanta Labs Pvt. Ltd.</p>
+                <p>Email: info@techvantalabs.com</p>
+                <p>
+                  Address: 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh, India.
+                </p>
               </div>
             </PolicySection>
           </div>
