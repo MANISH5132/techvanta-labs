@@ -232,31 +232,32 @@ export default function ContactPage() {
             </div>
 
             <div className="grid gap-4">
-              <InfoPanel
-                eyebrow="Contact Snapshot"
-                title="Clear channels. Fast response. Human support."
-                description="Use the details below to reach the right person quickly. We keep the process simple so it is easy to start a conversation."
-              />
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <ContactMethodCard
-                  kind="email"
-                  label="Email"
-                  value={site.contactInfo.email}
-                  href={`mailto:${site.contactInfo.email}`}
-                />
-                <ContactMethodCard
-                  kind="phone"
-                  label="Phone"
-                  value={site.contactInfo.phones.join(" • ")}
-                  lines={site.contactInfo.phones}
-                  href={`tel:${site.contactInfo.phones[0].replace(/[^+\d]/g, "")}`}
-                />
-              </div>
-
-              <ContactMethodCard kind="address" label="Office" value={site.contactInfo.address} />
-            </div>
-          </div>
+	              <InfoPanel
+	                eyebrow="Contact Snapshot"
+	                title="Clear channels. Fast response. Human support."
+	                description="Use the details below to reach the right person quickly. We keep the process simple so it is easy to start a conversation."
+	              />
+	
+	              <div className="grid gap-4 sm:grid-cols-2">
+	                <ContactMethodCard
+	                  kind="email"
+	                  label="Email"
+	                  value={site.contactInfo.email}
+	                  valueClassName="font-medium text-blue-600 underline underline-offset-2 transition-colors group-hover:text-blue-700"
+	                  href={`mailto:${site.contactInfo.email}`}
+	                />
+	                <ContactMethodCard
+	                  kind="phone"
+	                  label="Phone"
+	                  value={site.contactInfo.phones.join(" • ")}
+	                  lines={site.contactInfo.phones}
+	                  href={`tel:${site.contactInfo.phones[0].replace(/[^+\d]/g, "")}`}
+	                />
+	              </div>
+	
+	              <ContactMethodCard kind="address" label="Office" value={site.contactInfo.address} />
+	            </div>
+	          </div>
 
           <ClientBriefForm />
 
