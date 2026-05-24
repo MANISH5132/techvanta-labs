@@ -25,7 +25,7 @@ const slides: Slide[] = [
     heading: "Experienced & Dedicated Team",
     rightTitle: "Skilled Technology Experts",
     description:
-      "Our team consists exclusively of experienced professionals who benefit from ongoing training to stay current with the latest technologies.",
+      "Experienced professionals delivering innovative, reliable, and modern technology solutions with industry best practices.",
     image: sliderImages.whyChooseUs.team,
     imageAlt: "Collaborative team discussing a project strategy in a modern workspace",
   },
@@ -34,7 +34,7 @@ const slides: Slide[] = [
     heading: "Tailored Solutions",
     rightTitle: "Business-Focused Solutions",
     description:
-      "We don’t do one-size-fits-all; we take time to understand your business requirements, then build software tailored specifically to those needs.",
+      "Custom-built digital solutions aligned with your business goals, operational needs, timelines, and scalability requirements.",
     image: sliderImages.whyChooseUs.tailored,
     imageAlt: "Developer planning a custom digital solution on a laptop",
   },
@@ -43,7 +43,7 @@ const slides: Slide[] = [
     heading: "Scalable & Reliable Delivery",
     rightTitle: "Scalable Project Delivery",
     description:
-      "We craft solutions designed to support expansion while remaining reliable, scalable, and efficient.",
+      "Efficient project execution focused on quality, scalability, timely delivery, and long-term operational performance.",
     image: sliderImages.whyChooseUs.scalable,
     imageAlt: "Technology dashboard and infrastructure visuals in a modern office setting",
   },
@@ -52,7 +52,7 @@ const slides: Slide[] = [
     heading: "Client-Centric Support",
     rightTitle: "Client-First Support",
     description:
-      "We prioritize your satisfaction with timely support, clear communication in plain English or Hindi, and remote issue resolution.",
+      "Responsive support, transparent communication, and client-focused assistance ensuring smooth collaboration and long-term partnerships.",
     image: sliderImages.whyChooseUs.support,
     imageAlt: "Support team collaborating to help a client with a digital solution",
   },
