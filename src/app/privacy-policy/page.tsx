@@ -218,7 +218,9 @@ export default function PrivacyPage() {
                 </div>
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">Consent</p>
               </div>
-              <p className="mt-2 text-sm font-semibold text-slate-950">Use of the Service implies consent</p>
+              <p className="mt-2 text-sm font-semibold text-slate-950">
+                We value and protect your privacy
+              </p>
             </div>
           </div>
 
