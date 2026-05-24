@@ -362,7 +362,12 @@ export function ClientBriefForm() {
               </button>
               <p className="text-sm leading-6 text-slate-500">
                 Our team will review your inquiry and respond via{" "}
-                {site.contactInfo.email}.
+                <a
+                  href={`mailto:${site.contactInfo.email}`}
+                  className="font-medium text-slate-600 underline underline-offset-2 transition-colors hover:text-blue-600"
+                >
+                  {site.contactInfo.email}
+                </a>
               </p>
             </div>
           </form>
