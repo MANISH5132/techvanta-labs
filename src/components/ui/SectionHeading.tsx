@@ -5,6 +5,8 @@ type SectionHeadingProps = {
   title: string;
   description?: ReactNode;
   descriptionClassName?: string;
+  titleClassName?: string;
+  eyebrowClassName?: string;
 };
 
 export function SectionHeading({
@@ -12,15 +14,31 @@ export function SectionHeading({
   title,
   description,
   descriptionClassName,
+  titleClassName,
+  eyebrowClassName,
 }: SectionHeadingProps) {
   return (
     <div className="reveal-enter max-w-4xl">
       {eyebrow ? (
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
+        <p
+          className={[
+            "text-xs font-semibold uppercase tracking-[0.3em] text-blue-600",
+            eyebrowClassName,
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        >
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="mt-2 text-3xl font-semibold leading-[1.04] tracking-[-0.04em] text-slate-950 text-balance sm:text-4xl lg:text-5xl">
+      <h2
+        className={[
+          "mt-2 text-3xl font-semibold leading-[1.04] tracking-[-0.04em] text-slate-950 text-balance sm:text-4xl lg:text-5xl",
+          titleClassName,
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         {title}
       </h2>
       {description ? (
