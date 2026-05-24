@@ -377,7 +377,9 @@ export default function TermsPage() {
                 Your use of the Services is also governed by our Privacy Policy, which explains how we
                 collect, process, store, use, and safeguard personal information.
               </p>
-              <p>By using the Services, you consent to the data handling practices outlined in our Privacy Policy.</p>
+              <p className="font-semibold text-slate-950">
+                By using the Services, you consent to the data handling practices outlined in our Privacy Policy.
+              </p>
             </TermsSection>
 
             <TermsSection icon={<WarningIcon />} title="Disclaimers">
