@@ -151,12 +151,14 @@ export default function WhyChooseUsPage() {
                     key={highlight.title}
                     className="group rounded-2xl bg-white p-4 shadow-sm ring-1 ring-blue-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]"
                   >
-                    <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-2.5 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
-                      <WhyChooseUsIcon kind={highlight.icon} />
+                    <div className="flex items-center gap-3">
+                      <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-2.5 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                        <WhyChooseUsIcon kind={highlight.icon} />
+                      </div>
+                      <p className="card-title min-w-0 text-blue-600 transition-colors duration-300 group-hover:text-blue-700">
+                        {highlight.title}
+                      </p>
                     </div>
-                    <p className="card-title mt-4 text-blue-600 transition-colors duration-300 group-hover:text-blue-700">
-                      {highlight.title}
-                    </p>
                     <p className="mt-2 text-sm leading-7 text-slate-600">
                       {highlight.description}
                     </p>
