@@ -195,7 +195,7 @@ export default function ContactPage() {
 	            eyebrow="Contact"
 	            title="Contact TechVanta Labs"
 	            description="We’re ready to help you with intelligent, scalable, and user-focused digital solutions."
-	            descriptionClassName="text-base leading-7 sm:text-base sm:leading-7"
+	            descriptionClassName="text-[16px] leading-7 sm:text-[16px] sm:leading-7"
 	          />
 
           <div className="mt-8 grid gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch">
