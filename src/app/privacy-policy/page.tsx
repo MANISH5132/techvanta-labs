@@ -307,25 +307,29 @@ export default function PrivacyPage() {
               </p>
             </PolicySection>
 
-            <PolicySection icon={<UpdateIcon />} title="3. How We Use Your Information">
-              <p>TechVanta Labs may use collected data for the following purposes:</p>
+            <PolicySection icon={<UpdateIcon />} title="How We Use Your Information">
+              <p>
+                The information collected may be used for legitimate business and operational
+                purposes, including but not limited to:
+              </p>
               <BulletList
                 items={[
-                  "To respond to inquiries, service requests, and support needs",
-                  "To improve website functionality, user experience, and system performance",
-                  "To personalize content and tailor communication",
-                  "For marketing, product updates, service announcements, and promotional material",
-                  "For statistical analysis, research, and business insights",
-                  "To enhance security, monitor usage, and prevent fraudulent activity",
+                  "Responding to inquiries, support requests, and service-related communications",
+                  "Providing, maintaining, and improving our Services",
+                  "Personalizing user experience and content delivery",
+                  "Sending product updates, newsletters, service announcements, and promotional communications",
+                  "Conducting analytics, market research, and business intelligence activities",
+                  "Monitoring system performance, preventing unauthorized access, and ensuring platform security",
+                  "Complying with applicable legal, contractual, and regulatory obligations",
                 ]}
               />
               <p className="font-semibold text-slate-950">
-                We do not sell, rent, or trade your personal information with third-party marketing
-                organizations.
+                TechVanta Labs does not sell, rent, lease, or trade personal information to
+                third-party marketing organizations.
               </p>
             </PolicySection>
 
-            <PolicySection icon={<MegaphoneIcon />} title="4. Communications and User Contact Rights">
+            <PolicySection icon={<MegaphoneIcon />} title="Communications and User Contact Rights">
               <p>TechVanta Labs may contact users for:</p>
               <BulletList
                 items={[
@@ -340,7 +344,7 @@ export default function PrivacyPage() {
               </p>
             </PolicySection>
 
-            <PolicySection icon={<ShareIcon />} title="5. Data Sharing and Disclosure">
+            <PolicySection icon={<ShareIcon />} title="Data Sharing and Disclosure">
               <p>We may share personal data only under the following circumstances:</p>
               <BulletList
                 items={[
@@ -356,7 +360,7 @@ export default function PrivacyPage() {
               </p>
             </PolicySection>
 
-            <PolicySection icon={<LockIcon />} title="6. Data Security">
+            <PolicySection icon={<LockIcon />} title="Data Security">
               <p>
                 We implement industry-standard security measures to protect your information,
                 including:
@@ -379,7 +383,7 @@ export default function PrivacyPage() {
               </p>
             </PolicySection>
 
-            <PolicySection icon={<ClockIcon />} title="7. Data Retention">
+            <PolicySection icon={<ClockIcon />} title="Data Retention">
               <p>We retain personal data only for as long as necessary to:</p>
               <BulletList
                 items={[
@@ -393,7 +397,7 @@ export default function PrivacyPage() {
               </p>
             </PolicySection>
 
-            <PolicySection icon={<LinkIcon />} title="8. Third-Party Websites and External Links">
+            <PolicySection icon={<LinkIcon />} title="Third-Party Websites and External Links">
               <p>
                 Our website may contain links to external platforms or partner websites.
               </p>
@@ -407,7 +411,7 @@ export default function PrivacyPage() {
               </p>
             </PolicySection>
 
-            <PolicySection icon={<UserRightsIcon />} title="9. User Rights and Choices">
+            <PolicySection icon={<UserRightsIcon />} title="User Rights and Choices">
               <p>Depending on applicable laws, users may have the right to:</p>
               <BulletList
                 items={[
@@ -423,7 +427,7 @@ export default function PrivacyPage() {
               </p>
             </PolicySection>
 
-            <PolicySection icon={<UpdateIcon />} title="10. Changes to This Privacy Policy">
+            <PolicySection icon={<UpdateIcon />} title="Changes to This Privacy Policy">
               <p>TechVanta Labs may update this Privacy Policy at any time.</p>
               <p>Any changes will be posted on this page with the updated date.</p>
               <p>
@@ -432,7 +436,7 @@ export default function PrivacyPage() {
               </p>
             </PolicySection>
 
-            <PolicySection icon={<ContactIcon />} title="11. Contact Information">
+            <PolicySection icon={<ContactIcon />} title="Contact Information">
               <p>For questions or concerns regarding this Privacy Policy, please contact:</p>
               <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5 text-sm leading-7 text-slate-600">
                 <p className="font-semibold text-slate-950">{site.contactInfo.company}</p>
