@@ -1,13 +1,7 @@
 import type { Metadata } from "next";
 
 import {
-  AppWindow,
-  BarChart3,
   CheckCircle2,
-  Cloud,
-  Cpu,
-  LineChart,
-  ShieldCheck,
 } from "lucide-react";
 
 import { ExpertiseSlider } from "@/components/expertise/ExpertiseSlider";
@@ -93,27 +87,6 @@ function ExpertiseIcon({ kind }: { kind: string }) {
           <path d="M9 16h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
       );
-    default:
-      return null;
-  }
-}
-
-function WhyTechVantaIcon({ kind }: { kind: string }) {
-  const common = "h-5 w-5";
-
-  switch (kind) {
-    case "Digital":
-      return <Cpu className={common} aria-hidden="true" />;
-    case "BusinessIntelligence":
-      return <BarChart3 className={common} aria-hidden="true" />;
-    case "Cloud":
-      return <Cloud className={common} aria-hidden="true" />;
-    case "Security":
-      return <ShieldCheck className={common} aria-hidden="true" />;
-    case "Analytics":
-      return <LineChart className={common} aria-hidden="true" />;
-    case "App":
-      return <AppWindow className={common} aria-hidden="true" />;
     default:
       return null;
   }
@@ -211,53 +184,6 @@ export default function ExpertisePage() {
                     </ul>
                   ) : null}
                   <div className="mt-6 h-px w-16 bg-gradient-to-r from-blue-600 to-transparent opacity-100 transition-opacity duration-300 group-hover:opacity-80" />
-                </div>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
-        <Container>
-          <div className="max-w-4xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
-              WHY TECHVANTA LABS
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-              What makes us stand out
-            </h2>
-            <p className="mt-4 text-base leading-8 text-slate-600">
-              Practical delivery, tailored thinking, and support that stays close to the work.
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {site.expertisePage.reasons.map((item) => (
-              <article
-                key={item.title}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-slate-200 bg-white/95 p-5 shadow-sm backdrop-blur-[2px] transition-all duration-300 hover:-translate-y-[5px] hover:border-blue-300 hover:shadow-[0_22px_55px_rgba(37,99,235,0.12)]"
-              >
-                <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <div className="absolute -inset-24 bg-[radial-gradient(circle_at_25%_20%,rgba(59,130,246,0.14),transparent_60%),radial-gradient(circle_at_75%_80%,rgba(99,102,241,0.12),transparent_60%)]" />
-                </div>
-
-                <div className="relative z-10 flex h-full flex-col">
-                  <div className="mobile-card-icon inline-flex w-fit rounded-2xl bg-blue-50 p-3 text-primary ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:ring-primary group-hover:shadow-[0_0_0_6px_rgba(37,99,235,0.12)]">
-                    <WhyTechVantaIcon kind={item.icon} />
-                  </div>
-
-                  <h3 className="card-title mt-4 text-slate-950">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
-
-                  <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600">
-                    {item.bullets.map((point) => (
-                      <li key={point} className="flex gap-3">
-                        <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                        <span className="flex-1">{point}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               </article>
             ))}
