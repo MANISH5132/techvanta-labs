@@ -276,11 +276,12 @@ export default function TermsPage() {
       <section className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
         <Container>
           <div className="max-w-4xl">
-            <SectionHeading
-              title="Terms & Conditions"
-              description="These Terms & Conditions define the rules, responsibilities, and legal obligations governing access to and use of TechVanta Labs’ website, digital platforms, products, applications, and related services."
-            />
-          </div>
+	            <SectionHeading
+	              title="Terms & Conditions"
+	              description="These Terms & Conditions define the rules, responsibilities, and legal obligations governing access to and use of TechVanta Labs’ website, digital platforms, products, applications, and related services."
+	              descriptionClassName="sm:text-base sm:leading-7"
+	            />
+	          </div>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <InfoCard icon={<DocumentIcon />} label="Document" value="TechVanta Labs Terms" />
