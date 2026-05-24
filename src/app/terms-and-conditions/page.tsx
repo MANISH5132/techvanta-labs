@@ -352,27 +352,32 @@ export default function TermsPage() {
               </p>
             </TermsSection>
 
-            <TermsSection icon={<AdviceIcon />} title="No Offer, Solicitation, or Professional Advice">
-              <p>The information on this website is provided for general informational purposes only.</p>
-              <p>Nothing displayed here constitutes:</p>
+            <TermsSection icon={<AdviceIcon />} title="No Professional Advice or Binding Offer">
+              <p>
+                The information available on this website is provided solely for general informational and
+                business reference purposes.
+              </p>
+              <p>Nothing contained on the website shall constitute:</p>
               <BulletList
                 items={[
-                  "A professional recommendation",
-                  "A contractual offer",
-                  "A solicitation to purchase any product or service",
+                  "Professional, legal, financial, or technical advice",
+                  "A legally binding offer or contractual commitment",
+                  "A solicitation or guarantee regarding products or services",
                 ]}
               />
-              <p className="font-semibold text-slate-950">
-                All service engagements require a formal proposal, contract, or Master Service Agreement (MSA).
+              <p>
+                Any formal engagement with TechVanta Labs shall be subject to mutually executed agreements,
+                proposals, Statements of Work (SOW), Master Service Agreements (MSA), or other contractual
+                documentation.
               </p>
             </TermsSection>
 
             <TermsSection icon={<LockIcon />} title="Privacy & Data Protection">
               <p>
-                Your use of the Service is also governed by our Privacy Policy, which outlines how we
-                collect, use, store, and protect your information.
+                Your use of the Services is also governed by our Privacy Policy, which explains how we
+                collect, process, store, use, and safeguard personal information.
               </p>
-              <p>By using the website, you consent to the data practices described in our Privacy Policy.</p>
+              <p>By using the Services, you consent to the data handling practices outlined in our Privacy Policy.</p>
             </TermsSection>
 
             <TermsSection icon={<WarningIcon />} title="Disclaimers">
