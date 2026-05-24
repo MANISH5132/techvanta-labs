@@ -450,7 +450,9 @@ export default function TermsPage() {
                   "Disclaims liability for any loss or damage arising from third-party interactions",
                 ]}
               />
-              <p>Users access external websites at their own discretion and risk.</p>
+              <p className="font-semibold text-slate-950">
+                Users access external websites at their own discretion and risk.
+              </p>
             </TermsSection>
 
             <TermsSection icon={<StopIcon />} title="Suspension & Termination">
