@@ -375,7 +375,7 @@ export default async function ServicesPage({
         <Container>
           <div className="max-w-3xl">
             <AccentPill label={site.servicesPage.eyebrow} />
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            <h2 className="mt-4 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
               {site.servicesPage.title}
             </h2>
             <p className="mt-4 text-base leading-8 text-justify text-slate-600">
