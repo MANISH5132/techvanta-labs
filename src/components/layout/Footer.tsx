@@ -279,7 +279,10 @@ export function Footer() {
               </p>
             </div>
             <p className="mt-3 text-center text-sm leading-6 text-slate-600">
-              {site.footer.tagline}
+              Forging The Future of Intelligent Technology - TechVanta Labs delivers scalable
+              digital solutions, combining innovation, technical expertise, and client-focused
+              support to help businesses streamline operations, strengthen brand presence, and
+              accelerate sustainable growth.
             </p>
 
             <div className="mt-5 flex flex-wrap justify-center gap-3">
@@ -329,7 +332,10 @@ export function Footer() {
                 </p>
               </div>
               <p className="mt-4 mx-auto max-w-lg text-center text-pretty text-[14px] leading-7 text-slate-600 sm:text-[15px] sm:leading-7">
-                {site.footer.tagline} From planning and building to designing, developing, and launching, we offer comprehensive services to meet your unique needs.
+                Forging The Future of Intelligent Technology - TechVanta Labs delivers scalable
+                digital solutions, combining innovation, technical expertise, and client-focused
+                support to help businesses streamline operations, strengthen brand presence, and
+                accelerate sustainable growth.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2.5">
@@ -386,9 +392,10 @@ export function Footer() {
                 </p>
               </div>
               <p className="mt-6 mx-auto max-w-md text-center text-pretty text-[16px] leading-8 text-slate-600">
-                {site.footer.tagline}
-                {" "}
-                From planning and building to designing, developing, and launching, we offer comprehensive services to meet your unique needs.
+                Forging The Future of Intelligent Technology - TechVanta Labs delivers scalable
+                digital solutions, combining innovation, technical expertise, and client-focused
+                support to help businesses streamline operations, strengthen brand presence, and
+                accelerate sustainable growth.
               </p>
 
               <div className="mt-10 h-px w-full max-w-[86%] bg-blue-200" />
