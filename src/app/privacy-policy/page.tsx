@@ -209,7 +209,7 @@ export default function PrivacyPage() {
                   Last Updated
                 </p>
               </div>
-              <p className="mt-2 text-sm font-semibold text-slate-950">27/11/2025</p>
+              <p className="mt-2 text-sm font-semibold text-slate-950">24/05/2026</p>
             </div>
             <div className="group rounded-[1.5rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]">
               <div className="flex items-center gap-2">
