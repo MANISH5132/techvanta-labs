@@ -485,7 +485,7 @@ export const site = {
     company: "TechVanta Labs Pvt Ltd",
     website: "www.techvantalabs.com",
     email: "info@techvantalabs.com",
-    phones: ["+91-7987891519", "+91-8109697020"],
+    phones: ["+91-8109697020"],
     address: "118, Sunder Nagar, Ashoka Garden, Bhopal, 462023, M.P.",
   },
   legal: {
