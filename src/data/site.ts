@@ -443,8 +443,8 @@ export const site = {
     ],
   },
   whyChooseUsPage: {
-    eyebrow: "Why Choose Us",
-    title: "Why TechVanta Labs",
+    eyebrow: "Why TechVanta Labs",
+    title: "What Makes Us Unique",
     description:
       "We understand that your software systems are critical to your business. Our solutions are crafted with your growth in mind, designed to support expansion while remaining reliable, scalable, and efficient.",
     intro:

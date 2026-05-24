@@ -85,7 +85,7 @@ export function WhyChooseUsSlider() {
             <div className="max-w-5xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-blue-700 shadow-sm backdrop-blur">
                 <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
-                Why Choose Us
+                Why TechVanta Labs
               </div>
               <h1 className="mt-6 hidden text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[0.95] tracking-tight text-slate-950 text-balance sm:block landscape:mt-4 landscape:text-[clamp(2rem,4.5vw,3.5rem)]">
                 {slide.heading}
