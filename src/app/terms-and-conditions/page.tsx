@@ -468,26 +468,42 @@ export default function TermsPage() {
 
             <TermsSection icon={<GavelIcon />} title="Governing Law & Jurisdiction">
               <p>
-                These Terms shall be governed by and interpreted in accordance with the laws of India,
-                without regard to its conflict-of-law rules.
+                These Terms & Conditions shall be governed by and interpreted in accordance with the laws of India,
+                without regard to conflict-of-law principles.
               </p>
-              <p>Any disputes shall be subject to the exclusive jurisdiction of the courts in Bhopal, Madhya Pradesh.</p>
+              <p>
+                Any disputes, claims, or legal proceedings arising out of or relating to these Terms or the Services
+                shall be subject to the exclusive jurisdiction of the competent courts located in Bhopal, Madhya
+                Pradesh, India.
+              </p>
             </TermsSection>
 
             <TermsSection icon={<DocumentIcon />} title="Entire Agreement">
               <p>
-                These Terms, together with our Privacy Policy and any applicable agreements or service
-                contracts, constitute the entire agreement between you and TechVanta Labs regarding your use
-                of the Service.
+                These Terms & Conditions, together with our Privacy Policy and any executed agreements, proposals,
+                Statements of Work, or service contracts, constitute the complete and entire agreement between the
+                user and TechVanta Labs concerning the use of the Services.
+              </p>
+              <p>
+                No waiver or modification of these Terms shall be considered valid unless made in writing by TechVanta
+                Labs.
               </p>
             </TermsSection>
 
             <TermsSection icon={<ShieldIcon />} title="Contact Information">
-              <p>For questions regarding these Terms, please contact:</p>
+              <p>For any questions, clarifications, legal notices, or concerns related to these Terms & Conditions, please contact:</p>
               <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5 text-sm leading-7 text-slate-600">
-                <p className="font-semibold text-slate-950">{site.contactInfo.company}</p>
-                <p>Email: {site.contactInfo.email}</p>
-                <p>Address: {site.contactInfo.address}</p>
+                <p className="font-semibold text-slate-950">TechVanta Labs Pvt. Ltd.</p>
+                <p>
+                  Email:{" "}
+                  <a
+                    href="mailto:info@techvantalabs.com"
+                    className="font-medium text-slate-950 underline underline-offset-4"
+                  >
+                    info@techvantalabs.com
+                  </a>
+                </p>
+                <p>Address: 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh, India.</p>
               </div>
             </TermsSection>
           </div>
