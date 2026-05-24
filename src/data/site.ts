@@ -446,7 +446,7 @@ export const site = {
     eyebrow: "Why TechVanta Labs",
     title: "What Makes Us Unique",
     description:
-      "We understand that your software systems are critical to your business. Our solutions are crafted with your growth in mind, designed to support expansion while remaining reliable, scalable, and efficient.",
+      "With extensive experience across diverse and complex projects, we understand the importance of reliable execution, strategic planning, and consistent delivery. Our approach focuses on achieving measurable results while maintaining quality and operational efficiency.\n\nWe are committed to delivering projects on time and within budget, ensuring transparency, reliability, and a seamless experience without unexpected challenges or compromises.",
     intro:
       "We develop custom online software for small and growing companies, tailoring solutions to specific business requirements. In addition to development, we offer ongoing technical support to ensure smooth operation.",
     items: [
