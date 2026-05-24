@@ -173,7 +173,6 @@ export default function PrivacyPage() {
         <Container>
           <div className="max-w-4xl">
             <SectionHeading
-              eyebrow="Privacy Policy"
               title="Privacy Policy"
               description="This policy explains how TechVanta Labs collects, uses, stores, discloses, and protects your information when you use our website or related services."
             />
