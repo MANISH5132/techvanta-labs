@@ -424,33 +424,44 @@ export default function TermsPage() {
               </p>
             </TermsSection>
 
-            <TermsSection icon={<UpdateIcon />} title="Changes, Corrections & Updates">
-              <p>TechVanta Labs may revise or update the Service, its content, or these Terms at any time without prior notice.</p>
-              <p>We do not guarantee that the content is free from errors or omissions.</p>
-              <p>Continued use of the Service after changes are posted constitutes acceptance of the updated Terms.</p>
+            <TermsSection icon={<UpdateIcon />} title="Modifications, Updates & Corrections">
+              <p>
+                TechVanta Labs reserves the right to modify, update, suspend, discontinue, or correct any aspect of
+                the Services or these Terms & Conditions at any time without prior notice.
+              </p>
+              <p>
+                We do not guarantee that website content will always remain free from inaccuracies, omissions, or
+                technical errors. Continued use of the Services after updates constitutes acceptance of the revised
+                Terms.
+              </p>
             </TermsSection>
 
-            <TermsSection icon={<LinkIcon />} title="Third-Party Links & External Websites">
+            <TermsSection icon={<LinkIcon />} title="Third-Party Links & External Services">
               <p>
-                The Service may contain links to third-party websites or services for your convenience.
+                The Services may contain links to third-party websites, tools, or platforms for informational or
+                operational convenience.
               </p>
               <p>TechVanta Labs:</p>
               <BulletList
                 items={[
-                  "Does not control or endorse these third-party platforms",
-                  "Is not responsible for the accuracy, content, or practices of external sites",
-                  "Shall not be liable for any damages or issues arising from third-party use",
+                  "Does not own, manage, or control third-party platforms",
+                  "Does not guarantee the accuracy or reliability of external content",
+                  "Shall not be responsible for third-party policies, security, or practices",
+                  "Disclaims liability for any loss or damage arising from third-party interactions",
                 ]}
               />
-              <p>Use of third-party sites is at your own risk.</p>
+              <p>Users access external websites at their own discretion and risk.</p>
             </TermsSection>
 
-            <TermsSection icon={<StopIcon />} title="Termination of Access">
+            <TermsSection icon={<StopIcon />} title="Suspension & Termination">
               <p>
-                We may suspend or terminate your access to the Service at our sole discretion, without prior
-                notice, if we believe you have violated these Terms or engaged in unlawful activity.
+                TechVanta Labs reserves the right to suspend, restrict, or terminate access to the Services, without
+                prior notice, if a user is found to have violated these Terms, engaged in unlawful conduct, or
+                compromised the integrity or security of the Services.
               </p>
-              <p>Upon termination, your right to use the Service will cease immediately.</p>
+              <p className="font-semibold text-slate-950">
+                Upon termination, all rights granted to the user under these Terms shall immediately cease.
+              </p>
             </TermsSection>
 
             <TermsSection icon={<GavelIcon />} title="Governing Law & Jurisdiction">
