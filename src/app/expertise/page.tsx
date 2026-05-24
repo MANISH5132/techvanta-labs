@@ -139,9 +139,11 @@ export default function ExpertisePage() {
               {site.expertisePage.title}
             </h2>
             {site.expertisePage.intro ? (
-              <p className="mt-4 whitespace-pre-line text-justify text-base leading-8 text-slate-600">
-                {site.expertisePage.intro}
-              </p>
+              site.expertisePage.intro.split("\n").map((paragraph) => (
+                <p key={paragraph} className="mt-4 text-justify text-base leading-8 text-slate-600">
+                  {paragraph}
+                </p>
+              ))
             ) : site.expertisePage.description ? (
               <p className="mt-4 text-base leading-8 text-slate-600">
                 {site.expertisePage.description}
