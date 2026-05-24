@@ -445,7 +445,7 @@ export default function PrivacyPage() {
                 do not knowingly collect personal information from minors in violation of
                 applicable regulations.
               </p>
-              <p>
+              <p className="font-semibold text-slate-950">
                 If we become aware that information has been collected inappropriately, we may take
                 reasonable steps to delete such information.
               </p>
