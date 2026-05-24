@@ -29,7 +29,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 function AccentPill({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center tv-eyebrow">
+    <span className="inline-flex items-center text-xs font-semibold uppercase tracking-[0.22em] text-blue-700">
       {label}
     </span>
   );
@@ -375,14 +375,14 @@ export default async function ServicesPage({
         <Container>
           <div className="max-w-3xl">
             <AccentPill label={site.servicesPage.eyebrow} />
-            <h2 className="mt-4 tv-hero-title">
+            <h2 className="mt-4 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
               {site.servicesPage.title}
             </h2>
-            <p className="mt-4 tv-hero-body text-justify">
+            <p className="mt-4 text-base leading-8 text-justify text-slate-600">
               {site.servicesPage.description}
             </p>
             {site.servicesPage.intro.split("\n").map((paragraph) => (
-              <p key={paragraph} className="mt-4 tv-hero-body text-justify">
+              <p key={paragraph} className="mt-4 text-base leading-8 text-justify text-slate-600">
                 {paragraph}
               </p>
             ))}
