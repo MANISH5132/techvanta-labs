@@ -286,7 +286,7 @@ export default function TermsPage() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <InfoCard icon={<DocumentIcon />} label="Document" value="TechVanta Labs Terms" />
             <InfoCard icon={<GlobeIcon />} label="Website" value={site.contactInfo.website} />
-            <InfoCard icon={<CalendarIcon />} label="Last Updated" value="27/11/2025" />
+            <InfoCard icon={<CalendarIcon />} label="Last Updated" value="24/05/2026" />
             <InfoCard icon={<ScaleIcon />} label="Jurisdiction" value="Bhopal, Madhya Pradesh, India" />
           </div>
 
