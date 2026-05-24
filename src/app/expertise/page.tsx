@@ -17,7 +17,7 @@ import { buildPageMetadata } from "@/lib/seo";
 
 const expertiseHoverImages: Record<string, string> = {
   "Digital Expertise":
-    "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1400&q=80",
+    "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
   "Business Intelligence":
     "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
   "Cloud Computing":
