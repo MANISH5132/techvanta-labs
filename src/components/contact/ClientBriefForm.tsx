@@ -361,7 +361,8 @@ export function ClientBriefForm() {
                 Reset
               </button>
               <p className="text-sm leading-6 text-slate-500">
-                We’ll review the details and reply at {site.contactInfo.email}
+                Our team will review your inquiry and respond via{" "}
+                {site.contactInfo.email}.
               </p>
             </div>
           </form>
