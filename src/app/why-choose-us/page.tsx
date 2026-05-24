@@ -155,11 +155,11 @@ export default function WhyChooseUsPage() {
                       <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-2.5 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
                         <WhyChooseUsIcon kind={highlight.icon} />
                       </div>
-                      <p className="card-title min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-blue-600 transition-colors duration-300 group-hover:text-blue-700">
+                      <p className="card-title min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-lg leading-6 text-blue-600 transition-colors duration-300 group-hover:text-blue-700">
                         {highlight.title}
                       </p>
                     </div>
-                    <p className="mt-2 text-justify text-sm leading-7 text-slate-600">
+                    <p className="mt-2 text-sm leading-7 text-slate-600">
                       {highlight.description}
                     </p>
                   </div>
