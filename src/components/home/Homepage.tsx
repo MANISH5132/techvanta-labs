@@ -792,7 +792,7 @@ export function Homepage() {
                 <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
                 Home
               </div>
-              <h1 className="mt-6 hidden text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[0.95] tracking-tight text-slate-950 text-balance sm:block landscape:mt-4 landscape:text-[clamp(2rem,4.5vw,3.5rem)]">
+              <h1 className="mt-6 hidden text-[clamp(2.125rem,5.1vw,3.825rem)] font-semibold leading-[0.95] tracking-tight text-slate-950 text-balance sm:block landscape:mt-4 landscape:text-[clamp(1.7rem,3.825vw,2.975rem)]">
                 {slide.heading}
               </h1>
             </div>
@@ -807,6 +807,7 @@ export function Homepage() {
             activeIndex={activeIndex}
             onSelect={setActiveIndex}
             priority
+            titleClassName="text-[15px] sm:text-[17px]"
           />
 
           <div className="mt-8 hidden grid items-center gap-10 xl:grid lg:grid-cols-[220px_minmax(0,1fr)_minmax(320px,380px)] landscape:mt-5 landscape:gap-6">

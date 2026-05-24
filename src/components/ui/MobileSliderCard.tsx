@@ -16,6 +16,7 @@ type MobileSliderCardProps = {
   priority?: boolean;
   clampDescription?: boolean;
   containerClassName?: string;
+  titleClassName?: string;
   descriptionClassName?: string;
 };
 
@@ -37,6 +38,7 @@ export function MobileSliderCard({
   priority = false,
   clampDescription = true,
   containerClassName = "items-start text-left",
+  titleClassName = "",
   descriptionClassName = "text-justify",
 }: MobileSliderCardProps) {
   return (
@@ -56,7 +58,7 @@ export function MobileSliderCard({
         <div className={`flex min-h-[108px] flex-col items-center justify-start px-2 py-4 ${containerClassName}`}>
           <h2
             style={twoLineClamp}
-            className="card-title w-full max-w-[15rem] leading-[1.22] text-slate-950 sm:max-w-[18rem]"
+            className={`card-title w-full max-w-[15rem] leading-[1.22] text-slate-950 sm:max-w-[18rem] ${titleClassName}`}
           >
             {title}
           </h2>
