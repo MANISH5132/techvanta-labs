@@ -33,7 +33,7 @@ export function SectionHeading({
       ) : null}
       <h2
         className={[
-          "mt-2 text-3xl font-semibold leading-[1.04] tracking-[-0.04em] text-slate-950 text-balance sm:text-4xl lg:text-5xl",
+          "mt-2 text-2xl font-semibold leading-[1.04] tracking-[-0.04em] text-slate-950 text-balance sm:text-3xl",
           titleClassName,
         ]
           .filter(Boolean)

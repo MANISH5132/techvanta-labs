@@ -118,7 +118,7 @@ export default function ExpertisePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
               {site.expertisePage.eyebrow}
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
               {site.expertisePage.title}
             </h2>
             {site.expertisePage.intro ? (

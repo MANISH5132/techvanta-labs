@@ -294,7 +294,7 @@ export default function AboutPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
                 About TechVanta Labs
               </p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 text-balance sm:text-4xl lg:text-[3.4rem] lg:leading-[1.02] xl:text-[3.65rem]">
+              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950 text-balance sm:text-3xl">
                 Innovative technology solutions powering smarter business operations
               </h2>
               <div className="mt-6 space-y-4 text-base leading-8 text-slate-600">
