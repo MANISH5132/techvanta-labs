@@ -6,7 +6,6 @@ import { ProductsSlider } from "@/components/products/ProductsSlider";
 import { SpotlightAutoCarousel } from "@/components/products/SpotlightAutoCarousel";
 import { Container } from "@/components/ui/Container";
 import { TargetFlash } from "@/components/ui/HashFlash";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -320,15 +319,19 @@ export default async function ProductsPage({
 
       <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-9 xl:py-12">
         <Container>
-	          <SectionHeading
-	            eyebrow={site.productsPage.eyebrow}
-	            title={site.productsPage.title}
-	            description={site.productsPage.description}
-	            eyebrowClassName="inline-flex items-center tracking-[0.22em] text-blue-700"
-	            titleClassName="mt-4 text-2xl tracking-tight sm:text-3xl lg:text-3xl"
-	            className="max-w-3xl"
-	            descriptionClassName="text-base leading-8 text-justify sm:text-base sm:leading-8"
-	          />
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blue-700">
+              {site.productsPage.eyebrow}
+            </p>
+            <h2 className="mt-4 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+              {site.productsPage.title}
+            </h2>
+            {site.productsPage.description.split("\n").filter(Boolean).map((paragraph) => (
+              <p key={paragraph} className="mt-4 text-base leading-8 text-justify text-slate-600">
+                {paragraph}
+              </p>
+            ))}
+          </div>
           {site.productsPage.intro ? (
             <p className="mt-5 max-w-4xl text-base leading-8 text-slate-600">
               {site.productsPage.intro}
