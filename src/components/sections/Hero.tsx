@@ -66,7 +66,7 @@ export function Hero() {
           <p className="text-sm font-semibold uppercase tracking-[0.28em] text-blue-600">
             Home
           </p>
-          <h1 className="mt-4 hidden text-[clamp(2.5rem,6vw,4.5rem)] font-semibold tracking-tight text-slate-950 text-balance sm:block landscape:mt-3 landscape:text-[clamp(2rem,4.5vw,3.5rem)]">
+          <h1 className="mt-4 hidden text-[clamp(2.125rem,5.1vw,3.825rem)] font-semibold tracking-tight text-slate-950 text-balance sm:block landscape:mt-3 landscape:text-[clamp(1.7rem,3.825vw,2.975rem)]">
             {activeSlide.heading}
           </h1>
           <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600 lg:text-lg">
@@ -82,6 +82,7 @@ export function Hero() {
           slides={slides}
           activeIndex={activeIndex}
           onSelect={setActiveIndex}
+          titleClassName="text-[15px] sm:text-[17px]"
           priority
         />
 
