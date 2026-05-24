@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import {
   AppWindow,
   BarChart3,
-  Check,
   CheckCircle2,
   Cloud,
   Cpu,
@@ -232,7 +231,7 @@ export default function ExpertisePage() {
                 </div>
 
                 <div className="relative z-10 flex h-full flex-col">
-                  <div className="mobile-card-icon inline-flex w-fit rounded-2xl bg-gradient-to-br from-blue-50 via-white to-white p-3 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:from-blue-600 group-hover:to-indigo-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                  <div className="mobile-card-icon inline-flex w-fit rounded-2xl bg-blue-50 p-3 text-primary ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:ring-primary group-hover:shadow-[0_0_0_6px_rgba(37,99,235,0.12)]">
                     <WhyTechVantaIcon kind={item.icon} />
                   </div>
 
@@ -242,12 +241,7 @@ export default function ExpertisePage() {
                   <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600">
                     {item.bullets.map((point) => (
                       <li key={point} className="flex gap-3">
-                        <span
-                          className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600"
-                          aria-hidden="true"
-                        >
-                          <Check className="h-3.5 w-3.5" />
-                        </span>
+                        <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
                         <span className="flex-1">{point}</span>
                       </li>
                     ))}
