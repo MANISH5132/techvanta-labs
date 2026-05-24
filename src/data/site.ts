@@ -432,28 +432,70 @@ export const site = {
     ],
     reasons: [
       {
-        icon: "Team",
-        title: "Experienced & Dedicated Team",
+        icon: "Digital",
+        title: "Digital Expertise",
         description:
-          "Our staff are seasoned professionals who regularly update their skills to stay current with the latest technologies.",
+          "Modern technology solutions designed to improve efficiency, innovation, and scalable business growth.",
+        bullets: [
+          "Industry-focused technology solutions",
+          "Scalable digital transformation",
+          "Future-ready business systems",
+        ],
       },
       {
-        icon: "Tailored",
-        title: "Tailored Solutions",
+        icon: "BusinessIntelligence",
+        title: "Business Intelligence",
         description:
-          "We don’t do one-size-fits-all; we build software tailored specifically to your needs while keeping budgets and timelines realistic.",
+          "Transform business data into actionable insights through intuitive analytics and reporting tools.",
+        bullets: [
+          "Interactive performance dashboards",
+          "Automated reporting systems",
+          "Trend and growth analysis",
+        ],
       },
       {
-        icon: "Scale",
-        title: "Scalable & Reliable Delivery",
+        icon: "Cloud",
+        title: "Cloud Computing",
         description:
-          "We’re equipped to deliver on time and within budget, regardless of the project’s scale.",
+          "Secure and scalable cloud solutions optimized for flexibility, reliability, and operational efficiency.",
+        bullets: [
+          "Cloud migration services",
+          "Scalable infrastructure management",
+          "Optimized cloud environments",
+        ],
       },
       {
-        icon: "Support",
-        title: "Client-Centric Support",
+        icon: "Security",
+        title: "Cyber Security",
         description:
-          "We prioritize timely support, clear communication in plain English or Hindi, and remote issue resolution when possible.",
+          "Comprehensive security solutions protecting systems, applications, and critical business information.",
+        bullets: [
+          "Threat prevention strategies",
+          "Risk and compliance management",
+          "Continuous security monitoring",
+        ],
+      },
+      {
+        icon: "Analytics",
+        title: "Business Analytics",
+        description:
+          "Advanced analytics solutions enabling smarter planning, forecasting, and strategic decision-making.",
+        bullets: [
+          "Predictive business analytics",
+          "Customer behavior insights",
+          "Operational performance analysis",
+        ],
+      },
+      {
+        icon: "App",
+        title: "App Development",
+        description:
+          "Custom web and mobile applications delivering seamless, scalable, and user-focused digital experiences.",
+        bullets: [
+          "Mobile and web applications",
+          "Scalable application architecture",
+          "User-centric digital experiences",
+        ],
       },
     ],
   },

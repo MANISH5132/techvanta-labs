@@ -8,7 +8,6 @@ import {
   Cpu,
   LineChart,
   ShieldCheck,
-  type LucideIcon,
 } from "lucide-react";
 
 import { ExpertiseSlider } from "@/components/expertise/ExpertiseSlider";
@@ -89,81 +88,26 @@ function ExpertiseIcon({ kind }: { kind: string }) {
   }
 }
 
-type WhyTechVantaCard = {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-  bullets: string[];
-};
+function WhyTechVantaIcon({ kind }: { kind: string }) {
+  const common = "h-5 w-5";
 
-const whyTechVantaCards: WhyTechVantaCard[] = [
-  {
-    icon: Cpu,
-    title: "Digital Expertise",
-    description:
-      "Modern technology solutions designed to improve efficiency, innovation, and scalable business growth.",
-    bullets: [
-      "Industry-focused technology solutions",
-      "Scalable digital transformation",
-      "Future-ready business systems",
-    ],
-  },
-  {
-    icon: BarChart3,
-    title: "Business Intelligence",
-    description:
-      "Transform business data into actionable insights through intuitive analytics and reporting tools.",
-    bullets: [
-      "Interactive performance dashboards",
-      "Automated reporting systems",
-      "Trend and growth analysis",
-    ],
-  },
-  {
-    icon: Cloud,
-    title: "Cloud Computing",
-    description:
-      "Secure and scalable cloud solutions optimized for flexibility, reliability, and operational efficiency.",
-    bullets: [
-      "Cloud migration services",
-      "Scalable infrastructure management",
-      "Optimized cloud environments",
-    ],
-  },
-  {
-    icon: ShieldCheck,
-    title: "Cyber Security",
-    description:
-      "Comprehensive security solutions protecting systems, applications, and critical business information.",
-    bullets: [
-      "Threat prevention strategies",
-      "Risk and compliance management",
-      "Continuous security monitoring",
-    ],
-  },
-  {
-    icon: LineChart,
-    title: "Business Analytics",
-    description:
-      "Advanced analytics solutions enabling smarter planning, forecasting, and strategic decision-making.",
-    bullets: [
-      "Predictive business analytics",
-      "Customer behavior insights",
-      "Operational performance analysis",
-    ],
-  },
-  {
-    icon: AppWindow,
-    title: "App Development",
-    description:
-      "Custom web and mobile applications delivering seamless, scalable, and user-focused digital experiences.",
-    bullets: [
-      "Mobile and web applications",
-      "Scalable application architecture",
-      "User-centric digital experiences",
-    ],
-  },
-];
+  switch (kind) {
+    case "Digital":
+      return <Cpu className={common} aria-hidden="true" />;
+    case "BusinessIntelligence":
+      return <BarChart3 className={common} aria-hidden="true" />;
+    case "Cloud":
+      return <Cloud className={common} aria-hidden="true" />;
+    case "Security":
+      return <ShieldCheck className={common} aria-hidden="true" />;
+    case "Analytics":
+      return <LineChart className={common} aria-hidden="true" />;
+    case "App":
+      return <AppWindow className={common} aria-hidden="true" />;
+    default:
+      return null;
+  }
+}
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Expertise | TechVanta Labs",
@@ -277,7 +221,7 @@ export default function ExpertisePage() {
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {whyTechVantaCards.map((item) => (
+            {site.expertisePage.reasons.map((item) => (
               <article
                 key={item.title}
                 className="group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-slate-200 bg-white/95 p-5 shadow-sm backdrop-blur-[2px] transition-all duration-300 hover:-translate-y-[5px] hover:border-blue-300 hover:shadow-[0_22px_55px_rgba(37,99,235,0.12)]"
@@ -288,7 +232,7 @@ export default function ExpertisePage() {
 
                 <div className="relative z-10 flex h-full flex-col">
                   <div className="mobile-card-icon inline-flex w-fit rounded-2xl bg-gradient-to-br from-blue-50 via-white to-white p-3 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:from-blue-600 group-hover:to-indigo-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
-                    <item.icon className="h-5 w-5" aria-hidden="true" />
+                    <WhyTechVantaIcon kind={item.icon} />
                   </div>
 
                   <h3 className="card-title mt-4 text-slate-950">{item.title}</h3>
