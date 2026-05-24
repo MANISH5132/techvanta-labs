@@ -116,8 +116,7 @@ const services: Service[] = [
     description: "Purpose-built platforms shaped around the way your team actually works.",
     icon: "Software",
     href: "/services?slide=Software#custom-software-development",
-    image:
-      "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80",
+    image: "/illustrations/home-services-custom-software.svg",
     imageAlt: "Developer writing custom software on a laptop in a modern workspace",
   },
   {
@@ -125,8 +124,7 @@ const services: Service[] = [
     description: "Responsive experiences that feel polished, fast, and easy to trust.",
     icon: "Web",
     href: "/services?slide=Web%20%26%20Mobile#website-development",
-    image:
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80",
+    image: "/illustrations/home-services-web-mobile.svg",
     imageAlt: "Business team working around a digital product interface",
   },
   {
@@ -134,8 +132,7 @@ const services: Service[] = [
     description: "Operational systems that keep data, workflows, and people aligned.",
     icon: "Platform",
     href: "/services?slide=Services#custom-software-development",
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
+    image: "/illustrations/home-services-platforms.svg",
     imageAlt: "Team planning enterprise workflows around a digital platform",
   },
   {
@@ -143,8 +140,7 @@ const services: Service[] = [
     description: "Clear dashboards and reporting layers for better day-to-day decisions.",
     icon: "Analytics",
     href: "/services#business-intelligence",
-    image:
-      "https://images.unsplash.com/photo-1497366412874-3415097a27e7?auto=format&fit=crop&w=1200&q=80",
+    image: "/illustrations/home-services-business-intelligence.svg",
     imageAlt: "Analytics dashboard on a large display",
   },
   {
@@ -152,8 +148,7 @@ const services: Service[] = [
     description: "Safer foundations, better performance, and cleaner scaling paths.",
     icon: "Security",
     href: "/services#cloud-computing",
-    image:
-      "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
+    image: "/illustrations/home-services-cloud-security.svg",
     imageAlt: "Cloud infrastructure and secure server hardware in a data center",
   },
 ];
@@ -183,9 +178,8 @@ const products: Product[] = [
     description: "Lead management flows designed for financial growth teams.",
     badge: "Finance",
     accent: "cyan",
-    image: "/products/finedge-dashboard.png",
-    imageAlt: "FinEdge dashboard screenshot",
-    fallbackImage: "/products/finedge.svg",
+    image: "/products/finedge.png",
+    imageAlt: "FinEdge product preview",
     hoverDetails: ["Lead intake", "Assignments", "Follow-ups", "Reporting"],
   },
   {
@@ -258,32 +252,28 @@ const aboutPoints: AboutPoint[] = [
     title: "Custom Software",
     description:
       "Tailored software solutions designed to streamline operations, improve productivity, and support scalable business growth.",
-    image:
-      "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=80",
+    image: "/illustrations/home-about-point-custom-software.svg",
     imageAlt: "Developer working on custom software code in a modern workspace",
   },
   {
     title: "Web & Mobile Apps",
     description:
       "Modern, responsive, and user-friendly web and mobile applications built for performance, accessibility, and seamless digital experiences.",
-    image:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80",
+    image: "/illustrations/home-about-point-web-mobile.svg",
     imageAlt: "Team collaborating on a web and mobile application design review",
   },
   {
     title: "Enterprise Platforms",
     description:
       "Robust ERP, CRM, and LMS platforms that simplify business management, automate workflows, and enhance operational efficiency.",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80",
+    image: "/illustrations/home-about-point-enterprise-platforms.svg",
     imageAlt: "Business dashboards and analytics on a laptop screen representing enterprise platforms",
   },
   {
     title: "Digital Transformation",
     description:
       "Future-ready technology solutions that strengthen digital presence, optimize processes, and accelerate business innovation and growth.",
-    image:
-      "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1600&q=80",
+    image: "/illustrations/home-about-point-digital-transformation.svg",
     imageAlt: "Modern workspace with devices representing digital transformation and innovation",
   },
 ];

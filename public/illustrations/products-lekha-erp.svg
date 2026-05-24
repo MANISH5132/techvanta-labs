@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="products-lekha-erp">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#eff6ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.15" r="0.8">
+      <stop offset="0" stop-color="#f97316" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="22" />
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+
+  <g filter="url(#soft)">
+    <ellipse cx="648" cy="967" rx="302" ry="383" transform="rotate(343 648 967)" fill="#f97316" opacity="0.130"/>
+    <ellipse cx="761" cy="634" rx="237" ry="417" transform="rotate(334 761 634)" fill="#ef4444" opacity="0.143"/>
+    <ellipse cx="454" cy="683" rx="362" ry="258" transform="rotate(279 454 683)" fill="#f97316" opacity="0.122"/>
+  </g>
+
+  <g opacity="0.7">
+    <path d="M 704 79 L 256 278" stroke="#0f172a" stroke-opacity="0.173" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 884 361 L 890 175" stroke="#0f172a" stroke-opacity="0.124" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 708 597 L 519 205" stroke="#0f172a" stroke-opacity="0.121" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 656 796 L 1259 893" stroke="#0f172a" stroke-opacity="0.174" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 867 545 L 876 601" stroke="#0f172a" stroke-opacity="0.104" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 1026 436 L 865 812" stroke="#0f172a" stroke-opacity="0.108" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 610 702 L 428 782" stroke="#0f172a" stroke-opacity="0.166" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <rect x="120" y="120" width="740" height="520" rx="52" fill="#ffffff" opacity="0.80"/>
+  <path d="M 180 260 H 820" stroke="#0f172a" stroke-opacity="0.12" stroke-width="3"/>
+  <path d="M 180 340 H 780" stroke="#0f172a" stroke-opacity="0.10" stroke-width="3"/>
+  <path d="M 180 420 H 720" stroke="#0f172a" stroke-opacity="0.10" stroke-width="3"/>
+  <path d="M 180 500 H 660" stroke="#0f172a" stroke-opacity="0.10" stroke-width="3"/>
+  <path d="M 180 580 H 740" stroke="#0f172a" stroke-opacity="0.08" stroke-width="3"/>
+
+  
+  <g transform="translate(1333 128)">
+    <circle cx="0" cy="0" r="73" fill="#ffffff" opacity="0.85"/>
+    <path d="M -26 6 L -10 -12 L 4 2 L 22 -22" fill="none" stroke="#0f172a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+    <circle cx="22" cy="-22" r="8" fill="#ef4444" opacity="0.9"/>
+  </g>
+</svg>

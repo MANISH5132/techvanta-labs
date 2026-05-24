@@ -45,15 +45,15 @@ function slugifyAnchor(value: string) {
 
 const serviceHoverImages: Record<string, string> = {
   "Custom Software Development":
-    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80",
+    "/illustrations/services-hover-custom-software-development.svg",
   "Website Development":
-    "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1400&q=80",
+    "/illustrations/services-hover-website-development.svg",
   "Mobile App Development":
-    "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=80",
+    "/illustrations/services-hover-mobile-app-development.svg",
   "Creative & Branding Services":
-    "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80",
+    "/illustrations/services-hover-creative-and-branding-services.svg",
   "Digital Marketing":
-    "https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&w=1400&q=80",
+    "/illustrations/services-hover-digital-marketing.svg",
 };
 
 function getServiceHoverImage(title: string) {

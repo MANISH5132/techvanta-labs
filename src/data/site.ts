@@ -35,7 +35,7 @@ export const site = {
           description:
             "We build scalable digital systems that help businesses operate smarter, faster, and more efficiently.",
           image:
-            "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+            "/illustrations/site-hero-strategy.svg",
           imageAlt: "Developer working on a clean software dashboard on a laptop",
         },
         {
@@ -46,7 +46,7 @@ export const site = {
           description:
             "From ERP and CRM to LMS and custom platforms, our solutions are designed around real operational needs.",
           image:
-            "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80",
+            "/illustrations/site-hero-engineering.svg",
           imageAlt: "Professional team collaborating in a modern office workspace",
         },
         {
@@ -57,7 +57,7 @@ export const site = {
           description:
             "We create responsive websites, mobile apps, and cloud-ready platforms with performance and usability at the core.",
           image:
-            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
+            "/illustrations/site-hero-innovation.svg",
           imageAlt: "Modern workspace with a large screen showing technical content",
         },
         {
@@ -68,7 +68,7 @@ export const site = {
           description:
             "Our expertise in business intelligence, analytics, and cybersecurity helps organizations make confident decisions.",
           image:
-            "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
+            "/illustrations/site-hero-intelligence.svg",
           imageAlt: "Analyst reviewing data on a screen in a secure technology environment",
         },
       ],
