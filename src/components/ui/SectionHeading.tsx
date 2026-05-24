@@ -7,6 +7,7 @@ type SectionHeadingProps = {
   descriptionClassName?: string;
   titleClassName?: string;
   eyebrowClassName?: string;
+  className?: string;
 };
 
 export function SectionHeading({
@@ -16,9 +17,10 @@ export function SectionHeading({
   descriptionClassName,
   titleClassName,
   eyebrowClassName,
+  className,
 }: SectionHeadingProps) {
   return (
-    <div className="reveal-enter max-w-4xl">
+    <div className={["reveal-enter max-w-4xl", className].filter(Boolean).join(" ")}>
       {eyebrow ? (
         <p
           className={[

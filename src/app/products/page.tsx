@@ -320,14 +320,15 @@ export default async function ProductsPage({
 
       <section className="bg-white pt-0 pb-6 sm:pt-6 sm:pb-8 lg:py-9 xl:py-12">
         <Container>
-          <SectionHeading
-            eyebrow={site.productsPage.eyebrow}
-            title={site.productsPage.title}
-            description={site.productsPage.description}
-            eyebrowClassName="inline-flex items-center tracking-[0.22em] text-blue-700"
-            titleClassName="mt-4 text-2xl tracking-tight sm:text-3xl lg:text-3xl"
-            descriptionClassName="mt-4 text-base leading-8 text-justify sm:text-base sm:leading-8"
-          />
+	          <SectionHeading
+	            eyebrow={site.productsPage.eyebrow}
+	            title={site.productsPage.title}
+	            description={site.productsPage.description}
+	            eyebrowClassName="inline-flex items-center tracking-[0.22em] text-blue-700"
+	            titleClassName="mt-4 text-2xl tracking-tight sm:text-3xl lg:text-3xl"
+	            className="max-w-3xl"
+	            descriptionClassName="text-base leading-8 text-justify sm:text-base sm:leading-8"
+	          />
           {site.productsPage.intro ? (
             <p className="mt-5 max-w-4xl text-base leading-8 text-slate-600">
               {site.productsPage.intro}
