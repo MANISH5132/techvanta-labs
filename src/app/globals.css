@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #2563eb;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;

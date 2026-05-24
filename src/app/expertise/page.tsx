@@ -4,6 +4,7 @@ import {
   AppWindow,
   BarChart3,
   Check,
+  CheckCircle2,
   Cloud,
   Cpu,
   LineChart,
@@ -163,7 +164,7 @@ export default function ExpertisePage() {
             {site.expertisePage.items.map((item) => (
               <article
                 key={item.title}
-                className="group relative w-full max-w-[24rem] overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_50px_rgba(37,99,235,0.10)] md:w-[calc(50%-0.625rem)] xl:w-[calc(33.333%-0.9rem)]"
+                className="group relative w-full max-w-[24rem] overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-primary hover:shadow-xl md:w-[calc(50%-0.625rem)] xl:w-[calc(33.333%-0.9rem)]"
               >
                 <div
                   className="hover-image-overlay pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-300"
@@ -175,7 +176,7 @@ export default function ExpertisePage() {
 
                 <div className="relative z-10">
                   <div className="flex items-center gap-3">
-                    <div className="mobile-card-icon inline-flex shrink-0 rounded-2xl bg-blue-50 p-3 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:border-white/15 group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/15 group-hover:backdrop-blur-sm">
+                    <div className="mobile-card-icon inline-flex shrink-0 rounded-2xl bg-blue-50 p-3 text-primary ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-primary group-hover:text-white">
                       <ExpertiseIcon kind={item.icon} />
                     </div>
                     <h3 className="card-title min-w-0 flex-1 text-slate-950 transition-colors duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
@@ -192,7 +193,7 @@ export default function ExpertisePage() {
                           key={detail}
                           className="flex gap-3 text-sm leading-6 text-slate-600 transition-colors duration-300 group-hover:text-slate-100 group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
                         >
-                          <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-colors duration-300 group-hover:bg-white" aria-hidden="true" />
+                          <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-primary transition-colors duration-300 group-hover:text-white" aria-hidden="true" />
                           <span>{detail}</span>
                         </li>
                       ))}
