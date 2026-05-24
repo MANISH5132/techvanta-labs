@@ -324,8 +324,8 @@ export default async function ProductsPage({
             eyebrow={site.productsPage.eyebrow}
             title={site.productsPage.title}
             description={site.productsPage.description}
-            eyebrowClassName="tracking-[0.22em] text-blue-700"
-            titleClassName="mt-4 text-2xl tracking-tight sm:text-3xl"
+            eyebrowClassName="inline-flex items-center tracking-[0.22em] text-blue-700"
+            titleClassName="mt-4 text-2xl tracking-tight sm:text-3xl lg:text-3xl"
             descriptionClassName="mt-4 text-base leading-8 text-justify sm:text-base sm:leading-8"
           />
           {site.productsPage.intro ? (
