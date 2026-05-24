@@ -248,7 +248,9 @@ export default function PrivacyPage() {
                 interaction with our Services.
               </p>
 
-              <h3 className="text-sm font-semibold text-blue-600">1.1 Information Provided Directly by Users</h3>
+              <h3 className="text-base font-bold text-blue-600 sm:text-lg">
+                Information Provided Directly by Users
+              </h3>
               <p>We may collect information voluntarily provided by users, including but not limited to:</p>
               <BulletList
                 items={[
@@ -259,7 +261,9 @@ export default function PrivacyPage() {
                 ]}
               />
 
-              <h3 className="text-sm font-semibold text-blue-600">1.2 Automatically Collected Information</h3>
+              <h3 className="text-base font-bold text-blue-600 sm:text-lg">
+                Automatically Collected Information
+              </h3>
               <p>
                 When users access our Services, certain technical and usage-related information may
                 be collected automatically, including:
@@ -278,7 +282,9 @@ export default function PrivacyPage() {
                 trends, enhance user experience, and maintain service reliability and security.
               </p>
 
-              <h3 className="text-sm font-semibold text-blue-600">1.3 Cookies and Tracking Technologies</h3>
+              <h3 className="text-base font-bold text-blue-600 sm:text-lg">
+                Cookies and Tracking Technologies
+              </h3>
               <p>
                 TechVanta Labs may use cookies, web beacons, analytics tools, and similar tracking
                 technologies to improve website performance and personalize user experience.
