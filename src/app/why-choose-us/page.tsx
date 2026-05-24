@@ -96,21 +96,26 @@ function WhyChooseUsMiniIcon({ kind }: { kind: "Reliable" | "Tailored" | "Suppor
 }
 
 export default function WhyChooseUsPage() {
-  const summaryCards = [
+  const whatWeDoHighlights = [
     {
-      kind: "Reliable" as const,
-      title: "Reliable",
-      description: "Designed to support expansion without losing stability.",
+      title: "Strategic Expertise",
+      description:
+        "Experienced professionals delivering practical, scalable, and future-ready technology solutions aligned with evolving business needs.",
     },
     {
-      kind: "Tailored" as const,
-      title: "Tailored",
-      description: "Built around specific business requirements.",
+      title: "Customized Execution",
+      description:
+        "Solutions designed specifically around operational workflows, business objectives, and long-term organizational growth strategies.",
     },
     {
-      kind: "Supported" as const,
-      title: "Supported",
-      description: "Ongoing technical support that keeps work moving.",
+      title: "Proven Reliability",
+      description:
+        "Structured project execution focused on quality, timely delivery, performance optimization, and scalable digital transformation.",
+    },
+    {
+      title: "Collaborative Support",
+      description:
+        "Proactive communication and dependable assistance ensuring smooth coordination, faster resolutions, and long-term client relationships.",
     },
   ];
 
@@ -136,31 +141,20 @@ export default function WhyChooseUsPage() {
                 {site.whyChooseUsPage.intro}
               </p>
 
-              <div className="mt-8 grid gap-4 sm:grid-cols-3">
-                {summaryCards.map((card) => (
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {whatWeDoHighlights.map((highlight) => (
                   <div
-                    key={card.title}
-                    className="group rounded-2xl bg-white p-4 shadow-sm ring-1 ring-blue-100 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]"
+                    key={highlight.title}
+                    className="group rounded-2xl bg-white p-4 shadow-sm ring-1 ring-blue-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]"
                   >
-                    <div className="mobile-card-icon inline-flex rounded-xl bg-blue-50 p-2.5 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
-                      <WhyChooseUsMiniIcon kind={card.kind} />
-                    </div>
-                    <p className="card-title mt-4 text-blue-600 transition-colors duration-300 group-hover:text-blue-700">
-                      {card.title}
+                    <p className="card-title text-blue-600 transition-colors duration-300 group-hover:text-blue-700">
+                      {highlight.title}
                     </p>
-                    <p className="mt-2 text-sm leading-6 text-slate-600">{card.description}</p>
+                    <p className="mt-2 text-sm leading-7 text-slate-600">
+                      {highlight.description}
+                    </p>
                   </div>
                 ))}
-              </div>
-
-              <div className="mt-6 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
-                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-blue-600">
-                  Support Focus
-                </p>
-                <p className="mt-2 text-sm leading-7 text-slate-600">
-                  We stay close to the work with ongoing technical support, clear communication,
-                  and practical delivery.
-                </p>
               </div>
             </div>
 
