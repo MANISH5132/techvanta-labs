@@ -384,32 +384,44 @@ export default function TermsPage() {
 
             <TermsSection icon={<WarningIcon />} title="Disclaimers">
               <p>
-                The Service and all associated content are provided {`"`}as is{`"`} and {`"`}as available{`"`} without
-                warranties of any kind, express or implied.
+                The Services and all associated content are provided on an “as is” and “as available” basis without
+                warranties or guarantees of any kind, whether express, implied, statutory, or otherwise.
               </p>
-              <p>TechVanta Labs does not guarantee that:</p>
+              <p>TechVanta Labs does not warrant that:</p>
               <BulletList
                 items={[
-                  "The Service will be uninterrupted, secure, or error-free",
-                  "The content will be accurate, complete, or up to date",
-                  "Any defects will be corrected",
+                  "The Services will operate uninterrupted, secure, or error-free",
+                  "Website content will always be accurate, reliable, complete, or current",
+                  "Defects, bugs, or vulnerabilities will be corrected immediately",
+                  "The Services will meet every user requirement or expectation",
                 ]}
               />
               <p>
-                To the maximum extent permitted by law, we disclaim all warranties, including implied
-                warranties of merchantability, fitness for a particular purpose, and non-infringement.
+                To the maximum extent permitted under applicable law, TechVanta Labs expressly disclaims all implied
+                warranties, including merchantability, fitness for a particular purpose, title, and non-infringement.
               </p>
             </TermsSection>
 
             <TermsSection icon={<ScaleIcon />} title="Limitation of Liability">
-              <p>To the fullest extent permitted by applicable law:</p>
+              <p>
+                To the fullest extent permitted by applicable law, TechVanta Labs, its directors, employees,
+                affiliates, partners, licensors, and service providers shall not be liable for any direct, indirect,
+                incidental, consequential, special, punitive, or exemplary damages arising from or related to the use
+                or inability to use the Services.
+              </p>
+              <p>This includes, without limitation:</p>
               <BulletList
                 items={[
-                  "TechVanta Labs shall not be liable for any direct, indirect, incidental, consequential, special, punitive, or exemplary damages arising from your use of the Service.",
-                  "Our total liability shall not exceed the amount you have paid to TechVanta Labs for using the Service (if any).",
-                  "This limitation applies whether claims arise in contract, tort, negligence, strict liability, or otherwise.",
+                  "Loss of profits, revenue, business, or goodwill",
+                  "Data loss, security breaches, or service interruptions",
+                  "Operational downtime or business disruption",
+                  "Unauthorized access or third-party misuse",
                 ]}
               />
+              <p>
+                In all circumstances, the total cumulative liability of TechVanta Labs shall not exceed the amount
+                paid by the user to the Company for the applicable Services, if any.
+              </p>
             </TermsSection>
 
             <TermsSection icon={<UpdateIcon />} title="Changes, Corrections & Updates">
