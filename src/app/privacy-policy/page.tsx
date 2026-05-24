@@ -406,31 +406,35 @@ export default function PrivacyPage() {
 
             <PolicySection icon={<LinkIcon />} title="Third-Party Websites and External Links">
               <p>
-                Our website may contain links to external platforms or partner websites.
+                Our Services may contain links to external websites, applications, or third-party
+                platforms for user convenience.
               </p>
               <p>
-                TechVanta Labs does not control, endorse, or take responsibility for the privacy
-                practices or content of third-party sites.
-              </p>
-              <p>
-                Users are encouraged to review the privacy policies of all external websites they
-                visit.
+                TechVanta Labs does not own, control, endorse, or assume responsibility for the
+                content, security, or privacy practices of third-party services. Users are
+                encouraged to review the privacy policies and terms of such external platforms
+                before providing any personal information.
               </p>
             </PolicySection>
 
             <PolicySection icon={<UserRightsIcon />} title="User Rights and Choices">
-              <p>Depending on applicable laws, users may have the right to:</p>
+              <p>
+                Subject to applicable laws and regulations, users may have certain rights regarding
+                their personal information, including the right to:
+              </p>
               <BulletList
                 items={[
-                  "Request access to their personal data",
-                  "Request correction or updates",
-                  "Request deletion, where legally permissible",
-                  "Withdraw consent for specific data uses",
-                  "Restrict or object to certain processing activities",
+                  "Request access to personal information held by us",
+                  "Request correction, modification, or update of inaccurate information",
+                  "Request deletion of personal information, where legally permissible",
+                  "Withdraw previously provided consent for specific processing activities",
+                  "Object to or restrict certain forms of data processing",
+                  "Request clarification regarding data usage practices",
                 ]}
               />
               <p>
-                To exercise these rights, contact us at {site.contactInfo.email}.
+                Requests related to privacy rights may be submitted using the contact details
+                provided below.
               </p>
             </PolicySection>
 
