@@ -329,34 +329,39 @@ export default function PrivacyPage() {
               </p>
             </PolicySection>
 
-            <PolicySection icon={<MegaphoneIcon />} title="Communications and User Contact Rights">
-              <p>TechVanta Labs may contact users for:</p>
+            <PolicySection icon={<MegaphoneIcon />} title="Communications and User Preferences">
+              <p>TechVanta Labs may communicate with users regarding:</p>
               <BulletList
                 items={[
-                  "Service-related updates",
-                  "Product announcements and new feature releases",
-                  "Important notifications regarding security or policy changes",
+                  "Service-related updates and operational notifications",
+                  "Product enhancements and feature announcements",
+                  "Security alerts and policy-related updates",
+                  "Marketing or promotional communications, where permitted by law",
                 ]}
               />
               <p>
-                Users may opt out of marketing emails at any time through the unsubscribe link
-                provided in our communications.
+                Users may opt out of receiving marketing communications at any time by using the
+                unsubscribe option included in such communications or by contacting us directly.
               </p>
             </PolicySection>
 
             <PolicySection icon={<ShareIcon />} title="Data Sharing and Disclosure">
-              <p>We may share personal data only under the following circumstances:</p>
+              <p>
+                TechVanta Labs may disclose or share information only under limited and lawful
+                circumstances, including:
+              </p>
               <BulletList
                 items={[
-                  "With trusted service providers who support hosting, analytics, or security activities",
-                  "When required by law, regulatory obligations, or legal proceedings",
-                  "To protect our rights, property, users, or public safety",
-                  "With user consent, when applicable",
+                  "With authorized service providers, vendors, or partners supporting hosting, analytics, security, or operational activities",
+                  "When required by applicable law, legal proceedings, court orders, or regulatory authorities",
+                  "To protect the rights, property, systems, users, or safety of TechVanta Labs or the public",
+                  "In connection with business restructuring, mergers, acquisitions, or asset transfers, subject to appropriate confidentiality obligations",
+                  "With user consent, where applicable",
                 ]}
               />
               <p className="font-semibold text-slate-950">
-                We do not share personally identifiable information with third parties for unrelated
-                commercial purposes.
+                We do not disclose personally identifiable information to third parties for
+                unrelated commercial or advertising purposes.
               </p>
             </PolicySection>
 
