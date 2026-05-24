@@ -191,11 +191,12 @@ export default function ContactPage() {
     <div className="bg-white text-slate-950">
       <section className="bg-white py-6 sm:py-8 lg:py-9 xl:py-12">
         <Container>
-          <SectionHeading
-            eyebrow="Contact"
-            title="Contact TechVanta Labs"
-            description="We’re ready to help you with intelligent, scalable, and user-focused digital solutions."
-          />
+	          <SectionHeading
+	            eyebrow="Contact"
+	            title="Contact TechVanta Labs"
+	            description="We’re ready to help you with intelligent, scalable, and user-focused digital solutions."
+	            descriptionClassName="text-base leading-7 sm:text-base sm:leading-7"
+	          />
 
           <div className="mt-8 grid gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch">
             <div className="flex h-full flex-col rounded-[2.25rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_58%,#ffffff_100%)] p-6 shadow-[0_18px_50px_rgba(37,99,235,0.08)] sm:p-8">
