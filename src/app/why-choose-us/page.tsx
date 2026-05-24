@@ -132,7 +132,7 @@ export default function WhyChooseUsPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
                 What We Do
               </p>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+              <p className="mt-4 max-w-2xl whitespace-pre-line text-justify !text-base leading-8 text-slate-600 sm:!text-base">
                 {site.whyChooseUsPage.intro}
               </p>
 

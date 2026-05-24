@@ -448,7 +448,7 @@ export const site = {
     description:
       "With extensive experience across diverse and complex projects, we understand the importance of reliable execution, strategic planning, and consistent delivery. Our approach focuses on achieving measurable results while maintaining quality and operational efficiency.\n\nWe are committed to delivering projects on time and within budget, ensuring transparency, reliability, and a seamless experience without unexpected challenges or compromises.",
     intro:
-      "We develop custom online software for small and growing companies, tailoring solutions to specific business requirements. In addition to development, we offer ongoing technical support to ensure smooth operation.",
+      "We develop custom software solutions tailored to the unique operational needs of small and growing businesses, helping them improve efficiency, streamline workflows, and support scalable growth.\n\nBeyond development, we provide reliable technical support and ongoing assistance to ensure smooth system performance, stability, and uninterrupted business operations.",
     items: [
       {
         title: "Expert Team",
