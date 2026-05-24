@@ -1,5 +1,16 @@
 import type { Metadata } from "next";
 
+import {
+  AppWindow,
+  BarChart3,
+  Check,
+  Cloud,
+  Cpu,
+  LineChart,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
+
 import { ExpertiseSlider } from "@/components/expertise/ExpertiseSlider";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/data/site";
@@ -78,49 +89,81 @@ function ExpertiseIcon({ kind }: { kind: string }) {
   }
 }
 
-function ReasonIcon({ kind }: { kind: string }) {
-  const common = "h-5 w-5 transition-all duration-300";
+type WhyTechVantaCard = {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  bullets: string[];
+};
 
-  switch (kind) {
-    case "Team":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
-          <circle cx="9" cy="8.5" r="3" stroke="currentColor" strokeWidth="1.8" />
-          <circle cx="16.5" cy="9.5" r="2.25" stroke="currentColor" strokeWidth="1.8" />
-          <path d="M4.5 19c.8-3.2 3-4.7 4.5-4.7s3.7 1.5 4.5 4.7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M13 19c.5-2 1.8-3 3.5-3s3 1 3.5 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
-      );
-    case "Tailored":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
-          <path d="M5 7h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M5 12h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M5 17h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <circle cx="9" cy="7" r="1.9" fill="white" stroke="currentColor" strokeWidth="1.8" />
-          <circle cx="15" cy="12" r="1.9" fill="white" stroke="currentColor" strokeWidth="1.8" />
-          <circle cx="11" cy="17" r="1.9" fill="white" stroke="currentColor" strokeWidth="1.8" />
-        </svg>
-      );
-    case "Scale":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
-          <path d="M5 17 17 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M8.5 5H17v8.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "Support":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
-          <path d="M12 3a8.5 8.5 0 0 0-8.5 8.5v3A2.5 2.5 0 0 0 6 17h1v-5H5.7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M12 3a8.5 8.5 0 0 1 8.5 8.5v3A2.5 2.5 0 0 1 18 17h-1v-5h1.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M10 19h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
-      );
-    default:
-      return null;
-  }
-}
+const whyTechVantaCards: WhyTechVantaCard[] = [
+  {
+    icon: Cpu,
+    title: "Digital Expertise",
+    description:
+      "Modern technology solutions designed to improve efficiency, innovation, and scalable business growth.",
+    bullets: [
+      "Industry-focused technology solutions",
+      "Scalable digital transformation",
+      "Future-ready business systems",
+    ],
+  },
+  {
+    icon: BarChart3,
+    title: "Business Intelligence",
+    description:
+      "Transform business data into actionable insights through intuitive analytics and reporting tools.",
+    bullets: [
+      "Interactive performance dashboards",
+      "Automated reporting systems",
+      "Trend and growth analysis",
+    ],
+  },
+  {
+    icon: Cloud,
+    title: "Cloud Computing",
+    description:
+      "Secure and scalable cloud solutions optimized for flexibility, reliability, and operational efficiency.",
+    bullets: [
+      "Cloud migration services",
+      "Scalable infrastructure management",
+      "Optimized cloud environments",
+    ],
+  },
+  {
+    icon: ShieldCheck,
+    title: "Cyber Security",
+    description:
+      "Comprehensive security solutions protecting systems, applications, and critical business information.",
+    bullets: [
+      "Threat prevention strategies",
+      "Risk and compliance management",
+      "Continuous security monitoring",
+    ],
+  },
+  {
+    icon: LineChart,
+    title: "Business Analytics",
+    description:
+      "Advanced analytics solutions enabling smarter planning, forecasting, and strategic decision-making.",
+    bullets: [
+      "Predictive business analytics",
+      "Customer behavior insights",
+      "Operational performance analysis",
+    ],
+  },
+  {
+    icon: AppWindow,
+    title: "App Development",
+    description:
+      "Custom web and mobile applications delivering seamless, scalable, and user-focused digital experiences.",
+    bullets: [
+      "Mobile and web applications",
+      "Scalable application architecture",
+      "User-centric digital experiences",
+    ],
+  },
+];
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Expertise | TechVanta Labs",
@@ -223,7 +266,7 @@ export default function ExpertisePage() {
         <Container>
           <div className="max-w-4xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600">
-              Why TechVanta Labs
+              WHY TECHVANTA LABS
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
               What makes us stand out
@@ -233,17 +276,38 @@ export default function ExpertisePage() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {site.expertisePage.reasons.map((item) => (
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {whyTechVantaCards.map((item) => (
               <article
                 key={item.title}
-                className="group rounded-[1.4rem] border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]"
+                className="group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-slate-200 bg-white/95 p-5 shadow-sm backdrop-blur-[2px] transition-all duration-300 hover:-translate-y-[5px] hover:border-blue-300 hover:shadow-[0_22px_55px_rgba(37,99,235,0.12)]"
               >
-                <div className="mobile-card-icon inline-flex rounded-2xl bg-white p-3 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
-                  <ReasonIcon kind={item.icon} />
+                <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <div className="absolute -inset-24 bg-[radial-gradient(circle_at_25%_20%,rgba(59,130,246,0.14),transparent_60%),radial-gradient(circle_at_75%_80%,rgba(99,102,241,0.12),transparent_60%)]" />
                 </div>
-                <h3 className="card-title mt-4 text-slate-950">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
+
+                <div className="relative z-10 flex h-full flex-col">
+                  <div className="mobile-card-icon inline-flex w-fit rounded-2xl bg-gradient-to-br from-blue-50 via-white to-white p-3 text-blue-700 ring-1 ring-inset ring-blue-100 transition-all duration-300 group-hover:from-blue-600 group-hover:to-indigo-600 group-hover:text-white group-hover:ring-blue-600 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.12)]">
+                    <item.icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+
+                  <h3 className="card-title mt-4 text-slate-950">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
+
+                  <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+                    {item.bullets.map((point) => (
+                      <li key={point} className="flex gap-3">
+                        <span
+                          className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-100 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600"
+                          aria-hidden="true"
+                        >
+                          <Check className="h-3.5 w-3.5" />
+                        </span>
+                        <span className="flex-1">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </article>
             ))}
           </div>
