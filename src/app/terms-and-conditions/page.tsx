@@ -277,9 +277,8 @@ export default function TermsPage() {
         <Container>
           <div className="max-w-4xl">
             <SectionHeading
-              eyebrow="Terms & Conditions"
               title="Terms & Conditions"
-              description="These Terms & Conditions govern how you access and use TechVanta Labs' website, platforms, products, and services."
+              description="These Terms & Conditions define the rules, responsibilities, and legal obligations governing access to and use of TechVanta Labs’ website, digital platforms, products, applications, and related services."
             />
           </div>
 
