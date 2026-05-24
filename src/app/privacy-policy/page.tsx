@@ -242,53 +242,63 @@ export default function PrivacyPage() {
               </p>
             </PolicySection>
 
-            <PolicySection icon={<GlobeIcon />} title="2. Information We Collect">
-              <p>We may collect information in the following categories.</p>
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
-                    Information provided directly by users
-                  </h3>
-                  <BulletList
-                    items={[
-                      "Name, email address, phone number, and organization details",
-                      "Information submitted through contact forms, registration forms, surveys, or service inquiries",
-                      "Any communication shared with us via email, chat, or other channels",
-                    ]}
-                  />
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
-                    Automatically collected information
-                  </h3>
-                  <BulletList
-                    items={[
-                      "IP address, browser type, device information, and operating system",
-                      "Pages visited, time spent, clicks, and referring URLs",
-                      "Search engines or keywords used to reach our website",
-                    ]}
-                  />
-                  <p className="mt-3">
-                    These details help us analyze usage trends and improve service performance.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
-                    Cookies and tracking technologies
-                  </h3>
-                  <p>
-                    We may store cookies and similar technologies to enhance user experience, track
-                    preferences, and personalize content.
-                  </p>
-                  <p>
-                    Users may disable cookies in their browser settings; however, some website
-                    features may not function smoothly.
-                  </p>
-                  <p className="font-semibold text-slate-950">
-                    Important: We do not use cookies to store sensitive personal information.
-                  </p>
-                </div>
-              </div>
+            <PolicySection icon={<GlobeIcon />} title="Information We Collect">
+              <p>
+                We may collect and process different categories of information depending on your
+                interaction with our Services.
+              </p>
+
+              <h3 className="text-sm font-semibold text-blue-600">1.1 Information Provided Directly by Users</h3>
+              <p>We may collect information voluntarily provided by users, including but not limited to:</p>
+              <BulletList
+                items={[
+                  "Full name, email address, phone number, organization name, and designation",
+                  "Information submitted through contact forms, inquiry forms, registration forms, surveys, or service requests",
+                  "Communication details shared through email, chat, support tickets, or other communication channels",
+                  "Any additional information voluntarily provided during interactions with the Company",
+                ]}
+              />
+
+              <h3 className="text-sm font-semibold text-blue-600">1.2 Automatically Collected Information</h3>
+              <p>
+                When users access our Services, certain technical and usage-related information may
+                be collected automatically, including:
+              </p>
+              <BulletList
+                items={[
+                  "IP address and approximate geographic location",
+                  "Browser type, operating system, and device information",
+                  "Pages visited, session duration, click activity, and navigation patterns",
+                  "Referring URLs, search engines, and search keywords used to access our website",
+                  "Log data and diagnostic information related to system performance and security",
+                ]}
+              />
+              <p>
+                This information is collected to improve website functionality, analyze usage
+                trends, enhance user experience, and maintain service reliability and security.
+              </p>
+
+              <h3 className="text-sm font-semibold text-blue-600">1.3 Cookies and Tracking Technologies</h3>
+              <p>
+                TechVanta Labs may use cookies, web beacons, analytics tools, and similar tracking
+                technologies to improve website performance and personalize user experience.
+              </p>
+              <p>These technologies may be used to:</p>
+              <BulletList
+                items={[
+                  "Remember user preferences and settings",
+                  "Analyze website traffic and visitor behavior",
+                  "Improve content relevance and service performance",
+                  "Support security and fraud prevention measures",
+                ]}
+              />
+              <p>
+                Users may disable cookies through their browser settings; however, certain features
+                or functionalities of the website may not operate properly as a result.
+              </p>
+              <p className="font-semibold text-slate-950">
+                Important: TechVanta Labs does not use cookies to store sensitive personal information.
+              </p>
             </PolicySection>
 
             <PolicySection icon={<UpdateIcon />} title="3. How We Use Your Information">
