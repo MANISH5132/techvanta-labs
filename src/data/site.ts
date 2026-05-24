@@ -443,7 +443,7 @@ export const site = {
     ],
   },
   whyChooseUsPage: {
-    eyebrow: "Why TechVanta Labs",
+    eyebrow: "Why Choose Us",
     title: "What Makes Us Unique",
     description:
       "With extensive experience across diverse and complex projects, we understand the importance of reliable execution, strategic planning, and consistent delivery. Our approach focuses on achieving measurable results while maintaining quality and operational efficiency.\n\nWe are committed to delivering projects on time and within budget, ensuring transparency, reliability, and a seamless experience without unexpected challenges or compromises.",
