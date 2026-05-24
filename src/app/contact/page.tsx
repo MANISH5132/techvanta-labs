@@ -140,8 +140,8 @@ function ContactMethodCard({
     </>
   );
 
-  const className =
-    "group flex h-full items-center gap-4 rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]";
+	  const className =
+	    "group flex h-full items-center gap-4 rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm no-underline transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]";
 
   if (!href) {
     return <div className={className}>{inner}</div>;
