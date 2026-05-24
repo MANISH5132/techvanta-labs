@@ -279,7 +279,7 @@ export default function TermsPage() {
 	            <SectionHeading
 	              title="Terms & Conditions"
 	              description="These Terms & Conditions define the rules, responsibilities, and legal obligations governing access to and use of TechVanta Labs’ website, digital platforms, products, applications, and related services."
-	              descriptionClassName="sm:text-base sm:leading-7"
+	              descriptionClassName="text-[16px] leading-7 sm:text-[16px] sm:leading-7"
 	            />
 	          </div>
 
