@@ -124,7 +124,7 @@ export default function WhyChooseUsPage() {
             eyebrow={site.whyChooseUsPage.eyebrow}
             title={site.whyChooseUsPage.title}
             description={site.whyChooseUsPage.description}
-            descriptionClassName="whitespace-pre-line !text-base !leading-7 sm:!text-base sm:!leading-7"
+            descriptionClassName="whitespace-pre-line text-justify !text-base !leading-7 sm:!text-base sm:!leading-7"
           />
 
           <div className="mt-8 grid gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch">
