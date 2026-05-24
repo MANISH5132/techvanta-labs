@@ -225,17 +225,20 @@ export default function PrivacyPage() {
           </div>
 
           <div className="mt-8 grid gap-6">
-            <PolicySection icon={<ShieldIcon />} title="1. Overview">
+            <PolicySection icon={<ShieldIcon />} title="Overview">
+              <p className="font-semibold text-slate-950">Overview:</p>
               <p>
-                TechVanta Labs ({`"`}we{`"`}, {`"`}our{`"`}, or {`"`}the Company{`"`}) is committed to
-                protecting the privacy and security of your personal information.
+                TechVanta Labs Pvt. Ltd. (“TechVanta Labs”, “Company”, “we”, “our”, or “us”) is
+                committed to protecting the privacy, confidentiality, and security of personal
+                information entrusted to us. This Privacy Policy outlines how we collect, use,
+                process, store, disclose, and safeguard information obtained through our website,
+                products, applications, and associated services available through TechVanta Labs
+                (collectively referred to as the “Services”).
               </p>
               <p>
-                This Privacy Policy explains how we collect, use, store, disclose, and safeguard
-                information when you visit or interact with our website and associated services
-                ({`"`}Service{`"`}).
+                By accessing or using our Services, you acknowledge that you have read, understood,
+                and agreed to the practices described in this Privacy Policy.
               </p>
-              <p>By using the Service, you consent to the data practices described in this policy.</p>
             </PolicySection>
 
             <PolicySection icon={<GlobeIcon />} title="2. Information We Collect">
