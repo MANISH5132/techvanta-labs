@@ -1000,7 +1000,7 @@ export function Homepage() {
                   <span
                     key={product.title}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
-                      index === activeMobileProductIndex ? "w-10 bg-slate-950" : "w-6 bg-slate-200"
+                      index === activeMobileProductIndex ? "w-10 bg-blue-600" : "w-6 bg-blue-100"
                     }`}
                   />
                 ))}
