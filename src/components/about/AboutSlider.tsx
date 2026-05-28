@@ -122,7 +122,7 @@ export function AboutSlider() {
             activeIndex={activeIndex}
             onSelect={setActiveIndex}
             clampDescription={false}
-            containerClassName="items-start text-left"
+            containerClassName="items-center text-center"
             titleClassName="text-[15px] sm:text-[17px]"
             descriptionClassName="max-w-none text-justify"
           />
