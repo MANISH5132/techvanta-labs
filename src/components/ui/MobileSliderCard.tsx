@@ -39,7 +39,7 @@ export function MobileSliderCard({
   clampDescription = true,
   containerClassName = "items-center text-center",
   titleClassName = "",
-  descriptionClassName = "text-center",
+  descriptionClassName = "text-justify",
 }: MobileSliderCardProps) {
   return (
     <div className="mt-6 xl:hidden">
