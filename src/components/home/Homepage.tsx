@@ -460,7 +460,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
       <Link href={productHref} scroll={false} className="block h-full md:hidden">
         <article
           className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[22px] border border-slate-200 bg-white p-5 transition-transform duration-300 hover:-translate-y-1 hover:border-slate-300 ${
-            variant === "mobile" ? "w-[82vw] max-w-[330px] shrink-0 snap-center" : ""
+            variant === "mobile" ? "w-full shrink-0 snap-start" : ""
           }`}
         >
           {(product.hoverDetails ?? []).length ? (
@@ -940,10 +940,10 @@ export function Homepage() {
           <div className="mt-8 md:hidden">
             <div
               ref={mobileProductsScrollRef}
-              className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-visible py-2 pr-1"
+              className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-visible py-2"
             >
               {products.map((product, index) => (
-                <Reveal key={product.title} delay={index * 80} className="shrink-0">
+                <Reveal key={product.title} delay={index * 80} className="w-full shrink-0 snap-start">
                   <ProductPreview product={product} variant="mobile" />
                 </Reveal>
               ))}
