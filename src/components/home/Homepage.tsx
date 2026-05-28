@@ -648,6 +648,7 @@ function ProductPreview({ product, variant = "desktop" }: { product: Product; va
 export function Homepage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeAboutIndex, setActiveAboutIndex] = useState(0);
+  const [activeMobileProductIndex, setActiveMobileProductIndex] = useState(0);
   const mobileProductsScrollRef = useRef<HTMLDivElement>(null);
   const productsScrollRef = useRef<HTMLDivElement>(null);
 
@@ -761,11 +762,52 @@ export function Homepage() {
     };
 
     const cleanups: Array<() => void> = [];
-    if (mobileProductsScrollRef.current) cleanups.push(makeAutoScroller(mobileProductsScrollRef.current, 2));
+    if (mobileProductsScrollRef.current) cleanups.push(makeAutoScroller(mobileProductsScrollRef.current, 1));
     if (productsScrollRef.current) cleanups.push(makeAutoScroller(productsScrollRef.current, 3));
 
     return () => {
       cleanups.forEach((cleanup) => cleanup());
+    };
+  }, []);
+
+  useEffect(() => {
+    const node = mobileProductsScrollRef.current;
+    if (!node) return;
+
+    let rafId = 0;
+
+    const getCardDistance = () => {
+      const firstCard = node.firstElementChild as HTMLElement | null;
+      if (!firstCard) return node.clientWidth;
+
+      const styles = window.getComputedStyle(node);
+      const gapValue = styles.columnGap || styles.gap;
+      const gap = Number.parseFloat(gapValue) || 0;
+      const cardWidth = firstCard.getBoundingClientRect().width;
+
+      return Math.max(1, cardWidth + gap);
+    };
+
+    const update = () => {
+      rafId = 0;
+      const distance = getCardDistance();
+      const index = Math.round(node.scrollLeft / distance);
+      setActiveMobileProductIndex((current) => (current === index ? current : index));
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    node.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+
+    return () => {
+      node.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", update);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -954,8 +996,13 @@ export function Homepage() {
                 Swipe to browse
               </p>
               <div className="flex gap-1.5">
-                {products.map((product) => (
-                  <span key={product.title} className="h-1.5 w-6 rounded-full bg-slate-200" />
+                {products.map((product, index) => (
+                  <span
+                    key={product.title}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      index === activeMobileProductIndex ? "w-10 bg-slate-950" : "w-6 bg-slate-200"
+                    }`}
+                  />
                 ))}
               </div>
             </div>
