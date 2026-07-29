@@ -1,0 +1,15 @@
+
+Connect with Production Server Linux 9 and deploy the code on /home/opc/techvantalabs directory:
+
+Host: 140.245.23.211
+User: opc
+Key: %root_folder%\docs\Keys\Puttykey.ppk
+Passphrase: root
+Folder location: /home/opc/techvantalabs
+
+URL: https://techvantalabs.com/
+SSL Bhi install karo
+
+
+Gmail ID: info@techvantalabs.com
+App Password: neqx pzst dhds epbj

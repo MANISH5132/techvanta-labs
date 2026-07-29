@@ -188,23 +188,15 @@ export function ClientBriefForm() {
     setPopup(null);
 
     try {
-      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "21e8f04c-a0c3-4538-a1c3-e75413d91ce4";
-
       const payload = {
-        access_key: accessKey,
         name: form.name.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),
         address: form.address.trim(),
         message: form.message.trim(),
-        Name: form.name.trim(),
-        Email: form.email.trim(),
-        "Mobile Number": form.phone.trim(),
-        Address: form.address.trim(),
-        Message: form.message.trim(),
       };
 
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
