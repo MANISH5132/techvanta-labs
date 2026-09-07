@@ -160,6 +160,16 @@ const services: Service[] = [
 
 const products: Product[] = [
   {
+    title: "VoiceCraft AI",
+    description: "AI voice agents that answer and make business calls in 12 Indian languages.",
+    badge: "Voice AI",
+    accent: "blue",
+    image: "/products/voicecraft-ai-hero.png",
+    imageAlt: "VoiceCraft AI voice agent platform screenshot",
+    fallbackImage: "/products/voicecraft-ai.svg",
+    hoverDetails: ["12 Indian languages", "Inbound & outbound calls", "Appointment booking", "Recordings & transcripts"],
+  },
+  {
     title: "MyMeet",
     description: "Video meetings with smart attendance tracking and exports.",
     badge: "Meetings",

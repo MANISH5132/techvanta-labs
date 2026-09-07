@@ -102,6 +102,7 @@ export const site = {
       description:
         "Our product work focuses on operational clarity, adoption, and measurable business value.",
       items: [
+        { title: "VoiceCraft AI", description: "AI voice agents that handle business calls in 12 Indian languages." },
         { title: "MyMeet", description: "Video meetings with smart attendance tracking." },
         { title: "TicketDesk24", description: "AI-powered helpdesk and ticket management for modern teams." },
         { title: "FinEdge", description: "Lead management for financial teams." },
@@ -264,6 +265,21 @@ export const site = {
     intro:
       "",
     items: [
+      {
+        icon: "Voice",
+        title: "VoiceCraft AI",
+        description:
+          "AI voice agent platform that answers and places business calls in 12 Indian languages besides English.",
+        href: "https://voicecraftai.techvantalabs.com",
+        summary:
+          "Automate inbound and outbound calling — qualify leads, book appointments, answer from your own documents, and hand the call to your team when it matters.",
+        spotlight: "",
+        features: [
+          "AI voice agents in 12 Indian languages",
+          "TRAI and DND compliant outbound campaigns",
+          "Call recordings, transcripts, and CRM sync",
+        ],
+      },
       {
         icon: "Video",
         title: "MyMeet",

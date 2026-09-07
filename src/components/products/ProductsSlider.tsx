@@ -21,6 +21,15 @@ type Slide = {
 
 const slides: Slide[] = [
   {
+    label: "VoiceCraft AI",
+    heading: "AI Voice Agents for Business Calls",
+    rightTitle: "Smart Voice Agents for Every Call",
+    description:
+      "Automate inbound and outbound business calls with AI voice agents that qualify leads, book appointments, answer from your own documents, and transfer to your team — in 12 Indian languages besides English, with every call recorded, transcribed, and pushed to your CRM.",
+    image: sliderImages.products.voicecraftAi,
+    imageAlt: "Call operations team handling customer calls in a contact centre",
+  },
+  {
     label: "MyMeet",
     heading: "Video Meetings with Smart Attendance",
     rightTitle: "Smart Video Meetings for Modern Teams",

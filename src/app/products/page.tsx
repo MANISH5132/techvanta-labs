@@ -18,6 +18,8 @@ function slugifyAnchor(value: string) {
 }
 
 const productHoverImages: Record<string, string> = {
+  "VoiceCraft AI":
+    "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80",
   MyMeet:
     "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80",
   TicketDesk24:
@@ -35,6 +37,7 @@ function getProductHoverImage(title: string) {
 }
 
 const productLogoByTitle: Record<string, string> = {
+  "VoiceCraft AI": "/products/voicecraftlogo.png",
   MyMeet: "/products/mymeetlogo.png",
   TicketDesk24: "/products/ticketdesk24.png",
   FinEdge: "/products/finedge.png",
@@ -46,6 +49,25 @@ function ProductIcon({ kind }: { kind: string }) {
   const common = "h-6 w-6 transition-all duration-300";
 
   switch (kind) {
+    case "Voice":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
+          <rect x="9.25" y="3" width="5.5" height="10" rx="2.75" stroke="currentColor" strokeWidth="1.8" />
+          <path
+            d="M5.5 11a6.5 6.5 0 0 0 13 0"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <path d="M12 17.5V21" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path
+            d="M3 8.5v3M21 8.5v3"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
     case "Video":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden="true">
@@ -296,9 +318,9 @@ function SpotlightCard({
 export function generateMetadata(): Metadata {
   return buildPageMetadata({
     title: "Products | TechVanta Labs",
-    description: "Product spotlight for FinEdge, Lekha ERP, and more by TechVanta Labs.",
+    description: "Product spotlight for VoiceCraft AI, FinEdge, Lekha ERP, and more by TechVanta Labs.",
     pathname: "/products",
-    keywords: ["TechVanta Labs products", "SaaS products", "helpdesk", "video meetings", "lead management", "Lekha ERP", "GST billing"],
+    keywords: ["TechVanta Labs products", "SaaS products", "VoiceCraft AI", "AI voice agent", "helpdesk", "video meetings", "lead management", "Lekha ERP", "GST billing"],
   });
 }
 
