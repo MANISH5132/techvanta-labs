@@ -1187,6 +1187,21 @@ export function Homepage() {
                   <p className="mt-3 max-w-2xl text-sm leading-7 text-white/85">
                     Let’s turn the next product, platform, or workflow into something cleaner, more premium, and easier to scale.
                   </p>
+                  <a
+                    href="/TechVanta-Labs-Company-Profile.pdf"
+                    download
+                    className="group mt-5 inline-flex items-center gap-3 rounded-2xl border border-white/25 bg-white/10 py-2.5 pl-3 pr-5 text-left backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-blue-700">
+                      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5">
+                        <path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 16h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    <span>
+                      <span className="block text-sm font-semibold text-white">Download Company Profile</span>
+                      <span className="block text-xs text-white/75">PDF · 1 MB · GST, CIN, PAN &amp; office details</span>
+                    </span>
+                  </a>
                 </div>
 
                 <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">

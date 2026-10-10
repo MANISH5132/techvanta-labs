@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>TechVanta Labs Private Limited — Company Profile</title>
+<meta name="author" content="TechVanta Labs Private Limited" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #1d5fe0;
+    --blue-deep: #0b3fa8;
+    --blue-soft: #eef4ff;
+    --ink: #0b1220;
+    --text: #3b4658;
+    --muted: #6b7587;
+    --line: #dde5f2;
+  }
+  html, body { background: #fff; }
+  body {
+    font-family: Inter, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    font-size: 10.5pt;
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-feature-settings: "cv11";
+  }
+
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    padding: 20mm 18mm 22mm;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  /* Running header and footer on inner pages */
+  .page-head {
+    position: absolute; top: 9mm; left: 18mm; right: 18mm;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 7.5pt; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .page-head .brand { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; text-transform: none; font-size: 9pt; }
+  .page-head img { width: 16px; height: 16px; }
+  .page-foot {
+    position: absolute; bottom: 9mm; left: 18mm; right: 18mm;
+    display: flex; justify-content: space-between;
+    border-top: 1px solid var(--line); padding-top: 3mm;
+    font-size: 7.5pt; color: var(--muted);
+  }
+
+  .eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue); }
+  h2 { font-size: 22pt; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; margin-top: 2.5mm; }
+  h3 { font-size: 11.5pt; font-weight: 700; letter-spacing: -0.01em; }
+  p { color: var(--text); }
+  .lead { font-size: 11pt; line-height: 1.65; margin-top: 4mm; }
+  .section { margin-top: 9mm; }
+
+  /* Cover */
+  .cover {
+    padding: 0;
+    color: #fff;
+    background:
+      radial-gradient(circle at 85% 12%, rgba(0, 179, 255, 0.45), transparent 42%),
+      radial-gradient(circle at 10% 95%, rgba(99, 102, 241, 0.35), transparent 45%),
+      linear-gradient(150deg, #0a3a9e 0%, #1456d6 48%, #1f74f0 100%);
+  }
+  .cover-inner { position: absolute; inset: 0; padding: 24mm 20mm; display: flex; flex-direction: column; }
+  .cover-logo { display: flex; align-items: center; gap: 12px; }
+  .cover-logo .mark { width: 54px; height: 54px; border-radius: 14px; background: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.18); }
+  .cover-logo .mark img { width: 40px; height: 40px; }
+  .cover-logo .name { font-size: 17pt; font-weight: 800; letter-spacing: -0.01em; }
+  .cover-logo .sub { font-size: 7.5pt; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.85; margin-top: 2px; }
+  .cover-title { margin-top: auto; }
+  .cover-title .kicker { font-size: 9pt; letter-spacing: 0.32em; text-transform: uppercase; opacity: 0.85; font-weight: 600; }
+  .cover-title h1 { font-size: 46pt; line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; margin-top: 5mm; }
+  .cover-title .tag { font-size: 14pt; margin-top: 6mm; opacity: 0.92; max-width: 130mm; line-height: 1.45; color: #fff; }
+  .cover-rule { height: 1px; background: rgba(255,255,255,0.28); margin: 14mm 0 7mm; }
+  .cover-meta { display: grid; grid-template-columns: 1.3fr 1fr; gap: 6mm 10mm; font-size: 9pt; }
+  .cover-meta .k { font-size: 7pt; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.75; font-weight: 600; }
+  .cover-meta .v { margin-top: 1mm; font-weight: 500; color: #fff; line-height: 1.45; }
+  .cover-ghost { position: absolute; right: -30mm; top: 52mm; width: 150mm; opacity: 0.09; filter: brightness(0) invert(1); }
+
+  /* Cards and grids */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 4.5mm 5mm; background: #fff; }
+  .card p { font-size: 9.2pt; line-height: 1.5; margin-top: 1.5mm; }
+  .card ul { margin-top: 2.5mm; list-style: none; }
+  .card li { position: relative; padding-left: 4mm; font-size: 8.8pt; color: var(--text); line-height: 1.55; }
+  .card li::before { content: ""; position: absolute; left: 0; top: 2.1mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--blue); }
+  .card .num { font-size: 8pt; font-weight: 800; color: var(--blue); letter-spacing: 0.08em; }
+
+  .mv { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; margin-top: 7mm; }
+  .mv .card { background: var(--blue-soft); border-color: #d3e2ff; }
+
+  .values { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5mm 6mm; margin-top: 4mm; }
+  .values div { font-size: 9.2pt; color: var(--text); padding: 2.2mm 0; border-bottom: 1px solid var(--line); }
+  .values b { color: var(--ink); font-weight: 650; }
+
+  /* Registration table */
+  table.reg { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 5mm; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 9.6pt; }
+  table.reg th, table.reg td { text-align: left; padding: 2.8mm 4.5mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.reg tr:last-child th, table.reg tr:last-child td { border-bottom: 0; }
+  table.reg th { width: 52mm; background: #f6f9ff; color: var(--muted); font-weight: 600; font-size: 8.6pt; letter-spacing: 0.02em; }
+  table.reg td { color: var(--ink); font-weight: 500; }
+  table.reg td.mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9.4pt; letter-spacing: 0.04em; }
+
+  /* Products */
+  .product { display: grid; grid-template-columns: 15mm 1fr; gap: 4.5mm; align-items: start; padding: 4.5mm 5mm; border: 1px solid var(--line); border-radius: 10px; }
+  .product + .product { margin-top: 3.5mm; }
+  .product img { width: 15mm; height: 15mm; border-radius: 9px; object-fit: cover; border: 1px solid var(--line); }
+  .product .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .product .badge { font-size: 7pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); background: var(--blue-soft); padding: 0.8mm 2.4mm; border-radius: 99px; white-space: nowrap; }
+  .product p { font-size: 9.2pt; margin-top: 1.2mm; line-height: 1.5; }
+  .product .feats { margin-top: 2mm; font-size: 8.6pt; color: var(--muted); }
+  .product .link { font-size: 8.4pt; color: var(--blue); font-weight: 600; margin-top: 1.5mm; }
+  .product .link a { color: inherit; text-decoration: none; }
+  a.plain { color: inherit; text-decoration: none; }
+
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; margin-top: 5mm; }
+  .step { border-top: 2.5px solid var(--blue); padding-top: 2.5mm; }
+  .step .n { font-size: 7.5pt; font-weight: 800; color: var(--blue); letter-spacing: 0.1em; }
+  .step h3 { font-size: 10pt; margin-top: 0.8mm; }
+  .step p { font-size: 8.2pt; line-height: 1.45; margin-top: 1mm; }
+
+  /* Contact band */
+  .contact {
+    margin-top: 9mm; border-radius: 14px; padding: 7mm 8mm; color: #fff;
+    background: linear-gradient(135deg, #0b57d0 0%, #1664e4 45%, #2d7ff9 100%);
+  }
+  .contact h2 { color: #fff; font-size: 18pt; margin-top: 1.5mm; }
+  .contact .eyebrow { color: rgba(255,255,255,0.8); }
+  .contact-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 5mm 10mm; margin-top: 5mm; font-size: 9.4pt; }
+  .contact-grid .k { font-size: 7pt; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.75); font-weight: 600; }
+  .contact-grid .v { margin-top: 1mm; color: #fff; font-weight: 500; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="page cover">
+  <img class="cover-ghost" src="../../public/brand/techvanta-mark.png" alt="" />
+  <div class="cover-inner">
+    <div class="cover-logo">
+      <div class="mark"><img src="../../public/brand/techvanta-mark.png" alt="TechVanta Labs logo" /></div>
+      <div>
+        <div class="name">TechVanta Labs</div>
+        <div class="sub">Software Product Engineering</div>
+      </div>
+    </div>
+
+    <div class="cover-title">
+      <div class="kicker">Company Profile · 2026</div>
+      <h1>Forging the Future of Intelligent Technology</h1>
+      <p class="tag">Custom software, websites, mobile apps, and enterprise platforms built around real business needs — from Bhopal, for clients across India.</p>
+    </div>
+
+    <div class="cover-rule"></div>
+    <div class="cover-meta">
+      <div>
+        <div class="k">Legal Name</div>
+        <div class="v">TechVanta Labs Private Limited</div>
+      </div>
+      <div>
+        <div class="k">CIN</div>
+        <div class="v">U62099MP2025PTC080269</div>
+      </div>
+      <div>
+        <div class="k">Registered Office</div>
+        <div class="v">118-C, Ashoka Garden, D-Sector Sundar Nagar, Govindpura, Huzur, Bhopal – 462023, Madhya Pradesh, India</div>
+      </div>
+      <div>
+        <div class="k">Contact</div>
+        <div class="v"><a class="plain" href="mailto:info@techvantalabs.com">info@techvantalabs.com</a><br />+91 81096 97020<br /><a class="plain" href="https://www.techvantalabs.com">www.techvantalabs.com</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. About + company details -->
+<section class="page">
+  <div class="page-head"><span class="brand"><img src="../../public/brand/techvanta-mark.png" alt="" />TechVanta Labs</span><span>Company Profile</span></div>
+
+  <div class="eyebrow">About Us</div>
+  <h2>A technology partner for growing businesses</h2>
+  <p class="lead">TechVanta Labs is a technology solutions company delivering innovative and scalable digital products for businesses across India. We specialize in custom software development, mobile applications, modern websites, and enterprise-grade platforms tailored to specific business needs.</p>
+  <p class="lead" style="margin-top:3mm">With a strong focus on innovation, quality, and client-centric delivery, we help organizations streamline operations, improve efficiency, and accelerate digital transformation — from business automation and ERP systems to advanced web and mobile applications.</p>
+
+  <div class="mv">
+    <div class="card">
+      <div class="eyebrow">Mission</div>
+      <p style="font-size:10.5pt;color:var(--ink);font-weight:500;margin-top:2mm">To empower organizations with intelligent, scalable digital solutions.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Vision</div>
+      <p style="font-size:10.5pt;color:var(--ink);font-weight:500;margin-top:2mm">To be a trusted partner for a digital-first world.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Company Information</div>
+    <table class="reg">
+      <tr><th>Legal Name</th><td>TechVanta Labs Private Limited</td></tr>
+      <tr><th>Constitution</th><td>Private Limited Company (limited by shares)</td></tr>
+      <tr><th>CIN</th><td class="mono">U62099MP2025PTC080269</td></tr>
+      <tr><th>GSTIN</th><td class="mono">23AAMCT5122H1ZG</td></tr>
+      <tr><th>PAN</th><td class="mono">AAMCT5122H</td></tr>
+      <tr><th>TAN</th><td class="mono">BPLT04806E</td></tr>
+      <tr><th>Date of Incorporation</th><td>03 December 2025 · ROC Gwalior</td></tr>
+      <tr><th>Registered Office</th><td>118-C, Ashoka Garden, D-Sector Sundar Nagar, Govindpura, Huzur, Bhopal – 462023, Madhya Pradesh, India</td></tr>
+      <tr><th>Directors</th><td>Krishna Kumar Vishwakarma · Manish Vishwakarma</td></tr>
+    </table>
+  </div>
+
+  <div class="page-foot"><span>TechVanta Labs Private Limited · CIN U62099MP2025PTC080269</span><span>02</span></div>
+</section>
+
+<!-- 3. Services + Expertise -->
+<section class="page">
+  <div class="page-head"><span class="brand"><img src="../../public/brand/techvanta-mark.png" alt="" />TechVanta Labs</span><span>Company Profile</span></div>
+
+  <div class="eyebrow">What We Provide</div>
+  <h2>Our Services</h2>
+  <p class="lead">End-to-end digital solutions — custom software, modern websites, mobile applications, branding, and digital marketing — designed to streamline operations and support long-term growth.</p>
+
+  <div class="grid-3" style="margin-top:6mm">
+    <div class="card"><h3>Custom Software</h3><p>Tailored web and desktop applications built around your operations.</p><ul><li>Custom ERP and CRM systems</li><li>Workflow automation</li><li>Secure, scalable architecture</li></ul></div>
+    <div class="card"><h3>Website Development</h3><p>Modern, responsive websites focused on usability and brand presence.</p><ul><li>Responsive UI/UX design</li><li>SEO-friendly structure</li><li>Fast, optimized performance</li></ul></div>
+    <div class="card"><h3>Mobile Applications</h3><p>User-friendly apps designed for engagement and productivity.</p><ul><li>Android and iOS apps</li><li>Business and utility apps</li><li>Long-term support</li></ul></div>
+    <div class="card"><h3>Digital Solutions</h3><p>Technology services that improve efficiency and visibility.</p><ul><li>End-to-end digital services</li><li>Business-oriented solutions</li><li>Cost-effective delivery</li></ul></div>
+    <div class="card"><h3>Creative Branding</h3><p>Professional branding across digital and offline platforms.</p><ul><li>Graphic and promotional design</li><li>Outdoor and print branding</li><li>Consistent brand identity</li></ul></div>
+    <div class="card"><h3>Digital Marketing</h3><p>Campaigns focused on leads, visibility, and engagement.</p><ul><li>Social media marketing</li><li>E-commerce integrations</li><li>Lead generation strategies</li></ul></div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Expertise</div>
+    <h2 style="font-size:17pt">Technology expertise</h2>
+    <div class="grid-3" style="margin-top:5mm">
+      <div class="card"><h3>Business Intelligence</h3><p>Dashboards, automated reporting, and trend analysis that turn data into decisions.</p></div>
+      <div class="card"><h3>Cloud Computing</h3><p>Cloud migration and scalable, optimized infrastructure management.</p></div>
+      <div class="card"><h3>Cyber Security</h3><p>Threat prevention, risk and compliance management, and continuous monitoring.</p></div>
+      <div class="card"><h3>Business Analytics</h3><p>Predictive analytics, customer insights, and operational performance analysis.</p></div>
+      <div class="card"><h3>App Development</h3><p>Scalable web and mobile application architecture with user-centric design.</p></div>
+      <div class="card"><h3>Digital Transformation</h3><p>Industry-focused, future-ready systems for corporate, government, and finance.</p></div>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>TechVanta Labs Private Limited · www.techvantalabs.com</span><span>03</span></div>
+</section>
+
+<!-- 4. Products -->
+<section class="page">
+  <div class="page-head"><span class="brand"><img src="../../public/brand/techvanta-mark.png" alt="" />TechVanta Labs</span><span>Company Profile</span></div>
+
+  <div class="eyebrow">Product Portfolio</div>
+  <h2>Our Products</h2>
+  <p class="lead">Business-focused products built with modern technology, secure architecture, and user-centric design.</p>
+
+  <div style="margin-top:6mm">
+    <div class="product">
+      <img src="../../public/products/voicecraftlogo.png" alt="" />
+      <div>
+        <div class="row"><h3>VoiceCraft AI</h3><span class="badge">Voice AI</span></div>
+        <p>AI voice agent platform that answers and places business calls in 12 Indian languages besides English — qualifies leads, books appointments, and hands the call to your team when it matters.</p>
+        <div class="feats">TRAI and DND compliant campaigns · Call recordings and transcripts · CRM sync</div>
+        <div class="link"><a href="https://voicecraftai.techvantalabs.com">voicecraftai.techvantalabs.com</a></div>
+      </div>
+    </div>
+    <div class="product">
+      <img src="../../public/products/mymeetlogo.png" alt="" />
+      <div>
+        <div class="row"><h3>MyMeet</h3><span class="badge">Meetings</span></div>
+        <p>Smart HD video meetings with automated attendance tracking for teams, educators, and organizations.</p>
+        <div class="feats">Attendance and session tracking · Live streaming · In-meeting chat · Exports and reports</div>
+        <div class="link"><a href="https://mymeet.techvantalabs.com">mymeet.techvantalabs.com</a></div>
+      </div>
+    </div>
+    <div class="product">
+      <img src="../../public/products/ticketdesk24.png" alt="" />
+      <div>
+        <div class="row"><h3>TicketDesk24</h3><span class="badge">Helpdesk</span></div>
+        <p>AI-powered helpdesk that centralizes support workflows, SLAs, automation, and team collaboration.</p>
+        <div class="feats">AI ticket categorization · SLA tracking and escalations · Kanban workflow</div>
+        <div class="link"><a href="https://ticketdesk24.com">ticketdesk24.com</a></div>
+      </div>
+    </div>
+    <div class="product">
+      <img src="../../public/products/lekhalogo.png" alt="" />
+      <div>
+        <div class="row"><h3>Lekha ERP</h3><span class="badge">Pharmacy</span></div>
+        <p>Offline-first ERP built only for pharmacy and medical stores — counter billing, stock, expiry, and accounts in one place.</p>
+        <div class="feats">GST billing · Batch and expiry tracking · Schedule H/H1 register · GSTR-1/3B reports</div>
+        <div class="link"><a href="https://techvantalabs.com/products/lekha-erp">techvantalabs.com/products/lekha-erp</a></div>
+      </div>
+    </div>
+    <div class="product">
+      <img src="../../public/products/multidesktoplogo.png" alt="" />
+      <div>
+        <div class="row"><h3>Multi Desktop Manager</h3><span class="badge">Windows</span></div>
+        <p>Keeps several desktops on one Windows PC — each with its own folder, wallpaper, and icon layout — with IP Chat and secure file transfer on the local network.</p>
+        <div class="feats">One-click switching · Private desktops per Windows user · E-mail a desktop as ZIP</div>
+        <div class="link"><a href="https://techvantalabs.com/products/multi-desktop-manager">techvantalabs.com/products/multi-desktop-manager</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>TechVanta Labs Private Limited · www.techvantalabs.com</span><span>04</span></div>
+</section>
+
+<!-- 5. Why us + process + contact -->
+<section class="page">
+  <div class="page-head"><span class="brand"><img src="../../public/brand/techvanta-mark.png" alt="" />TechVanta Labs</span><span>Company Profile</span></div>
+
+  <div class="eyebrow">Why Choose Us</div>
+  <h2>What makes us different</h2>
+  <div class="grid-2" style="margin-top:5mm">
+    <div class="card"><h3>Strategic Expertise</h3><p>Practical, scalable, and future-ready technology solutions aligned with evolving business needs.</p></div>
+    <div class="card"><h3>Customized Execution</h3><p>Solutions designed around your workflows, business objectives, and long-term growth.</p></div>
+    <div class="card"><h3>Proven Reliability</h3><p>Structured execution focused on quality, timely delivery, and performance.</p></div>
+    <div class="card"><h3>Collaborative Support</h3><p>Proactive communication and dependable assistance for long-term relationships.</p></div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">How We Work</div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Discover</h3><p>Understand goals, challenges, users, and requirements.</p></div>
+      <div class="step"><div class="n">02</div><h3>Research</h3><p>Study the market, feasibility, and user expectations.</p></div>
+      <div class="step"><div class="n">03</div><h3>Plan</h3><p>Roadmaps, timelines, technology stack, and milestones.</p></div>
+      <div class="step"><div class="n">04</div><h3>Design</h3><p>Intuitive UI/UX and scalable architecture.</p></div>
+      <div class="step"><div class="n">05</div><h3>Develop</h3><p>Secure, high-performance builds on modern technology.</p></div>
+      <div class="step"><div class="n">06</div><h3>Test</h3><p>Quality, security, and performance validation.</p></div>
+      <div class="step"><div class="n">07</div><h3>Deploy</h3><p>Controlled launch with monitoring and stability checks.</p></div>
+      <div class="step"><div class="n">08</div><h3>Support</h3><p>Maintenance, updates, and continuous enhancements.</p></div>
+    </div>
+  </div>
+
+  <div class="contact">
+    <div class="eyebrow">Get in Touch</div>
+    <h2>Let’s build what your business needs next.</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="k">Registered Office</div>
+        <div class="v">TechVanta Labs Private Limited<br />118-C, Ashoka Garden, D-Sector Sundar Nagar, Govindpura, Huzur, Bhopal – 462023, Madhya Pradesh, India</div>
+      </div>
+      <div>
+        <div class="k">Phone</div>
+        <div class="v">+91 81096 97020<br />+91 79878 91519</div>
+      </div>
+      <div>
+        <div class="k">Email · Website</div>
+        <div class="v"><a class="plain" href="mailto:info@techvantalabs.com">info@techvantalabs.com</a><br /><a class="plain" href="https://www.techvantalabs.com">www.techvantalabs.com</a></div>
+      </div>
+      <div>
+        <div class="k">GSTIN · PAN</div>
+        <div class="v">23AAMCT5122H1ZG<br />AAMCT5122H</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-foot"><span>© 2026 TechVanta Labs Private Limited · CIN U62099MP2025PTC080269</span><span>05</span></div>
+</section>
+
+</body>
+</html>
