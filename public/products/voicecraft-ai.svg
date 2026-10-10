@@ -1,0 +1,94 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VoiceCraft AI voice agent illustration">
+  <defs>
+    <linearGradient id="vc_bg" x1="140" y1="110" x2="1060" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07162E"/>
+      <stop offset="0.55" stop-color="#0B1026"/>
+      <stop offset="1" stop-color="#07162E"/>
+    </linearGradient>
+    <linearGradient id="vc_accent" x1="240" y1="200" x2="980" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2E86C1"/>
+      <stop offset="0.45" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <filter id="vc_shadow" x="0" y="0" width="1200" height="800" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="26" stdDeviation="32" flood-color="#2563EB" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect x="120" y="100" width="960" height="600" rx="44" fill="url(#vc_bg)" filter="url(#vc_shadow)"/>
+  <rect x="152" y="132" width="896" height="536" rx="36" fill="#0F172A"/>
+
+  <rect x="196" y="182" width="520" height="44" rx="22" fill="#0B1224" stroke="#1E293B" stroke-width="2"/>
+  <rect x="218" y="198" width="150" height="12" rx="6" fill="#E2E8F0" opacity="0.85"/>
+  <rect x="380" y="198" width="300" height="12" rx="6" fill="#94A3B8" opacity="0.7"/>
+
+  <rect x="196" y="252" width="520" height="356" rx="28" fill="#0B1026" stroke="#1E293B" stroke-width="2"/>
+
+  <g opacity="0.92">
+    <rect x="224" y="282" width="464" height="76" rx="20" fill="#0B1224" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="264" cy="320" r="18" fill="url(#vc_accent)"/>
+    <path d="M257 314c0 8 5 13 13 13" stroke="#0B1026" stroke-width="3" stroke-linecap="round"/>
+    <rect x="296" y="304" width="200" height="12" rx="6" fill="#E2E8F0" opacity="0.85"/>
+    <rect x="296" y="324" width="290" height="10" rx="5" fill="#94A3B8" opacity="0.75"/>
+    <rect x="604" y="304" width="70" height="24" rx="12" fill="url(#vc_accent)" opacity="0.95"/>
+  </g>
+
+  <g opacity="0.9">
+    <rect x="224" y="372" width="464" height="76" rx="20" fill="#0B1224" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="264" cy="410" r="18" fill="url(#vc_accent)"/>
+    <path d="M257 404c0 8 5 13 13 13" stroke="#0B1026" stroke-width="3" stroke-linecap="round"/>
+    <rect x="296" y="394" width="248" height="12" rx="6" fill="#E2E8F0" opacity="0.85"/>
+    <rect x="296" y="414" width="270" height="10" rx="5" fill="#94A3B8" opacity="0.72"/>
+    <rect x="604" y="394" width="70" height="24" rx="12" fill="url(#vc_accent)" opacity="0.72"/>
+  </g>
+
+  <g opacity="0.88">
+    <rect x="224" y="462" width="464" height="146" rx="24" fill="#0B1224" stroke="#1E293B" stroke-width="2"/>
+    <rect x="252" y="492" width="180" height="12" rx="6" fill="#E2E8F0" opacity="0.82"/>
+    <g stroke="url(#vc_accent)" stroke-width="10" stroke-linecap="round">
+      <path d="M256 560v-24"/>
+      <path d="M286 570v-44"/>
+      <path d="M316 580v-64"/>
+      <path d="M346 566v-36"/>
+      <path d="M376 576v-56"/>
+      <path d="M406 556v-16"/>
+      <path d="M436 572v-48"/>
+      <path d="M466 582v-68"/>
+      <path d="M496 564v-32"/>
+      <path d="M526 574v-52"/>
+      <path d="M556 558v-20"/>
+      <path d="M586 568v-40"/>
+      <path d="M616 578v-60"/>
+      <path d="M646 560v-24"/>
+    </g>
+  </g>
+
+  <rect x="742" y="252" width="306" height="356" rx="28" fill="#0B1026" stroke="#1E293B" stroke-width="2"/>
+
+  <g>
+    <rect x="768" y="282" width="254" height="52" rx="18" fill="#0B1224" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="796" cy="308" r="13" fill="url(#vc_accent)"/>
+    <rect x="820" y="296" width="120" height="10" rx="5" fill="#E2E8F0" opacity="0.88"/>
+    <rect x="820" y="313" width="86" height="9" rx="4.5" fill="#94A3B8" opacity="0.7"/>
+  </g>
+
+  <rect x="768" y="352" width="150" height="26" rx="13" fill="url(#vc_accent)" opacity="0.9"/>
+  <rect x="928" y="352" width="94" height="26" rx="13" fill="#1E293B"/>
+
+  <rect x="768" y="396" width="254" height="140" rx="22" fill="#0B1224" stroke="#1E293B" stroke-width="2"/>
+  <rect x="792" y="422" width="206" height="12" rx="6" fill="#E2E8F0" opacity="0.8"/>
+  <rect x="792" y="444" width="170" height="10" rx="5" fill="#94A3B8" opacity="0.68"/>
+  <g stroke="url(#vc_accent)" stroke-width="8" stroke-linecap="round" opacity="0.95">
+    <path d="M800 502v-16"/>
+    <path d="M828 510v-32"/>
+    <path d="M856 516v-44"/>
+    <path d="M884 506v-24"/>
+    <path d="M912 514v-40"/>
+    <path d="M940 500v-12"/>
+    <path d="M968 508v-28"/>
+    <path d="M996 498v-8"/>
+  </g>
+
+  <rect x="742" y="626" width="306" height="42" rx="21" fill="url(#vc_accent)" opacity="0.95"/>
+  <rect x="790" y="640" width="210" height="14" rx="7" fill="#0B1026" opacity="0.75"/>
+</svg>

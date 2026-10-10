@@ -1,0 +1,61 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TicketDesk24 helpdesk illustration">
+  <defs>
+    <linearGradient id="td_bg" x1="140" y1="110" x2="1060" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07162E"/>
+      <stop offset="0.55" stop-color="#0B1026"/>
+      <stop offset="1" stop-color="#07162E"/>
+    </linearGradient>
+    <linearGradient id="td_accent" x1="240" y1="200" x2="980" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA"/>
+      <stop offset="0.45" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <filter id="td_shadow" x="0" y="0" width="1200" height="800" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="26" stdDeviation="32" flood-color="#2563EB" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect x="120" y="100" width="960" height="600" rx="44" fill="url(#td_bg)" filter="url(#td_shadow)"/>
+  <rect x="152" y="132" width="896" height="536" rx="36" fill="#0F172A"/>
+
+  <rect x="196" y="182" width="520" height="44" rx="22" fill="#0B1224" stroke="#1E293B" stroke-width="2"/>
+  <rect x="218" y="198" width="240" height="12" rx="6" fill="#E2E8F0" opacity="0.85"/>
+  <rect x="470" y="198" width="210" height="12" rx="6" fill="#94A3B8" opacity="0.7"/>
+
+  <rect x="196" y="252" width="520" height="356" rx="28" fill="#0B1026" stroke="#1E293B" stroke-width="2"/>
+
+  <g opacity="0.92">
+    <rect x="224" y="282" width="464" height="76" rx="20" fill="#0B1224" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="264" cy="320" r="18" fill="url(#td_accent)"/>
+    <rect x="296" y="304" width="220" height="12" rx="6" fill="#E2E8F0" opacity="0.85"/>
+    <rect x="296" y="324" width="300" height="10" rx="5" fill="#94A3B8" opacity="0.75"/>
+    <rect x="604" y="304" width="70" height="24" rx="12" fill="url(#td_accent)" opacity="0.95"/>
+  </g>
+
+  <g opacity="0.9">
+    <rect x="224" y="372" width="464" height="76" rx="20" fill="#0B1224" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="264" cy="410" r="18" fill="url(#td_accent)"/>
+    <rect x="296" y="394" width="260" height="12" rx="6" fill="#E2E8F0" opacity="0.85"/>
+    <rect x="296" y="414" width="278" height="10" rx="5" fill="#94A3B8" opacity="0.72"/>
+    <rect x="604" y="394" width="70" height="24" rx="12" fill="url(#td_accent)" opacity="0.72"/>
+  </g>
+
+  <g opacity="0.88">
+    <rect x="224" y="462" width="464" height="76" rx="20" fill="#0B1224" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="264" cy="500" r="18" fill="url(#td_accent)"/>
+    <rect x="296" y="484" width="200" height="12" rx="6" fill="#E2E8F0" opacity="0.82"/>
+    <rect x="296" y="504" width="320" height="10" rx="5" fill="#94A3B8" opacity="0.7"/>
+    <rect x="604" y="484" width="70" height="24" rx="12" fill="url(#td_accent)" opacity="0.58"/>
+  </g>
+
+  <rect x="742" y="252" width="306" height="356" rx="28" fill="#0B1026" stroke="#1E293B" stroke-width="2"/>
+  <rect x="768" y="282" width="254" height="14" rx="7" fill="#E2E8F0" opacity="0.88"/>
+  <rect x="768" y="308" width="226" height="12" rx="6" fill="#94A3B8" opacity="0.75"/>
+  <rect x="768" y="350" width="268" height="14" rx="7" fill="#E2E8F0" opacity="0.82"/>
+  <rect x="768" y="376" width="212" height="12" rx="6" fill="#94A3B8" opacity="0.7"/>
+  <rect x="768" y="418" width="268" height="118" rx="22" fill="#0B1224" stroke="#1E293B" stroke-width="2"/>
+  <path d="M800 504l44-58 34 40 28-30 30 48" stroke="url(#td_accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+
+  <rect x="742" y="626" width="306" height="42" rx="21" fill="url(#td_accent)" opacity="0.95"/>
+  <rect x="790" y="640" width="210" height="14" rx="7" fill="#0B1026" opacity="0.75"/>
+</svg>
