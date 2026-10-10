@@ -1,0 +1,159 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { DownloadPanel } from "@/components/products/DownloadPanel";
+import { LicenseRequestForm } from "@/components/products/LicenseRequestForm";
+import { ScreenshotGallery } from "@/components/products/ScreenshotGallery";
+import { Container } from "@/components/ui/Container";
+import { getProductPage, productPages } from "@/data/product-pages";
+import { site } from "@/data/site";
+import { licenseMailtoHref } from "@/lib/license-mailto";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return productPages.map((product) => ({ slug: product.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const product = getProductPage(slug);
+  if (!product) return {};
+
+  return buildPageMetadata({
+    title: `${product.title} — ${product.tagline} | TechVanta Labs`,
+    description: `${product.description} Download the free trial and request a licence.`,
+    pathname: `/products/${product.slug}`,
+    keywords: product.keywords,
+  });
+}
+
+export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const product = getProductPage(slug);
+  if (!product) notFound();
+
+  return (
+    <div className="bg-white text-slate-950">
+      <section className="relative overflow-hidden bg-white py-8 sm:py-10 lg:py-14">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -left-20 top-8 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl" />
+          <div className="absolute right-0 top-16 h-72 w-72 rounded-full bg-cyan-300/15 blur-3xl" />
+        </div>
+
+        <Container className="relative">
+          <Link href="/products" className="text-sm font-semibold text-blue-700 no-underline hover:text-blue-800">
+            ← All products
+          </Link>
+
+          <div className="mt-6 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+            <div>
+              <div className="flex items-center gap-4">
+                <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-inset ring-blue-100">
+                  <Image src={product.logo} alt="" fill sizes="64px" className="object-cover" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">{product.tagline}</p>
+                  <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">{product.title}</h1>
+                </div>
+              </div>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">{product.description}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="#licence"
+                  className="inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+                >
+                  Buy a Licence
+                </a>
+                <a
+                  href="#screenshots"
+                  className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-200 hover:text-blue-700"
+                >
+                  See Screenshots
+                </a>
+              </div>
+              <p className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/60 px-4 py-3 text-sm leading-6 text-slate-700">
+                <span className="font-semibold text-slate-950">Free trial: </span>
+                {product.trial}
+              </p>
+            </div>
+
+            <div>
+              <DownloadPanel
+                title={product.title}
+                version={product.version}
+                downloads={product.downloads}
+                supportedPlatforms={product.supportedPlatforms}
+                requirements={product.requirements}
+              />
+              <p className="mt-3 px-1 text-xs leading-5 text-slate-500">{product.installNote}</p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section id="screenshots" className="anchor-target bg-slate-50/70 py-10 sm:py-12 lg:py-14">
+        <Container>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">Screenshots</p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">See {product.title} in action</h2>
+          <div className="mt-8">
+            <ScreenshotGallery title={product.title} screenshots={product.screenshots} />
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-white py-10 sm:py-12 lg:py-14">
+        <Container>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">Features</p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">What you get</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {product.features.map((feature) => (
+              <article
+                key={feature.title}
+                className="rounded-[1.4rem] border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]"
+              >
+                <h3 className="text-base font-bold tracking-tight text-slate-950 sm:text-lg">{feature.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{feature.description}</p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section id="licence" className="anchor-target bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_70%)] py-10 sm:py-12 lg:py-14">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">Licence</p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Buy a licence for {product.title}</h2>
+              <p className="mt-4 text-base leading-8 text-slate-600">
+                Fill in the form and our team will email you the price and your licence key. Each key is made for one
+                PC, so add the machine code shown in the app&apos;s licence window if you have it.
+              </p>
+              <p className="mt-4 text-base leading-8 text-slate-600">
+                Prefer e-mail? Write to{" "}
+                <a href={licenseMailtoHref(product.title)} className="font-semibold text-blue-600 no-underline hover:text-blue-700">
+                  {site.contactInfo.email}
+                </a>{" "}
+                or call{" "}
+                <a href={`tel:${site.contactInfo.phones[0].replace(/[^+\d]/g, "")}`} className="font-semibold text-blue-600 no-underline hover:text-blue-700">
+                  {site.contactInfo.phones[0]}
+                </a>
+                .
+              </p>
+            </div>
+            <div className="rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-[0_14px_30px_rgba(15,23,42,0.06)] sm:p-6">
+              <LicenseRequestForm
+                products={productPages.map((item) => item.title)}
+                defaultProduct={product.title}
+              />
+            </div>
+          </div>
+        </Container>
+      </section>
+    </div>
+  );
+}

@@ -38,6 +38,7 @@ type Product = {
   imageAlt: string;
   fallbackImage?: string;
   hoverDetails?: string[];
+  href?: string;
 };
 
 type Step = {
@@ -197,6 +198,17 @@ const products: Product[] = [
     imageAlt: "Lekha ERP login page screenshot",
     fallbackImage: "/products/lekha-erp.svg",
     hoverDetails: ["Pharmacy GST billing", "Batch & expiry tracking", "Medicine stock & reorder", "Accounting & ledgers"],
+    href: "/products/lekha-erp",
+  },
+  {
+    title: "Multi Desktop Manager",
+    description: "Separate desktops for every client or project on one Windows PC.",
+    badge: "Windows",
+    accent: "cyan",
+    image: "/products/screens/multi-desktop-manager/switcher.png",
+    imageAlt: "Multi Desktop Manager desktop switcher screenshot",
+    hoverDetails: ["One-click desktop switching", "Own wallpaper per desktop", "IP Chat & file transfer", "Private per Windows user"],
+    href: "/products/multi-desktop-manager",
   },
 ];
 
@@ -442,7 +454,7 @@ function slugifyAnchor(value: string) {
 }
 
 function ProductPreview({ product, variant = "desktop" }: { product: Product; variant?: "desktop" | "mobile" }) {
-  const productHref = `/products?highlight=${encodeURIComponent(slugifyAnchor(product.title))}`;
+  const productHref = product.href ?? `/products?highlight=${encodeURIComponent(slugifyAnchor(product.title))}`;
   const [resolvedImageSrc, setResolvedImageSrc] = useState(product.image);
 
   return (

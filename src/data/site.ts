@@ -106,6 +106,7 @@ export const site = {
         { title: "MyMeet", description: "Video meetings with smart attendance tracking." },
         { title: "TicketDesk24", description: "AI-powered helpdesk and ticket management for modern teams." },
         { title: "Lekha ERP", description: "Pharmacy ERP for medical stores — billing, batch and expiry tracking, and accounting." },
+        { title: "Multi Desktop Manager", description: "Separate desktops for every client or project on one Windows PC." },
       ],
     },
     whyChooseUsPreview: {
@@ -313,6 +314,7 @@ export const site = {
         title: "Lekha ERP",
         description:
           "ERP built only for pharmacy and medical stores — billing, stock, expiry, and accounts in one place.",
+        href: "/products/lekha-erp",
         summary:
           "Bill faster at the counter, track every batch and expiry date, and keep medicine stock, purchases, and GST accounts in order.",
         spotlight: "",
@@ -320,6 +322,21 @@ export const site = {
           "Pharmacy GST billing at the counter",
           "Batch and expiry date tracking",
           "Medicine stock, purchase, and reorder management",
+        ],
+      },
+      {
+        icon: "Desktop",
+        title: "Multi Desktop Manager",
+        description:
+          "Windows app that keeps several desktops on one PC — each with its own folder, wallpaper, and icon layout.",
+        href: "/products/multi-desktop-manager",
+        summary:
+          "Switch between work, client, and personal desktops in a second, chat with PCs on your network, and send files securely over Wi-Fi or LAN.",
+        spotlight: "",
+        features: [
+          "One-click desktop switching with own wallpaper",
+          "IP Chat and file transfer on the local network",
+          "Private desktops for every Windows user",
         ],
       },
     ],

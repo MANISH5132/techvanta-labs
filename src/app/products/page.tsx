@@ -26,7 +26,18 @@ const productHoverImages: Record<string, string> = {
     "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=80",
   "Lekha ERP":
     "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1400&q=80",
+  "Multi Desktop Manager":
+    "https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=1400&q=80",
 };
+
+// Internal links go to our own download pages; external ones open the product's website.
+function productLinkProps(href: string) {
+  return href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer noopener" };
+}
+
+function productLinkLabel(href: string) {
+  return href.startsWith("/") ? "Download & Licence" : "Visit Website";
+}
 
 function getProductHoverImage(title: string) {
   return productHoverImages[title] ?? productHoverImages.MyMeet;
@@ -37,6 +48,7 @@ const productLogoByTitle: Record<string, string> = {
   MyMeet: "/products/mymeetlogo.png",
   TicketDesk24: "/products/ticketdesk24.png",
   "Lekha ERP": "/products/lekhalogo.png",
+  "Multi Desktop Manager": "/products/multidesktoplogo.png",
 };
 
 function ProductIcon({ kind }: { kind: string }) {
@@ -290,11 +302,10 @@ function SpotlightCard({
         {hasHref ? (
           <Link
             href={product.href}
-            target="_blank"
-            rel="noreferrer noopener"
+            {...productLinkProps(product.href)}
             className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-white group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
           >
-            Visit Website <span aria-hidden="true">→</span>
+            {productLinkLabel(product.href)} <span aria-hidden="true">→</span>
           </Link>
         ) : (
           <span
@@ -312,9 +323,9 @@ function SpotlightCard({
 export function generateMetadata(): Metadata {
   return buildPageMetadata({
     title: "Products | TechVanta Labs",
-    description: "Product spotlight for VoiceCraft AI, MyMeet, TicketDesk24, and Lekha ERP for pharmacy stores by TechVanta Labs.",
+    description: "Product spotlight for VoiceCraft AI, MyMeet, TicketDesk24, Lekha ERP for pharmacy stores, and Multi Desktop Manager by TechVanta Labs.",
     pathname: "/products",
-    keywords: ["TechVanta Labs products", "SaaS products", "VoiceCraft AI", "AI voice agent", "helpdesk", "video meetings", "Lekha ERP", "pharmacy software", "pharmacy billing", "GST billing"],
+    keywords: ["TechVanta Labs products", "SaaS products", "VoiceCraft AI", "AI voice agent", "helpdesk", "video meetings", "Lekha ERP", "pharmacy software", "pharmacy billing", "GST billing", "Multi Desktop Manager"],
   });
 }
 
@@ -422,11 +433,10 @@ export default async function ProductsPage({
                   {"href" in item && typeof item.href === "string" ? (
                     <Link
                       href={item.href}
-                      target="_blank"
-                      rel="noreferrer noopener"
+                      {...productLinkProps(item.href)}
                       className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-blue-700 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-white group-hover:drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
                     >
-                      Visit Website <span aria-hidden="true">→</span>
+                      {productLinkLabel(item.href)} <span aria-hidden="true">→</span>
                     </Link>
                   ) : null}
                 </article>

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { EMAIL_PATTERN, escapeHtml, MailerNotConfiguredError, sendSiteMail } from "@/lib/mailer";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -11,17 +11,6 @@ type ContactPayload = {
   address?: string;
   message?: string;
 };
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 export async function POST(request: Request) {
   let payload: ContactPayload;
@@ -63,27 +52,6 @@ export async function POST(request: Request) {
     );
   }
 
-  const host = process.env.SMTP_HOST;
-  const port = Number(process.env.SMTP_PORT ?? "587");
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-  const to = process.env.CONTACT_TO ?? user;
-
-  if (!host || !user || !pass) {
-    console.error("SMTP configuration missing (SMTP_HOST / SMTP_USER / SMTP_PASS).");
-    return NextResponse.json(
-      { success: false, message: "Email service is not configured. Please try again later." },
-      { status: 500 },
-    );
-  }
-
-  const transporter = nodemailer.createTransport({
-    host,
-    port,
-    secure: port === 465, // 465 = implicit TLS, 587 = STARTTLS
-    auth: { user, pass },
-  });
-
   const subject = `New enquiry from ${name} — TechVanta Labs`;
 
   const text = [
@@ -115,15 +83,15 @@ export async function POST(request: Request) {
   `;
 
   try {
-    await transporter.sendMail({
-      from: `"TechVanta Labs" <${user}>`,
-      to,
-      replyTo: `"${name}" <${email}>`,
-      subject,
-      text,
-      html,
-    });
+    await sendSiteMail({ subject, text, html, replyTo: `"${name}" <${email}>` });
   } catch (error) {
+    if (error instanceof MailerNotConfiguredError) {
+      console.error(error.message);
+      return NextResponse.json(
+        { success: false, message: "Email service is not configured. Please try again later." },
+        { status: 500 },
+      );
+    }
     console.error("Failed to send contact email:", error);
     return NextResponse.json(
       { success: false, message: "We couldn't send your message right now. Please try again in a moment." },
