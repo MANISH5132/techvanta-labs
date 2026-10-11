@@ -253,16 +253,40 @@ export const productPages: ProductPage[] = [
         caption: "Settings",
       },
       {
+        src: "/products/screens/multi-desktop-manager/v1.11.1/shortcuts.png",
+        width: 920,
+        height: 640,
+        caption: "Keyboard shortcuts",
+      },
+      {
+        src: "/products/screens/multi-desktop-manager/v1.11.1/ip-chat-settings.png",
+        width: 920,
+        height: 640,
+        caption: "IP Chat & sharing settings",
+      },
+      {
         src: "/products/screens/multi-desktop-manager/v1.11.1/backup-restore.png",
         width: 920,
         height: 640,
         caption: "Backup & restore",
       },
       {
+        src: "/products/screens/multi-desktop-manager/v1.11.1/licence-settings.png",
+        width: 920,
+        height: 640,
+        caption: "Licence and machine code in Settings",
+      },
+      {
         src: "/products/screens/multi-desktop-manager/v1.11.1/licence-trial.png",
         width: 660,
         height: 460,
         caption: "Activate with a licence key",
+      },
+      {
+        src: "/products/screens/multi-desktop-manager/v1.11.1/licence-expired.png",
+        width: 660,
+        height: 477,
+        caption: "After the trial: enter a licence key",
       },
     ],
     features: [
