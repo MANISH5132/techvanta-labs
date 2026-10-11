@@ -18,6 +18,12 @@ export type ProductScreenshot = {
   caption: string;
 };
 
+export type ProductRelease = {
+  version: string;
+  date?: string;
+  notes: string[];
+};
+
 export type ProductPage = {
   slug: string;
   title: string;
@@ -33,6 +39,8 @@ export type ProductPage = {
   screenshots: ProductScreenshot[];
   features: { title: string; description: string }[];
   keywords: string[];
+  // Newest first. The first entry is the version offered for download.
+  releases?: ProductRelease[];
 };
 
 export const productPages: ProductPage[] = [
@@ -113,7 +121,7 @@ export const productPages: ProductPage[] = [
     description:
       "Keep a separate desktop for every client, project, or person. Each desktop is a folder you choose, with its own wallpaper and icon layout, and you switch between them in a second.",
     logo: "/products/multidesktoplogo.png",
-    version: "1.8.0",
+    version: "1.9.0",
     requirements: "Windows 10 or Windows 11 · no admin rights needed",
     supportedPlatforms: ["windows-x64", "windows-x86"],
     downloads: [
@@ -121,14 +129,14 @@ export const productPages: ProductPage[] = [
         platform: "windows-x64",
         label: "Download for Windows",
         detail: "64-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.8.0-x64.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.9.0-x64.exe",
         size: "52.7 MB",
       },
       {
         platform: "windows-x86",
         label: "Download for Windows (32-bit)",
         detail: "32-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.8.0-x86.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.9.0-x86.exe",
         size: "48.1 MB",
       },
     ],
@@ -153,6 +161,18 @@ export const productPages: ProductPage[] = [
         width: 1060,
         height: 584,
         caption: "Own wallpaper for every desktop",
+      },
+      {
+        src: "/products/screens/multi-desktop-manager/apps-schedule.png",
+        width: 1000,
+        height: 690,
+        caption: "Apps and schedule per desktop (new in 1.9.0)",
+      },
+      {
+        src: "/products/screens/multi-desktop-manager/security.png",
+        width: 1000,
+        height: 690,
+        caption: "Private folder, PIN lock, and encryption (new in 1.9.0)",
       },
       {
         src: "/products/screens/multi-desktop-manager/chat.png",
@@ -210,8 +230,97 @@ export const productPages: ProductPage[] = [
         description:
           "Each Windows user gets their own desktops, and desktop folders can be locked so other users cannot open them.",
       },
+      {
+        title: "Schedule & apps per desktop",
+        description:
+          "Switch to a desktop at set times, and open its programs, files, folders, and web pages automatically.",
+      },
+      {
+        title: "PIN lock & encryption",
+        description:
+          "Ask for a PIN before opening a desktop, and encrypt its files with Windows EFS on Pro editions.",
+      },
+      {
+        title: "Backup, restore & Hindi",
+        description:
+          "Move all desktops to a new PC with one backup file. The full interface is also available in Hindi.",
+      },
     ],
     keywords: ["Multi Desktop Manager", "multiple desktops Windows", "virtual desktop folders", "desktop switcher", "IP chat", "TechVanta Labs"],
+    releases: [
+      {
+        version: "1.9.0",
+        date: "11 October 2026",
+        notes: [
+          "Backup & restore: save every desktop, its wallpaper, and your settings to one .mdmbackup file and restore it on a new PC, choosing the folder for each desktop.",
+          "Schedule: switch to a desktop automatically at set times and days (for example 09:00, Monday to Saturday), with catch-up after the PC was asleep.",
+          "Apps per desktop: open programs, files, folders, and web pages after switching — on every switch, on the first switch of the day, or only by the schedule.",
+          "Default printer per desktop, set after every switch.",
+          "PIN lock: ask for a PIN before switching to, editing, removing, or e-mailing a desktop.",
+          "Optional EFS encryption of a desktop's files on Windows Pro, Enterprise, and Education.",
+          "Full Hindi interface — Settings → General → Language.",
+          "Send logs to support from Settings → Troubleshoot.",
+          "Faster switching on PCs where Explorer's desktop view cannot be read.",
+        ],
+      },
+      {
+        version: "1.8.0",
+        notes: [
+          "New private folder: create desktop folders that other Windows users of the PC can neither see nor open, on any NTFS drive.",
+          "The installer stays per user and refuses system folders such as Program Files.",
+        ],
+      },
+      {
+        version: "1.7",
+        notes: [
+          "7-day free trial and licence keys bound to your PC (1.7.0).",
+          "Compact tray menu for many desktops, grouped by category in a Desktops submenu (1.7.1, 1.7.2).",
+        ],
+      },
+      {
+        version: "1.6",
+        notes: [
+          "IP Chat with PCs on the same Wi-Fi or LAN; the receiver chooses the folder and file names for incoming files (1.6.0).",
+          "Redesigned tray menu and a compact chat window (1.6.2).",
+          "Windows 11 style Settings and Add desktop; chat contacts show user, PC name, IP address, and active desktop (1.6.3).",
+          "Desktop folders private to their Windows user (1.6.4).",
+        ],
+      },
+      {
+        version: "1.5",
+        notes: [
+          "Send files from a desktop to another PC on the same network, encrypted, with a 6-digit confirmation code (1.5.0).",
+          "Search in the file picker; the switcher shows Add, Primary, and Active desktops first (1.5.1).",
+        ],
+      },
+      {
+        version: "1.4.0",
+        notes: ["E-mail a desktop as a ZIP: pick files and folders and attach them to a new e-mail with Ctrl+Alt+M."],
+      },
+      {
+        version: "1.3.0",
+        notes: [
+          "Background per desktop: picture, solid colour, or slideshow.",
+          "Light or dark Windows mode and desktop icon size per desktop.",
+        ],
+      },
+      {
+        version: "1.2.0",
+        notes: ["Screen saver per desktop and a gallery of the built-in Windows wallpapers."],
+      },
+      {
+        version: "1.1.0",
+        notes: ["Icon positions are kept on every switch."],
+      },
+      {
+        version: "1.0",
+        notes: [
+          "First release: several desktops, each a folder on any drive, with the Ctrl+Alt+D switcher and tray menu.",
+          "Windows desktop icons per desktop and a \"Switching to…\" screen while Explorer reloads.",
+          "Search and categories (Home, Work, or your own) in the switcher (1.0.9).",
+        ],
+      },
+    ],
   },
 ];
 

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { DownloadPanel } from "@/components/products/DownloadPanel";
 import { LicenseRequestForm } from "@/components/products/LicenseRequestForm";
+import { ReleaseNotes } from "@/components/products/ReleaseNotes";
 import { ScreenshotGallery } from "@/components/products/ScreenshotGallery";
 import { Container } from "@/components/ui/Container";
 import { getProductPage, productPages } from "@/data/product-pages";
@@ -90,10 +91,27 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 requirements={product.requirements}
               />
               <p className="mt-3 px-1 text-xs leading-5 text-slate-500">{product.installNote}</p>
+              {product.releases?.length ? (
+                <a href="#whats-new" className="mt-2 inline-block px-1 text-sm font-semibold text-blue-700 no-underline hover:text-blue-800">
+                  What&apos;s new in {product.version} →
+                </a>
+              ) : null}
             </div>
           </div>
         </Container>
       </section>
+
+      {product.releases?.length ? (
+        <section id="whats-new" className="anchor-target bg-white pb-10 sm:pb-12 lg:pb-14">
+          <Container>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">What&apos;s New</p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Release notes</h2>
+            <div className="mt-8">
+              <ReleaseNotes title={product.title} releases={product.releases} />
+            </div>
+          </Container>
+        </section>
+      ) : null}
 
       <section id="screenshots" className="anchor-target bg-slate-50/70 py-10 sm:py-12 lg:py-14">
         <Container>
