@@ -121,7 +121,7 @@ export const productPages: ProductPage[] = [
     description:
       "Keep a separate desktop for every client, project, or person. Each desktop is a folder you choose, with its own wallpaper and icon layout, and you switch between them in a second.",
     logo: "/products/multidesktoplogo.png",
-    version: "1.10.0",
+    version: "1.11.0",
     requirements: "Windows 10 or Windows 11 · no admin rights needed",
     supportedPlatforms: ["windows-x64", "windows-x86"],
     downloads: [
@@ -129,14 +129,14 @@ export const productPages: ProductPage[] = [
         platform: "windows-x64",
         label: "Download for Windows",
         detail: "64-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.10.0-x64.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.11.0-x64.exe",
         size: "52.7 MB",
       },
       {
         platform: "windows-x86",
         label: "Download for Windows (32-bit)",
         detail: "32-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.10.0-x86.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.11.0-x86.exe",
         size: "48.1 MB",
       },
     ],
@@ -178,13 +178,19 @@ export const productPages: ProductPage[] = [
         src: "/products/screens/multi-desktop-manager/search.png",
         width: 760,
         height: 560,
-        caption: "Search files in all desktops (new in 1.10.0)",
+        caption: "Search files in all desktops",
       },
       {
         src: "/products/screens/multi-desktop-manager/time-report.png",
         width: 800,
         height: 600,
-        caption: "Time report per desktop (new in 1.10.0)",
+        caption: "Time report per desktop",
+      },
+      {
+        src: "/products/screens/multi-desktop-manager/screenshot-save.png",
+        width: 560,
+        height: 469,
+        caption: "Quick screenshot saved straight into a desktop (new in 1.11.0)",
       },
       {
         src: "/products/screens/multi-desktop-manager/chat.png",
@@ -272,9 +278,36 @@ export const productPages: ProductPage[] = [
         description:
           "See how much time you spend on each desktop by day, week, or month, and export it to Excel.",
       },
+      {
+        title: "Quick panel",
+        description:
+          "A slim handle on the screen edge opens a panel to switch desktops and reach search, capture, notes, and chat in one click.",
+      },
+      {
+        title: "Screenshots & clipboard",
+        description:
+          "Capture an area with Ctrl+Alt+S, or save what you copied, straight into any desktop as a file.",
+      },
+      {
+        title: "Screen recording",
+        description:
+          "Record the screen to an MP4 video with Ctrl+Alt+R, then save it into the desktop of your choice.",
+      },
     ],
     keywords: ["Multi Desktop Manager", "multiple desktops Windows", "virtual desktop folders", "desktop switcher", "IP chat", "TechVanta Labs"],
     releases: [
+      {
+        version: "1.11.0",
+        date: "11 October 2026",
+        notes: [
+          "Quick panel: a slim handle on the right or left screen edge slides in a panel when the mouse rests on it — quick switch between desktops plus tiles for Desktops, Search, Screenshot, Record, Clipboard, Quick note, Notes, Email ZIP, IP Chat, Time, New desktop, and Settings. It never takes the focus, stays out of Alt+Tab and captures, and hides while a full-screen app is in front (Settings → General).",
+          "Quick capture: Ctrl+Alt+S takes a screenshot of an area (drag a rectangle, or click for the whole screen) and saves it as a PNG into the desktop you choose, also copied to the clipboard.",
+          "Save the clipboard into a desktop: a picture becomes a PNG, text a TXT file, and copied files or folders are copied in. Nothing is ever overwritten.",
+          "Quick note: add a line to a desktop's to-do list or note without opening it.",
+          "Screen recording: Ctrl+Alt+R records the screen under the mouse to an H.264 MP4 video with a 3-2-1 countdown and a Stop bar that stays out of the video; then save it into a desktop or discard it. Video only, without sound, for now.",
+          "All new screens are also available in Hindi.",
+        ],
+      },
       {
         version: "1.10.0",
         date: "11 October 2026",
