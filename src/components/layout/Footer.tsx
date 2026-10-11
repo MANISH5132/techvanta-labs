@@ -254,7 +254,7 @@ function FooterAccordion({
 }
 
 export function Footer() {
-  const copyright = `© ${new Date().getFullYear()} TechVanta Labs Pvt Ltd. All Rights Reserved`;
+  const copyright = site.footer.copyright;
 
   return (
     <footer
