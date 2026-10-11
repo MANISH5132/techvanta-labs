@@ -121,7 +121,7 @@ export const productPages: ProductPage[] = [
     description:
       "Keep a separate desktop for every client, project, or person. Each desktop is a folder you choose, with its own wallpaper and icon layout, and you switch between them in a second.",
     logo: "/products/multidesktoplogo.png",
-    version: "1.9.0",
+    version: "1.10.0",
     requirements: "Windows 10 or Windows 11 · no admin rights needed",
     supportedPlatforms: ["windows-x64", "windows-x86"],
     downloads: [
@@ -129,14 +129,14 @@ export const productPages: ProductPage[] = [
         platform: "windows-x64",
         label: "Download for Windows",
         detail: "64-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.9.0-x64.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.10.0-x64.exe",
         size: "52.7 MB",
       },
       {
         platform: "windows-x86",
         label: "Download for Windows (32-bit)",
         detail: "32-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.9.0-x86.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.10.0-x86.exe",
         size: "48.1 MB",
       },
     ],
@@ -166,13 +166,25 @@ export const productPages: ProductPage[] = [
         src: "/products/screens/multi-desktop-manager/apps-schedule.png",
         width: 1000,
         height: 690,
-        caption: "Apps and schedule per desktop (new in 1.9.0)",
+        caption: "Apps and schedule per desktop",
       },
       {
         src: "/products/screens/multi-desktop-manager/security.png",
         width: 1000,
         height: 690,
-        caption: "Private folder, PIN lock, and encryption (new in 1.9.0)",
+        caption: "Private folder, PIN lock, and encryption",
+      },
+      {
+        src: "/products/screens/multi-desktop-manager/search.png",
+        width: 760,
+        height: 560,
+        caption: "Search files in all desktops (new in 1.10.0)",
+      },
+      {
+        src: "/products/screens/multi-desktop-manager/time-report.png",
+        width: 800,
+        height: 600,
+        caption: "Time report per desktop (new in 1.10.0)",
       },
       {
         src: "/products/screens/multi-desktop-manager/chat.png",
@@ -245,9 +257,34 @@ export const productPages: ProductPage[] = [
         description:
           "Move all desktops to a new PC with one backup file. The full interface is also available in Hindi.",
       },
+      {
+        title: "Search all desktops",
+        description:
+          "Find any file or folder in every desktop at once with Ctrl+Alt+F, then open it or jump to its desktop.",
+      },
+      {
+        title: "Notes & to-dos per desktop",
+        description:
+          "Keep a to-do list and a note for each desktop. They open when you switch, and open to-dos show on the switcher.",
+      },
+      {
+        title: "Time report",
+        description:
+          "See how much time you spend on each desktop by day, week, or month, and export it to Excel.",
+      },
     ],
     keywords: ["Multi Desktop Manager", "multiple desktops Windows", "virtual desktop folders", "desktop switcher", "IP chat", "TechVanta Labs"],
     releases: [
+      {
+        version: "1.10.0",
+        date: "11 October 2026",
+        notes: [
+          "Search all desktops: Ctrl+Alt+F (or tray → Search Files…) finds files and folders by name in every desktop at once. Enter opens, Ctrl+Enter shows in folder, Shift+Enter switches to its desktop. Desktops with a PIN are not searched.",
+          "Notes and to-dos per desktop: a small notes window with a to-do list and a free note, saved automatically and shown when you switch to that desktop. Open to-dos appear on the switcher card and in the tray, and are part of backups.",
+          "Time report: minutes spent on each desktop per day while you are active (not locked, asleep, or idle for more than 5 minutes), for today, yesterday, this or last week, and this or last month, with a per-day list and CSV export for Excel. Stored only on this PC and can be turned off or cleared.",
+          "All new screens are also available in Hindi.",
+        ],
+      },
       {
         version: "1.9.0",
         date: "11 October 2026",
