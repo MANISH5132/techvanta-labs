@@ -205,7 +205,7 @@ const products: Product[] = [
     description: "Separate desktops for every client or project on one Windows PC.",
     badge: "Windows",
     accent: "cyan",
-    image: "/products/screens/multi-desktop-manager/switcher.png",
+    image: "/products/screens/multi-desktop-manager/v1.11.1/switcher.png",
     imageAlt: "Multi Desktop Manager desktop switcher screenshot",
     hoverDetails: ["One-click desktop switching", "Own wallpaper per desktop", "IP Chat & file transfer", "Private per Windows user"],
     href: "/products/multi-desktop-manager",
