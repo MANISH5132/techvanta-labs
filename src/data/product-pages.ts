@@ -121,7 +121,7 @@ export const productPages: ProductPage[] = [
     description:
       "Keep a separate desktop for every client, project, or person. Each desktop is a folder you choose, with its own wallpaper and icon layout, and you switch between them in a second.",
     logo: "/products/multidesktoplogo.png",
-    version: "1.11.1",
+    version: "1.11.2",
     requirements: "Windows 10 or Windows 11 · no admin rights needed",
     supportedPlatforms: ["windows-x64", "windows-x86"],
     downloads: [
@@ -129,14 +129,14 @@ export const productPages: ProductPage[] = [
         platform: "windows-x64",
         label: "Download for Windows",
         detail: "64-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.11.1-x64.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.11.2-x64.exe",
         size: "52.8 MB",
       },
       {
         platform: "windows-x86",
         label: "Download for Windows (32-bit)",
         detail: "32-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.11.1-x86.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.11.2-x86.exe",
         size: "48.1 MB",
       },
     ],
@@ -368,6 +368,15 @@ export const productPages: ProductPage[] = [
     ],
     keywords: ["Multi Desktop Manager", "multiple desktops Windows", "virtual desktop folders", "desktop switcher", "IP chat", "TechVanta Labs"],
     releases: [
+      {
+        version: "1.11.2",
+        date: "12 October 2026",
+        notes: [
+          "Fixed: switching desktops could fail and roll back on PCs with many desktop icons, for example when the Desktop is backed up by OneDrive. Shortcuts on the shared Public desktop were wrongly read as the old desktop still being shown.",
+          "Clearer logs when a switch fails, including whether OneDrive or a policy moved the Desktop folder back.",
+          "Smaller log files: a repeated diagnostic line is now written at most once per minute.",
+        ],
+      },
       {
         version: "1.11.1",
         date: "11 October 2026",
