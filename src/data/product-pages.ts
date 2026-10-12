@@ -121,7 +121,7 @@ export const productPages: ProductPage[] = [
     description:
       "Keep a separate desktop for every client, project, or person. Each desktop is a folder you choose, with its own wallpaper and icon layout, and you switch between them in a second.",
     logo: "/products/multidesktoplogo.png",
-    version: "1.11.2",
+    version: "1.12.0",
     requirements: "Windows 10 or Windows 11 · no admin rights needed",
     supportedPlatforms: ["windows-x64", "windows-x86"],
     downloads: [
@@ -129,14 +129,14 @@ export const productPages: ProductPage[] = [
         platform: "windows-x64",
         label: "Download for Windows",
         detail: "64-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.11.2-x64.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.12.0-x64.exe",
         size: "52.8 MB",
       },
       {
         platform: "windows-x86",
         label: "Download for Windows (32-bit)",
         detail: "32-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.11.2-x86.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.12.0-x86.exe",
         size: "48.1 MB",
       },
     ],
@@ -247,10 +247,10 @@ export const productPages: ProductPage[] = [
         caption: "IP Chat on your office network",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/settings.png",
+        src: "/products/screens/multi-desktop-manager/v1.11.1/general-settings.png",
         width: 920,
         height: 640,
-        caption: "Settings",
+        caption: "General settings, including own shortcuts on each desktop",
       },
       {
         src: "/products/screens/multi-desktop-manager/v1.11.1/shortcuts.png",
@@ -293,7 +293,7 @@ export const productPages: ProductPage[] = [
       {
         title: "Separate desktops",
         description:
-          "Each desktop is a folder on any drive. Explorer still works as usual: right-click, new folder, drag and drop.",
+          "Each desktop is a folder on any drive. Explorer still works as usual, and shortcuts installed for all users can stay on the Default desktop only.",
       },
       {
         title: "Own look per desktop",
@@ -368,6 +368,16 @@ export const productPages: ProductPage[] = [
     ],
     keywords: ["Multi Desktop Manager", "multiple desktops Windows", "virtual desktop folders", "desktop switcher", "IP chat", "TechVanta Labs"],
     releases: [
+      {
+        version: "1.12.0",
+        date: "12 October 2026",
+        notes: [
+          "Own shortcuts on each desktop (optional, Settings → General): shortcuts that programs install for all users appear only on the Default desktop, so each desktop shows only its own icons and deleting an icon removes it from that desktop only. Windows asks once for administrator permission; the shared Public desktop files are never changed and other Windows users are not affected.",
+          "When a program is later installed for all users, the app notices its new shortcut and offers to put it on the active desktop.",
+          "Turning the option off, Restore Windows default desktop, and uninstalling bring the shared shortcuts back on every desktop.",
+          "Quick panel: opens only beside the panel (not in the screen corners), stays open while the mouse is on it, and no longer opens and closes in a loop.",
+        ],
+      },
       {
         version: "1.11.2",
         date: "12 October 2026",
