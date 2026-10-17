@@ -121,7 +121,7 @@ export const productPages: ProductPage[] = [
     description:
       "Keep a separate desktop for every client, project, or person. Each desktop is a folder you choose, with its own wallpaper and icon layout, and you switch between them in a second.",
     logo: "/products/multidesktoplogo.png",
-    version: "1.12.0",
+    version: "1.13.0",
     requirements: "Windows 10 or Windows 11 · no admin rights needed",
     supportedPlatforms: ["windows-x64", "windows-x86"],
     downloads: [
@@ -129,14 +129,14 @@ export const productPages: ProductPage[] = [
         platform: "windows-x64",
         label: "Download for Windows",
         detail: "64-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.12.0-x64.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.13.0-x64.exe",
         size: "52.8 MB",
       },
       {
         platform: "windows-x86",
         label: "Download for Windows (32-bit)",
         detail: "32-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.12.0-x86.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.13.0-x86.exe",
         size: "48.1 MB",
       },
     ],
@@ -157,10 +157,16 @@ export const productPages: ProductPage[] = [
         caption: "Quick panel on the screen edge",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/add-desktop.png",
+        src: "/products/screens/multi-desktop-manager/v1.11.1/add-desktop-basic.png",
         width: 1000,
         height: 690,
-        caption: "Add a desktop with any folder",
+        caption: "Add a desktop: name, folder, and icons on one page",
+      },
+      {
+        src: "/products/screens/multi-desktop-manager/v1.11.1/add-desktop-advanced.png",
+        width: 1000,
+        height: 690,
+        caption: "Advanced settings when you need them",
       },
       {
         src: "/products/screens/multi-desktop-manager/v1.11.1/background.png",
@@ -368,6 +374,15 @@ export const productPages: ProductPage[] = [
     ],
     keywords: ["Multi Desktop Manager", "multiple desktops Windows", "virtual desktop folders", "desktop switcher", "IP chat", "TechVanta Labs"],
     releases: [
+      {
+        version: "1.13.0",
+        date: "17 October 2026",
+        notes: [
+          "Simpler Add desktop: the name, the folder, and the Windows desktop icons are on one page, so a new desktop is ready in a few clicks.",
+          "Everything else — background, Windows mode, screen saver and printer, apps and schedule, PIN and privacy, Primary desktop, category, and card colour — is under Advanced settings → Show. The defaults are fine for a new desktop.",
+          "Editing an existing desktop still shows all settings.",
+        ],
+      },
       {
         version: "1.12.0",
         date: "12 October 2026",
