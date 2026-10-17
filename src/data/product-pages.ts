@@ -157,10 +157,10 @@ export const productPages: ProductPage[] = [
         caption: "Quick panel on the screen edge",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/add-desktop-basic.png",
+        src: "/products/screens/multi-desktop-manager/v1.11.1/add-desktop-quick.png",
         width: 1000,
         height: 690,
-        caption: "Add a desktop: name, folder, and icons on one page",
+        caption: "Add a desktop: name, folder, icons, and category on one page",
       },
       {
         src: "/products/screens/multi-desktop-manager/v1.11.1/add-desktop-advanced.png",
@@ -378,8 +378,8 @@ export const productPages: ProductPage[] = [
         version: "1.13.0",
         date: "17 October 2026",
         notes: [
-          "Simpler Add desktop: the name, the folder, and the Windows desktop icons are on one page, so a new desktop is ready in a few clicks.",
-          "Everything else — background, Windows mode, screen saver and printer, apps and schedule, PIN and privacy, Primary desktop, category, and card colour — is under Advanced settings → Show. The defaults are fine for a new desktop.",
+          "Simpler Add desktop: the name, the folder, the Windows desktop icons, and the category are on one page, so a new desktop is ready in a few clicks.",
+          "Everything else — background, Windows mode, screen saver and printer, apps and schedule, PIN and privacy, Primary desktop, and card colour — is under Advanced settings → Show. The defaults are fine for a new desktop.",
           "Editing an existing desktop still shows all settings.",
         ],
       },
