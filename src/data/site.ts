@@ -657,6 +657,13 @@ export const site = {
           ],
         },
         {
+          title: "Grievances",
+          bullets: [
+            "Grievance contact: TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh. E-mail info@techvantalabs.com, phone +91-8109697020.",
+            "We acknowledge a complaint within 48 hours and resolve it within one month of receiving it.",
+          ],
+        },
+        {
           title: "Quality Concerns",
           bullets: [
             "For services, if delivered work does not match agreed requirements, notify us within 12 hours of delivery.",

@@ -145,7 +145,7 @@ export const productPages: ProductPage[] = [
         label: "Download for Windows (32-bit)",
         detail: "32-bit installer · .exe",
         href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.14.0-x86.exe",
-        size: "48.1 MB",
+        size: "48.2 MB",
       },
     ],
     trial: "7-day free trial per PC. When it ends, buy a licence online and enter the key in the licence window.",
