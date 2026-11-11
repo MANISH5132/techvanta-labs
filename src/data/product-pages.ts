@@ -24,6 +24,13 @@ export type ProductRelease = {
   notes: string[];
 };
 
+export type ProductPurchase = {
+  buyUrl: string;
+  summary: string;
+  tiers: { range: string; priceExcl: string; priceIncl: string }[];
+  notes: string[];
+};
+
 export type ProductPage = {
   slug: string;
   title: string;
@@ -35,6 +42,7 @@ export type ProductPage = {
   supportedPlatforms: DownloadPlatform[];
   downloads: ProductDownload[];
   trial: string;
+  purchase?: ProductPurchase;
   installNote: string;
   screenshots: ProductScreenshot[];
   features: { title: string; description: string }[];
@@ -121,7 +129,7 @@ export const productPages: ProductPage[] = [
     description:
       "Keep a separate desktop for every client, project, or person. Each desktop is a folder you choose, with its own wallpaper and icon layout, and you switch between them in a second.",
     logo: "/products/multidesktoplogo.png",
-    version: "1.13.0",
+    version: "1.14.0",
     requirements: "Windows 10 or Windows 11 · no admin rights needed",
     supportedPlatforms: ["windows-x64", "windows-x86"],
     downloads: [
@@ -129,18 +137,33 @@ export const productPages: ProductPage[] = [
         platform: "windows-x64",
         label: "Download for Windows",
         detail: "64-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.13.0-x64.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.14.0-x64.exe",
         size: "52.8 MB",
       },
       {
         platform: "windows-x86",
         label: "Download for Windows (32-bit)",
         detail: "32-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.13.0-x86.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.14.0-x86.exe",
         size: "48.1 MB",
       },
     ],
-    trial: "7-day free trial per PC. Send us the machine code from the licence window to buy a licence key.",
+    trial: "7-day free trial per PC. When it ends, buy a licence online and enter the key in the licence window.",
+    purchase: {
+      buyUrl: "https://multidesk.techvantalabs.com/shop",
+      summary: "Price is per PC. One-time payment, lifetime licence for that PC: it lasts for the life of that PC and this product.",
+      tiers: [
+        { range: "1 to 9 PCs", priceExcl: "Rs 1,499", priceIncl: "Rs 1,768.82" },
+        { range: "10 to 49 PCs", priceExcl: "Rs 1,249", priceIncl: "Rs 1,473.82" },
+        { range: "50 or more PCs", priceExcl: "Rs 999", priceIncl: "Rs 1,178.82" },
+      ],
+      notes: [
+        "Prices are per PC, plus 18% GST. The GST-inclusive price is shown for each pack.",
+        "Launch offers, when running, are shown on the licence portal.",
+        "A licence belongs to the PC's hardware. A Windows reinstall on the same PC keeps the same key. A new PC or a replaced motherboard needs a new licence. Licences are non-refundable and non-transferable.",
+        "Sold by TechVanta Labs Pvt Ltd, GSTIN 23AAMCT5122H1ZG, 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh.",
+      ],
+    },
     installNote:
       "If Windows SmartScreen shows a warning, click More info, then Run anyway. The app never moves, copies, or deletes your files.",
     screenshots: [
@@ -280,7 +303,7 @@ export const productPages: ProductPage[] = [
         src: "/products/screens/multi-desktop-manager/v1.11.1/licence-settings.png",
         width: 920,
         height: 640,
-        caption: "Licence and machine code in Settings",
+        caption: "Licence settings",
       },
       {
         src: "/products/screens/multi-desktop-manager/v1.11.1/licence-trial.png",
@@ -374,6 +397,18 @@ export const productPages: ProductPage[] = [
     ],
     keywords: ["Multi Desktop Manager", "multiple desktops Windows", "virtual desktop folders", "desktop switcher", "IP chat", "TechVanta Labs"],
     releases: [
+      {
+        version: "1.14.0",
+        date: "12 November 2026",
+        notes: [
+          "Your licence is now tied to the PC's hardware. After a Windows reinstall on the same PC, the same key works again, with no new purchase. New keys are issued for the hardware-based machine code.",
+          "Old keys can be exchanged once, free: the licence window now shows an upgrade code. Send the old key and the upgrade code to get a hardware-based key.",
+          "A new PC or a replaced motherboard needs a new licence.",
+          "The licence window is clearer, and you can buy a licence online at multidesk.techvantalabs.com/shop.",
+          "The free trial is 7 days per PC.",
+          "Fixes and small improvements.",
+        ],
+      },
       {
         version: "1.13.0",
         date: "17 October 2026",

@@ -533,6 +533,16 @@ export const site = {
           ],
         },
         {
+          title: "Purchase Terms for Software Licences",
+          bullets: [
+            "Seller: TechVanta Labs Pvt Ltd, GSTIN 23AAMCT5122H1ZG, 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh.",
+            "A licence is sold per PC, for a one-time price plus 18% GST. \"Lifetime\" means the life of that PC and that product, not the life of the buyer.",
+            "A licence belongs to the PC's hardware. A Windows reinstall on the same PC keeps the key; a new PC or a replaced motherboard needs a new licence.",
+            "Licences are non-refundable and non-transferable, as set out in the Cancellation & Refund Policy. Rights that cannot be excluded by law are not affected.",
+            "The notice on this page that terms may change without prior notice does not apply to a licence you have already paid for.",
+          ],
+        },
+        {
           title: "Disclaimers & Liability",
           bullets: [
             "The service is provided as is and as available without warranties of any kind.",
@@ -573,6 +583,7 @@ export const site = {
             "Details you submit directly such as name, email, phone number, organization details, and inquiries.",
             "Basic usage data such as IP address, browser type, device info, pages visited, clicks, and referring URLs.",
             "Cookies and similar technologies may be used to improve experience and personalize content.",
+            "If you buy a licence on the licence portal, it stores your account, order, invoice and machine-code data, to issue the licence and to meet GST and accounting rules.",
           ],
         },
         {
@@ -623,22 +634,32 @@ export const site = {
           title: "General Cancellation",
           bullets: [
             "Cancellation requests must be submitted in writing and reviewed by the support team.",
-            "Cancellations are considered only within 24 hours of purchase and before work begins.",
+            "For services, cancellations are considered only within 24 hours of purchase and before work begins.",
             "Special pricing, promotional, urgent, and same-day services are non-cancellable.",
           ],
         },
         {
-          title: "Refund Policy",
+          title: "Refund Policy for Services",
           bullets: [
-            "Refunds are generally not offered once payment is made, except where this policy allows.",
-            "If a cancellation is approved after work starts, payments may be credited toward future services for a limited period.",
-            "Software, web/app development, cloud work, analytics, consulting, and marketing services are non-refundable once delivered or started.",
+            "For services, refunds are not offered once payment is made, except where this policy allows.",
+            "If a service cancellation is approved after work starts, payments may be credited toward future services for a limited period.",
+            "Web/app development, cloud work, analytics, consulting, and marketing services are non-refundable once delivered or started.",
+          ],
+        },
+        {
+          title: "Software Licences (Multi Desktop Manager)",
+          bullets: [
+            "Licences are non-refundable and non-transferable. The 7-day free trial lets you test before you buy.",
+            "A licence belongs to the PC's hardware. A new PC or a replaced motherboard needs a new licence.",
+            "A Windows reinstall on the same PC keeps the same key for hardware-based keys.",
+            "A payment taken in error (a double charge, or money taken with no order created) is returned to the original payment method.",
+            "Nothing in this policy affects any right that cannot be excluded by law.",
           ],
         },
         {
           title: "Quality Concerns",
           bullets: [
-            "If delivered work does not match agreed requirements, notify us within 12 hours of delivery.",
+            "For services, if delivered work does not match agreed requirements, notify us within 12 hours of delivery.",
             "We may offer clarifications, revisions, or additional support where appropriate.",
             "Refunds are not granted for subjective dissatisfaction or changing expectations.",
           ],

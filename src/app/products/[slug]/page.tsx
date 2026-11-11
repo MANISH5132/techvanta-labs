@@ -147,6 +147,18 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">Licence</p>
               <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Buy a licence for {product.title}</h2>
+              {product.purchase ? (
+                <p className="mt-4 text-base leading-8 text-slate-600">{product.purchase.summary}</p>
+              ) : null}
+              {product.purchase ? (
+                <a
+                  href={product.purchase.buyUrl}
+                  className="mt-4 inline-flex items-center justify-center rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white no-underline transition-colors hover:bg-blue-700"
+                >
+                  Buy licence
+                </a>
+              ) : (
+                <>
               <p className="mt-4 text-base leading-8 text-slate-600">
                 Fill in the form and our team will email you the price and your licence key. Each key is made for one
                 PC, so add the machine code shown in the app&apos;s licence window if you have it.
@@ -162,12 +174,45 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 </a>
                 .
               </p>
+                </>
+              )}
             </div>
             <div className="rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-[0_14px_30px_rgba(15,23,42,0.06)] sm:p-6">
-              <LicenseRequestForm
-                products={productPages.map((item) => item.title)}
-                defaultProduct={product.title}
-              />
+              {product.purchase ? (
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-950">Pricing per PC</h3>
+                  <div className="mt-4 overflow-x-auto">
+                    <table className="w-full text-left text-sm">
+                      <thead>
+                        <tr className="border-b border-slate-200 text-slate-500">
+                          <th className="py-2 pr-3 font-semibold">Pack</th>
+                          <th className="py-2 pr-3 font-semibold">Per PC + 18% GST</th>
+                          <th className="py-2 font-semibold">Per PC incl. GST</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {product.purchase.tiers.map((tier) => (
+                          <tr key={tier.range} className="border-b border-slate-100">
+                            <td className="py-2 pr-3 font-semibold text-slate-950">{tier.range}</td>
+                            <td className="py-2 pr-3 text-slate-700">{tier.priceExcl}</td>
+                            <td className="py-2 text-slate-700">{tier.priceIncl}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+                    {product.purchase.notes.map((note) => (
+                      <li key={note}>{note}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <LicenseRequestForm
+                  products={productPages.map((item) => item.title)}
+                  defaultProduct={product.title}
+                />
+              )}
             </div>
           </div>
         </Container>
