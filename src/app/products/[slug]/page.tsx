@@ -116,7 +116,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
       <section id="screenshots" className="anchor-target bg-slate-50/70 py-10 sm:py-12 lg:py-14">
         <Container>
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">Screenshots</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">{product.tour ? "Product tour" : "Screenshots"}</p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
             {product.tour ? `How ${product.title} works` : `See ${product.title} in action`}
           </h2>
