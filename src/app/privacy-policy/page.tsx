@@ -283,6 +283,16 @@ export default function PrivacyPage() {
               </p>
 
               <h3 className="text-base font-medium text-blue-600 sm:text-lg">
+                Licence Portal and Multi-Desktop Manager App
+              </h3>
+              <BulletList
+                items={[
+                  "If you buy a licence on the licence portal (multidesk.techvantalabs.com), it stores your account, order, invoice and machine-code data, to issue the licence and to meet GST and accounting rules.",
+                  "From version 1.14.1, the Multi-Desktop Manager app may contact multidesk.techvantalabs.com when the PC is online, to read the correct date and record when the free trial started. It sends only an anonymous code made from the PC's hardware ID (a one-way hash), the kind of ID and the app version. The app works offline as before.",
+                ]}
+              />
+
+              <h3 className="text-base font-medium text-blue-600 sm:text-lg">
                 Cookies and Tracking Technologies
               </h3>
               <p>
