@@ -584,6 +584,7 @@ export const site = {
             "Basic usage data such as IP address, browser type, device info, pages visited, clicks, and referring URLs.",
             "Cookies and similar technologies may be used to improve experience and personalize content.",
             "If you buy a licence on the licence portal, it stores your account, order, invoice and machine-code data, to issue the licence and to meet GST and accounting rules.",
+            "From version 1.14.1, Multi-Desktop Manager may contact multidesk.techvantalabs.com when the PC is online, to read the correct date and record when the free trial started. It sends only an anonymous code made from the PC's hardware ID (a one-way hash), the kind of ID and the app version. It works offline as before.",
           ],
         },
         {
