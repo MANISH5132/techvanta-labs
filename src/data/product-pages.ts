@@ -129,7 +129,7 @@ export const productPages: ProductPage[] = [
     description:
       "Keep a separate desktop for every client, project, or person. Each desktop is a folder you choose, with its own wallpaper and icon layout, and you switch between them in a second.",
     logo: "/products/multidesktoplogo.png",
-    version: "1.14.0",
+    version: "1.14.1",
     requirements: "Windows 10 or Windows 11 · no admin rights needed",
     supportedPlatforms: ["windows-x64", "windows-x86"],
     downloads: [
@@ -137,14 +137,14 @@ export const productPages: ProductPage[] = [
         platform: "windows-x64",
         label: "Download for Windows",
         detail: "64-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.14.0-x64.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.14.1-x64.exe",
         size: "52.8 MB",
       },
       {
         platform: "windows-x86",
         label: "Download for Windows (32-bit)",
         detail: "32-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.14.0-x86.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.14.1-x86.exe",
         size: "48.2 MB",
       },
     ],
@@ -393,6 +393,15 @@ export const productPages: ProductPage[] = [
     ],
     keywords: ["Multi Desktop Manager", "multiple desktops Windows", "virtual desktop folders", "desktop switcher", "IP chat", "TechVanta Labs"],
     releases: [
+      {
+        version: "1.14.1",
+        date: "13 November 2026",
+        notes: [
+          "Licence protection: changing the PC's date backwards no longer extends a time-limited licence or the free trial.",
+          "When the PC is online, the app checks the correct date and when its free trial started with multidesk.techvantalabs.com, so reinstalling Windows does not restart the trial. Only an anonymous code made from the PC's hardware is sent. The app works offline as before.",
+          "Paid lifetime licences are not affected.",
+        ],
+      },
       {
         version: "1.14.0",
         date: "12 November 2026",
