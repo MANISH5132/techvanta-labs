@@ -152,14 +152,10 @@ export const productPages: ProductPage[] = [
     purchase: {
       buyUrl: "https://multidesk.techvantalabs.com/shop",
       summary: "Price is per PC. One-time payment, lifetime licence for that PC: it lasts for the life of that PC and this product.",
-      tiers: [
-        { range: "1 to 9 PCs", priceExcl: "Rs 1,499", priceIncl: "Rs 1,768.82" },
-        { range: "10 to 49 PCs", priceExcl: "Rs 1,249", priceIncl: "Rs 1,473.82" },
-        { range: "50 or more PCs", priceExcl: "Rs 999", priceIncl: "Rs 1,178.82" },
-      ],
+      // Packs and prices live only on the licence store, so this page can never show an outdated price.
+      tiers: [],
       notes: [
-        "Prices are per PC, plus 18% GST. The GST-inclusive price is shown for each pack.",
-        "Launch offers, when running, are shown on the licence portal.",
+        "Packs for 1, 10, 50 and 100 PCs, current prices and any running launch offer are shown on the licence store. Prices are plus 18% GST, and a GST invoice is e-mailed after payment.",
         "A licence belongs to the PC's hardware. A Windows reinstall on the same PC keeps the same key. A new PC or a replaced motherboard needs a new licence. Licences are non-refundable and non-transferable.",
         "Sold by TechVanta Labs Pvt Ltd, GSTIN 23AAMCT5122H1ZG, 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh.",
       ],

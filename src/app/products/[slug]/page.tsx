@@ -180,6 +180,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             <div className="rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-[0_14px_30px_rgba(15,23,42,0.06)] sm:p-6">
               {product.purchase ? (
                 <div>
+                  {product.purchase.tiers.length > 0 ? (
+                  <>
                   <h3 className="text-lg font-semibold text-slate-950">Pricing per PC</h3>
                   <div className="mt-4 overflow-x-auto">
                     <table className="w-full text-left text-sm">
@@ -201,6 +203,18 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                       </tbody>
                     </table>
                   </div>
+                  </>
+                  ) : (
+                  <>
+                  <h3 className="text-lg font-semibold text-slate-950">Packs and prices</h3>
+                  <a
+                    href={product.purchase.buyUrl}
+                    className="mt-4 inline-flex items-center justify-center rounded-full border border-blue-600 px-5 py-2.5 text-sm font-semibold text-blue-700 no-underline transition-colors hover:bg-blue-50"
+                  >
+                    See packs and prices on the licence store
+                  </a>
+                  </>
+                  )}
                   <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600">
                     {product.purchase.notes.map((note) => (
                       <li key={note}>{note}</li>
