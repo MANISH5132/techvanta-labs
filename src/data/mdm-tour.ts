@@ -66,8 +66,8 @@ const chapters: ChapterDef[] = [
       },
       {
         file: "notes.png",
-        title: "Notes and to-dos per desktop",
-        text: "Keep a notepad and a to-do list for each desktop, right where you work.",
+        title: "Notes, sticky notes and to-dos per desktop",
+        text: "Each desktop has its own to-do list with priorities, due dates and reminders, plus coloured sticky notes that stay on that desktop. Press Ctrl+Alt+N to add one from anywhere.",
       },
       {
         file: "search.png",

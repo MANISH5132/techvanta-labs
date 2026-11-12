@@ -148,7 +148,7 @@ export const productPages: ProductPage[] = [
     description:
       "Keep a separate desktop for every client, project, or person. Each desktop is a folder you choose, with its own wallpaper and icon layout, and you switch between them in a second.",
     logo: "/products/multidesktoplogo.png",
-    version: "1.14.1",
+    version: "1.15.0",
     requirements: "Windows 10 or Windows 11 · no admin rights needed",
     supportedPlatforms: ["windows-x64", "windows-x86"],
     downloads: [
@@ -156,14 +156,14 @@ export const productPages: ProductPage[] = [
         platform: "windows-x64",
         label: "Download for Windows",
         detail: "64-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.14.1-x64.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.15.0-x64.exe",
         size: "52.8 MB",
       },
       {
         platform: "windows-x86",
         label: "Download for Windows (32-bit)",
         detail: "32-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.14.1-x86.exe",
+        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.15.0-x86.exe",
         size: "48.2 MB",
       },
     ],
@@ -387,7 +387,7 @@ export const productPages: ProductPage[] = [
       {
         title: "Notes & to-dos per desktop",
         description:
-          "Keep a to-do list and a note for each desktop. They open when you switch, and open to-dos show on the switcher.",
+          "Each desktop has its own to-do list (priorities, due dates, reminders, sub-tasks) and coloured sticky notes that appear only on that desktop. Ctrl+Alt+N adds one from anywhere, and open and overdue counts show on the switcher, tray and quick panel.",
       },
       {
         title: "Time report",
@@ -412,6 +412,52 @@ export const productPages: ProductPage[] = [
     ],
     keywords: ["Multi Desktop Manager", "multiple desktops Windows", "virtual desktop folders", "desktop switcher", "IP chat", "TechVanta Labs"],
     releases: [
+      {
+        version: "1.15.0",
+        date: "13 November 2026",
+        summary:
+          "Notes and to-dos are now a real planner for each desktop: a modern hub window, coloured sticky notes on the desktop itself, and to-dos with priorities, due dates and reminders. Your existing notes and to-dos are kept.",
+        sections: [
+          {
+            title: "What's new: the Notes & to-dos hub",
+            items: [
+              "Every desktop has its own hub with two tabs, To-dos and Notes. Open it from the tray menu, the quick panel or the switcher card of the desktop.",
+              "Quick add understands plain words: type \"Call Ravi tomorrow 5pm !high\" and press Enter. The app reads the date, the time and the priority and shows you a preview before adding it. Words like today, tomorrow, a time such as 5pm, and !low, !medium or !high work at the start or end of the text.",
+              "Each to-do can have a priority with a coloured flag, a due date and time, a reminder, one level of sub-tasks and its own note.",
+              "Filters: All, Today, Upcoming, Overdue and Done. Overdue items are shown in red. Finished items fold into a \"Done (n)\" section, and Clear completed tidies the list.",
+              "Drag to reorder. Delete shows an Undo bar, so nothing is lost by a wrong click.",
+              "Reminders: at the due time a small popup reminds you. If you miss it, the item stays in the Overdue filter until you finish it.",
+            ],
+          },
+          {
+            title: "What's new: sticky notes",
+            items: [
+              "Sticky notes float on the desktop itself, like paper notes on a monitor. Choose from six soft colours, add a title, resize them, fold them down to the title, or keep one on top of other windows.",
+              "Simple formatting: bold, italic, bullet lines, and checkbox lines. Type [ ] to start a checkbox and click it to tick it.",
+              "A sticky note belongs to its desktop. It appears when that desktop is active and hides when you switch away. Tick \"Show on all desktops\" for a note you always need.",
+              "Notes save while you type, and each note remembers its position and size.",
+            ],
+          },
+          {
+            title: "Faster to use",
+            items: [
+              "Search across the notes and to-dos of this desktop, or tick All desktops to search everywhere. Desktops locked with a PIN are not searched.",
+              "Keyboard: Ctrl+N new note, Ctrl+T new to-do, Ctrl+F search. Ctrl+Alt+N adds a note or to-do to the active desktop from anywhere in Windows. You can see it in Settings → Keyboard shortcuts.",
+              "Open and overdue counts show in the tray menu, the quick panel and on the desktop cards in the switcher.",
+            ],
+          },
+          {
+            title: "Good to know",
+            items: [
+              "Updating keeps everything: your to-dos come across unchanged, and the old single note of each desktop becomes its first sticky note.",
+              "Backup & restore now includes notes, sticky notes and to-dos. Older backups still restore.",
+              "Every new screen and message is also available in Hindi.",
+              "If you ever go back to version 1.14 or older, sticky notes are not shown there. Keep 1.15 to keep them.",
+            ],
+          },
+        ],
+        notes: [],
+      },
       {
         version: "1.14.1",
         date: "13 November 2026",
@@ -546,21 +592,6 @@ export const productPages: ProductPage[] = [
             items: [
               "When a switch does fail, the log now says why, including whether OneDrive or a company policy moved the Desktop folder back. This makes support much faster.",
               "Smaller log files: a diagnostic line that used to repeat many times is now written at most once per minute.",
-            ],
-          },
-        ],
-        notes: [],
-      },
-      {
-        version: "1.11.1",
-        date: "11 October 2026",
-        summary: "Small visual and translation polish.",
-        sections: [
-          {
-            title: "Improved",
-            items: [
-              "Drop-down menus and lists use the standard Windows icon set, so arrows and empty-state icons look sharp and consistent at every display scale.",
-              "More of the Hindi interface is translated: two privacy status messages, and the None and Other category choices in the desktop editor.",
             ],
           },
         ],
