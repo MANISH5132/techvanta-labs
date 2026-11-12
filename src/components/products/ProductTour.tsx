@@ -15,26 +15,32 @@ export function ProductTour({ appName, chapters }: { appName: string; chapters: 
   const [inView, setInView] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [reduced, setReduced] = useState(true);
+  const [wide, setWide] = useState(false);
   const [lightbox, setLightbox] = useState(false);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const touching = useRef(false);
-  const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const chapter = chapters[chapterIndex]!;
   const step = chapter.steps[stepIndex]!;
   const sizes = chapters.map((c) => c.steps.length);
-  const playing = !userStopped && inView && !reduced && !hovered && !lightbox;
+  const playing = !userStopped && inView && !reduced && wide && !hovered && !lightbox;
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(mq.matches);
+    const wq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => {
+      setReduced(mq.matches);
+      setWide(wq.matches);
+    };
     sync();
     mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    wq.addEventListener("change", sync);
+    return () => {
+      mq.removeEventListener("change", sync);
+      wq.removeEventListener("change", sync);
+    };
   }, []);
 
   useEffect(() => {
@@ -44,15 +50,6 @@ export function ProductTour({ appName, chapters }: { appName: string; chapters: 
     io.observe(el);
     return () => io.disconnect();
   }, []);
-
-  // Keep the active card visible in the swipe row (without scrolling the page).
-  useEffect(() => {
-    if (touching.current) return;
-    const card = cardRefs.current[stepIndex];
-    const row = card?.parentElement;
-    if (!card || !row || row.scrollWidth <= row.clientWidth) return;
-    row.scrollTo({ left: card.offsetLeft - (row.clientWidth - card.offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" });
-  }, [chapterIndex, stepIndex, reduced]);
 
   // Native <dialog> gives a focus trap, Esc handling and focus restore.
   useEffect(() => {
@@ -88,24 +85,25 @@ export function ProductTour({ appName, chapters }: { appName: string; chapters: 
     goChapter(target, true);
   }
 
-  function onRowScroll(event: React.UIEvent<HTMLDivElement>) {
-    if (!touching.current) return;
-    const row = event.currentTarget;
-    if (scrollTimer.current) clearTimeout(scrollTimer.current);
-    scrollTimer.current = setTimeout(() => {
-      const center = row.scrollLeft + row.clientWidth / 2;
-      let best = 0;
-      let bestDistance = Infinity;
-      cardRefs.current.forEach((card, i) => {
-        if (!card || i >= chapter.steps.length) return;
-        const distance = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
-        if (distance < bestDistance) {
-          bestDistance = distance;
-          best = i;
-        }
-      });
-      setStepIndex(best);
-    }, 80);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
+
+  function onPointerDown(event: React.PointerEvent) {
+    swipe.current = { x: event.clientX, y: event.clientY };
+    swiped.current = false;
+  }
+
+  function onPointerUp(event: React.PointerEvent) {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      swiped.current = true;
+      stop();
+      goStep(stepIndex + (dx < 0 ? 1 : -1));
+    }
   }
 
   const image = step.image;
@@ -123,7 +121,7 @@ export function ProductTour({ appName, chapters }: { appName: string; chapters: 
       <div
         role="tablist"
         aria-label={`${appName} guided tour chapters`}
-        className="tour-scroll -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+        className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:flex-wrap"
       >
         {chapters.map((c, i) => {
           const active = i === chapterIndex;
@@ -141,7 +139,7 @@ export function ProductTour({ appName, chapters }: { appName: string; chapters: 
               tabIndex={active ? 0 : -1}
               onClick={() => goChapter(i)}
               onKeyDown={(e) => onTabKey(e, i)}
-              className={`shrink-0 snap-start whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+              className={`min-h-11 rounded-xl border px-3 py-2 text-left text-sm leading-tight lg:rounded-full lg:px-4 lg:py-2.5 lg:text-center lg:whitespace-nowrap font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                 active
                   ? "border-blue-700 bg-blue-700 text-white shadow-sm"
                   : "border-slate-200 bg-white text-slate-700 hover:border-blue-200 hover:text-blue-700"
@@ -154,15 +152,17 @@ export function ProductTour({ appName, chapters }: { appName: string; chapters: 
         })}
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
+      <p className="mt-4 text-[15px] leading-6 text-slate-700 lg:hidden">{chapter.intro}</p>
+
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-6 lg:mt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
         {/* Image (first on mobile, right on desktop) */}
-        <div className="order-1 lg:order-2">
-          <div className="flex min-h-[260px] items-center justify-center rounded-3xl bg-gradient-to-br from-blue-100/80 via-slate-100 to-indigo-100/70 p-4 sm:p-8 lg:min-h-[440px]">
+        <div className="order-1 min-w-0 lg:order-2">
+          <div className="flex items-center justify-center lg:min-h-[440px] lg:rounded-3xl lg:bg-gradient-to-br lg:from-blue-100/80 lg:via-slate-100 lg:to-indigo-100/70 lg:p-8">
             <figure
-              className="w-full overflow-hidden rounded-xl border border-slate-300/70 bg-white shadow-[0_24px_60px_-12px_rgba(15,23,42,0.35)]"
-              style={{ maxWidth: Math.max(image.width, 360) > 1000 ? 1000 : Math.max(image.width, 320) }}
+              className="w-full overflow-hidden rounded-xl border border-slate-300/70 bg-white shadow-md lg:shadow-[0_24px_60px_-12px_rgba(15,23,42,0.35)]"
+              style={{ maxWidth: Math.min(image.width, 1000) }}
             >
-              <div className="flex h-9 items-center gap-2 border-b border-slate-200 bg-slate-100 pl-3 pr-0 text-xs text-slate-600">
+              <div className="hidden h-9 items-center gap-2 border-b border-slate-200 bg-slate-100 pl-3 pr-0 text-xs text-slate-600">
                 <span className="grid h-4 w-4 place-items-center rounded-[4px] bg-blue-600 text-[9px] font-bold text-white" aria-hidden>
                   M
                 </span>
@@ -175,10 +175,18 @@ export function ProductTour({ appName, chapters }: { appName: string; chapters: 
               </div>
               <button
                 type="button"
+                onPointerDown={onPointerDown}
+                onPointerUp={onPointerUp}
+                onPointerCancel={() => (swipe.current = null)}
                 onClick={() => {
+                  if (swiped.current) {
+                    swiped.current = false;
+                    return;
+                  }
                   stop();
                   setLightbox(true);
                 }}
+                style={{ touchAction: "pan-y" }}
                 className="group relative block w-full cursor-zoom-in bg-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-600"
                 aria-label={`Enlarge screenshot: ${step.title}`}
               >
@@ -188,7 +196,7 @@ export function ProductTour({ appName, chapters }: { appName: string; chapters: 
                   alt={image.alt}
                   width={image.width}
                   height={image.height}
-                  sizes={small ? `${image.width}px` : "(max-width: 1024px) 92vw, 700px"}
+                  sizes={small ? `(max-width: 1024px) 100vw, ${image.width}px` : "(max-width: 1024px) 100vw, 700px"}
                   priority={chapterIndex === 0 && stepIndex === 0}
                   className="h-auto w-full"
                 />
@@ -198,13 +206,39 @@ export function ProductTour({ appName, chapters }: { appName: string; chapters: 
               </button>
             </figure>
           </div>
-          <p className="mt-3 text-center text-sm text-slate-600 lg:hidden" aria-hidden>
-            {step.title}
-          </p>
+          <div className="mt-4 lg:hidden" aria-live="polite">
+            <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">
+              Step {stepIndex + 1} of {chapter.steps.length}
+            </p>
+            <h3 className="mt-1 text-lg font-semibold text-slate-900">{step.title}</h3>
+            <p className="mt-1 text-[15px] leading-6 text-slate-600">{step.text}</p>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  stop();
+                  goStep(stepIndex - 1);
+                }}
+                className="min-h-12 rounded-xl border border-slate-300 bg-white text-base font-semibold text-slate-800 active:bg-slate-100"
+              >
+                Previous
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  stop();
+                  goStep(stepIndex + 1);
+                }}
+                className="min-h-12 rounded-xl bg-blue-700 text-base font-semibold text-white active:bg-blue-800"
+              >
+                Next
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Steps */}
-        <div className="order-2 lg:order-1">
+        <div className="order-2 hidden min-w-0 lg:order-1 lg:block">
           {chapters.map((c, ci) => (
             <div
               key={c.id}
@@ -215,33 +249,20 @@ export function ProductTour({ appName, chapters }: { appName: string; chapters: 
             >
               <p className="text-base leading-7 text-slate-700">{c.intro}</p>
               <div
-                onScroll={ci === chapterIndex ? onRowScroll : undefined}
-                onTouchStart={() => {
-                  touching.current = true;
-                  stop();
-                }}
-                onTouchEnd={() => {
-                  setTimeout(() => {
-                    touching.current = false;
-                  }, 400);
-                }}
-                className="tour-scroll -mx-4 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 lg:mx-0 lg:block lg:space-y-2 lg:overflow-visible lg:px-0"
+                className="mt-4 space-y-2"
               >
                 {c.steps.map((s, si) => {
                   const active = ci === chapterIndex && si === stepIndex;
                   return (
                     <button
                       key={s.image.src}
-                      ref={(el) => {
-                        if (ci === chapterIndex) cardRefs.current[si] = el;
-                      }}
-                      type="button"
+                                            type="button"
                       aria-current={active ? "step" : undefined}
                       onClick={() => {
                         stop();
                         goStep(si);
                       }}
-                      className={`relative flex w-[82%] shrink-0 snap-center gap-3 overflow-hidden rounded-2xl border p-4 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-[60%] lg:w-full ${
+                      className={`relative flex w-full gap-3 overflow-hidden rounded-2xl border p-4 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                         active
                           ? "border-blue-300 bg-white shadow-[0_10px_30px_rgba(37,99,235,0.14)]"
                           : "border-slate-200 bg-white/60 hover:border-blue-200 hover:bg-white"
@@ -285,24 +306,7 @@ export function ProductTour({ appName, chapters }: { appName: string; chapters: 
 
           {/* Dots + controls */}
           <div className="mt-3 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-1 lg:hidden" role="group" aria-label="Choose a step">
-              {chapter.steps.map((s, si) => (
-                <button
-                  key={s.image.src}
-                  type="button"
-                  aria-label={`Step ${si + 1}: ${s.title}`}
-                  aria-current={si === stepIndex ? "step" : undefined}
-                  onClick={() => {
-                    stop();
-                    goStep(si);
-                  }}
-                  className="grid h-8 w-6 place-items-center"
-                >
-                  <span className={`block h-2 rounded-full transition-all ${si === stepIndex ? "w-5 bg-blue-700" : "w-2 bg-slate-300"}`} />
-                </button>
-              ))}
-            </div>
-            {!reduced ? (
+            {!reduced && wide ? (
               <button
                 type="button"
                 onClick={() => setUserStopped((v) => !v)}
