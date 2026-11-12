@@ -1,3 +1,5 @@
+import { buildTour } from "./mdm-tour";
+
 // Downloadable desktop products. Installers are not in the repo: they live on the server in
 // /var/www/techvantalabs-downloads and nginx serves that folder at /downloads/.
 
@@ -17,6 +19,14 @@ export type ProductScreenshot = {
   height: number;
   caption: string;
 };
+
+export type TourStep = {
+  title: string;
+  text: string;
+  image: { src: string; width: number; height: number; alt: string };
+};
+
+export type TourChapter = { id: string; title: string; intro: string; steps: TourStep[] };
 
 export type ProductReleaseSection = { title: string; items: string[] };
 
@@ -52,6 +62,8 @@ export type ProductPage = {
   purchase?: ProductPurchase;
   installNote: string;
   screenshots: ProductScreenshot[];
+  /** Optional guided tour; when present it replaces the plain screenshot gallery. */
+  tour?: TourChapter[];
   features: { title: string; description: string }[];
   keywords: string[];
   // Newest first. The first entry is the version offered for download.
@@ -557,6 +569,9 @@ export const productPages: ProductPage[] = [
     ],
   },
 ];
+
+const mdm = productPages.find((p) => p.slug === "multi-desktop-manager");
+if (mdm) mdm.tour = buildTour(mdm.title, "/products/screens/multi-desktop-manager/v1.11.1", mdm.screenshots);
 
 export function getProductPage(slug: string) {
   return productPages.find((product) => product.slug === slug);

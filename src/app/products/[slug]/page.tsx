@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { DownloadPanel } from "@/components/products/DownloadPanel";
 import { LicenseRequestForm } from "@/components/products/LicenseRequestForm";
 import { ReleaseNotes } from "@/components/products/ReleaseNotes";
+import { ProductTour } from "@/components/products/ProductTour";
 import { ScreenshotGallery } from "@/components/products/ScreenshotGallery";
 import { Container } from "@/components/ui/Container";
 import { getProductPage, productPages } from "@/data/product-pages";
@@ -116,9 +117,15 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
       <section id="screenshots" className="anchor-target bg-slate-50/70 py-10 sm:py-12 lg:py-14">
         <Container>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">Screenshots</p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">See {product.title} in action</h2>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+            {product.tour ? `How ${product.title} works` : `See ${product.title} in action`}
+          </h2>
           <div className="mt-8">
-            <ScreenshotGallery title={product.title} screenshots={product.screenshots} />
+            {product.tour ? (
+              <ProductTour appName={product.title} chapters={product.tour} />
+            ) : (
+              <ScreenshotGallery title={product.title} screenshots={product.screenshots} />
+            )}
           </div>
         </Container>
       </section>

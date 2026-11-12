@@ -282,3 +282,19 @@ svg {
     @apply text-lg font-bold tracking-tight sm:text-xl;
   }
 }
+
+/* Guided product tour: progress bar for the autoplay step timer */
+@keyframes tour-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.tour-scroll {
+  scrollbar-width: none;
+}
+.tour-scroll::-webkit-scrollbar {
+  display: none;
+}
