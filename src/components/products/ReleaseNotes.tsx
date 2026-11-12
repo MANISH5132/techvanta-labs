@@ -13,6 +13,21 @@ function NoteList({ notes }: { notes: string[] }) {
   );
 }
 
+function ReleaseBody({ release }: { release: ProductRelease }) {
+  return (
+    <>
+      {release.summary ? <p className="mt-3 text-sm leading-6 text-slate-700">{release.summary}</p> : null}
+      {release.sections?.map((section) => (
+        <div key={section.title} className="mt-5">
+          <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-700">{section.title}</h4>
+          <NoteList notes={section.items} />
+        </div>
+      ))}
+      {release.notes.length ? <NoteList notes={release.notes} /> : null}
+    </>
+  );
+}
+
 export function ReleaseNotes({ title, releases }: { title: string; releases: ProductRelease[] }) {
   const [latest, ...older] = releases;
   if (!latest) return null;
@@ -25,8 +40,8 @@ export function ReleaseNotes({ title, releases }: { title: string; releases: Pro
           <h3 className="text-xl font-semibold tracking-tight text-slate-950">Version {latest.version}</h3>
           {latest.date ? <span className="text-sm text-slate-500">Released {latest.date}</span> : null}
         </div>
-        <p className="mt-2 text-sm text-slate-600">New in this release of {title}:</p>
-        <NoteList notes={latest.notes} />
+        {latest.summary ? null : <p className="mt-2 text-sm text-slate-600">New in this release of {title}:</p>}
+        <ReleaseBody release={latest} />
       </article>
 
       {older.length ? (
@@ -44,7 +59,7 @@ export function ReleaseNotes({ title, releases }: { title: string; releases: Pro
                 </span>
               </summary>
               <div className="px-4 pb-4">
-                <NoteList notes={release.notes} />
+                <ReleaseBody release={release} />
               </div>
             </details>
           ))}

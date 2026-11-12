@@ -18,9 +18,16 @@ export type ProductScreenshot = {
   caption: string;
 };
 
+export type ProductReleaseSection = { title: string; items: string[] };
+
 export type ProductRelease = {
   version: string;
   date?: string;
+  /** One or two sentences: what this release is about, in plain words. */
+  summary?: string;
+  /** Detailed notes in groups such as "What's new", "How to use it", "Fixed", "Good to know". */
+  sections?: ProductReleaseSection[];
+  /** Short notes for releases without sections. */
   notes: string[];
 };
 
@@ -396,59 +403,156 @@ export const productPages: ProductPage[] = [
       {
         version: "1.14.1",
         date: "13 November 2026",
-        notes: [
-          "Licence protection: changing the PC's date backwards no longer extends a time-limited licence or the free trial.",
-          "When the PC is online, the app checks the correct date and when its free trial started with multidesk.techvantalabs.com, so reinstalling Windows does not restart the trial. Only an anonymous code made from the PC's hardware is sent. The app works offline as before.",
-          "Paid lifetime licences are not affected.",
+        summary:
+          "A safety update for licences and the free trial. Nothing changes in how you use your desktops, and paid lifetime licences keep working exactly as before.",
+        sections: [
+          {
+            title: "What's new",
+            items: [
+              "Changing the PC's date backwards no longer gives extra time. Before, someone could set the Windows date to an earlier day to keep a time-limited licence or the 7-day trial running. Now the app compares today's date with the date your key was made and with the last time the app ran. If the date is clearly earlier, it asks you to set the correct date and time.",
+              "Reinstalling or formatting Windows no longer restarts the free trial. When the PC is online, the app records with our server the day this PC's trial started, using the PC's hardware code. After a fresh Windows install, the app finds the original start day again, so the trial continues from where it was instead of starting a new 7 days.",
+              "The correct date is checked online. When the PC is online, the app also reads the correct date from our server, once after start-up and then once a day. If the PC clock is more than a day and a half behind, the same date message appears.",
+            ],
+          },
+          {
+            title: "Your privacy",
+            items: [
+              "Only three things are sent: an anonymous code made from the PC's hardware with a one-way hash (the real hardware ID cannot be worked out from it), whether it is a hardware or a Windows code, and the app version.",
+              "No name, e-mail, files, desktop names or usage data are sent. Our server does not store your IP address.",
+              "This is described in the licence window, in the licence terms (EULA) and in our Privacy Policy.",
+            ],
+          },
+          {
+            title: "Good to know",
+            items: [
+              "The app still works fully offline. If there is no internet, or our server cannot be reached, the app simply skips the online check. You never see an error for it.",
+              "Paid lifetime licences are not affected. The date rule only matters for time-limited keys and the free trial.",
+              "Small time changes are ignored: time zones, daylight saving and small clock corrections (up to 36 hours) do not trigger the message.",
+              "If you see the date message, set the correct date and time in Windows (Settings → Time & language → Date & time → Set time automatically) and open the app again.",
+            ],
+          },
         ],
+        notes: [],
       },
       {
         version: "1.14.0",
         date: "12 November 2026",
-        notes: [
-          "Your licence is now tied to the PC's hardware. After a Windows reinstall on the same PC, the same key works again, with no new purchase. New keys are issued for the hardware-based machine code.",
-          "Old keys can be exchanged once, free: the licence window now shows an upgrade code. Send the old key and the upgrade code to get a hardware-based key.",
-          "A new PC or a replaced motherboard needs a new licence.",
-          "The licence window is clearer, and you can buy a licence online at multidesk.techvantalabs.com/shop.",
-          "The free trial is 7 days per PC.",
-          "Fixes and small improvements.",
+        summary:
+          "Your licence now belongs to the PC itself, not to the Windows installation. You can reinstall Windows on the same PC and keep using the same key.",
+        sections: [
+          {
+            title: "What's new",
+            items: [
+              "Hardware-based machine code. The machine code shown in the licence window is now made from the PC's hardware (the motherboard's ID), read without administrator rights. Codes made this way start with H-. Because the hardware does not change when Windows is reinstalled, a key made for this code keeps working after a reinstall or format of the same PC, with no new purchase.",
+              "If a PC does not report a hardware ID, the app falls back to the motherboard serial number and, as a last resort, to the Windows ID (code starting with F-). Such keys may need a free exchange after a reinstall.",
+              "Free one-time exchange for older keys. Keys bought before 1.14.0 were made for the Windows ID, which changes when Windows is reinstalled. The licence window now shows an upgrade code. Send the old key and the upgrade code (or use Swap old key on the licence store) to get a new hardware-based key once, free of charge.",
+              "Buy online. You can now buy a licence on multidesk.techvantalabs.com/shop with UPI, card or net banking (Razorpay), get a GST invoice by e-mail, and make the key yourself by pasting the machine code. Packs for 1, 10, 50 and 100 PCs are available.",
+              "A clearer licence window shows your status (trial, licensed or ended), the machine code with a Copy button, the days left in the trial and where to buy.",
+            ],
+          },
+          {
+            title: "Changed",
+            items: [
+              "The free trial is 7 days per PC.",
+              "The licence terms (EULA) now explain the same-PC rule: a licence is for one PC and cannot be refunded or transferred. Reinstalling Windows on that PC is fine, but a new PC or a replaced motherboard needs a new licence.",
+              "Old keys keep working on the same Windows installation. Nothing stops working when you update.",
+            ],
+          },
+          {
+            title: "Fixed",
+            items: [
+              "The licence record is kept in several places and repaired automatically. A partly deleted or damaged record no longer removes a paid key, and the best valid key on the PC is always the one used.",
+              "The command-line tool (mdm status) only reads the licence and never changes it.",
+            ],
+          },
         ],
+        notes: [],
       },
       {
         version: "1.13.0",
         date: "17 October 2026",
-        notes: [
-          "Simpler Add desktop: the name, the folder, the Windows desktop icons, and the category are on one page, so a new desktop is ready in a few clicks.",
-          "Everything else — background, Windows mode, screen saver and printer, apps and schedule, PIN and privacy, Primary desktop, and card colour — is under Advanced settings → Show. The defaults are fine for a new desktop.",
-          "Editing an existing desktop still shows all settings.",
+        summary: "Creating a new desktop is now much quicker: only the basics are asked first.",
+        sections: [
+          {
+            title: "What's new",
+            items: [
+              "A simpler Add desktop page. It shows only what you need to start: the desktop's name, its folder, which Windows desktop icons to show (This PC, Recycle Bin, etc.) and a category such as Work, Study or Personal. Click Create and the desktop is ready.",
+              "Everything else is under Advanced settings → Show: background and Windows colour mode, screen saver and default printer, apps to open and schedule, PIN lock and privacy, Primary desktop, and the card colour. The defaults are sensible, so most people never need to open it.",
+            ],
+          },
+          {
+            title: "Good to know",
+            items: [
+              "When you edit an existing desktop, all settings are still shown on one page, as before.",
+              "Nothing changes for desktops you already have.",
+            ],
+          },
         ],
+        notes: [],
       },
       {
         version: "1.12.0",
         date: "12 October 2026",
-        notes: [
-          "Own shortcuts on each desktop (optional, Settings → General): shortcuts that programs install for all users appear only on the Default desktop, so each desktop shows only its own icons and deleting an icon removes it from that desktop only. Windows asks once for administrator permission; the shared Public desktop files are never changed and other Windows users are not affected.",
-          "When a program is later installed for all users, the app notices its new shortcut and offers to put it on the active desktop.",
-          "Turning the option off, Restore Windows default desktop, and uninstalling bring the shared shortcuts back on every desktop.",
-          "Quick panel: opens only beside the panel (not in the screen corners), stays open while the mouse is on it, and no longer opens and closes in a loop.",
+        summary:
+          "Each desktop can now show only its own icons, and the quick panel on the screen edge behaves calmly.",
+        sections: [
+          {
+            title: "What's new: own shortcuts on each desktop",
+            items: [
+              "Why: programs that install for all users put their shortcuts in Windows' shared Public desktop. Windows shows those shortcuts on every desktop, and deleting one there deleted it everywhere.",
+              "What it does: turn on Settings → General → Own shortcuts on each desktop. The shared shortcuts are then shown only on your Default desktop, every other desktop shows only its own icons, and deleting an icon removes it from that desktop only.",
+              "Windows asks once for administrator permission when you turn it on. This is the only feature that asks for it, and only if you choose to use it.",
+              "Safe by design: the shared Public desktop files are never changed, moved or deleted, and other Windows users of the PC are not affected.",
+              "When a program is later installed for all users, the app notices its new shortcut and offers to add it to the desktop you are using.",
+              "Turning the option off, using Restore Windows default desktop, or uninstalling the app brings the shared shortcuts back on every desktop.",
+            ],
+          },
+          {
+            title: "Fixed: quick panel",
+            items: [
+              "The quick panel now opens only when the mouse rests on the screen edge next to the panel, not in the screen corners.",
+              "It stays open while the mouse is on it and closes smoothly when you move away.",
+              "It no longer opens and closes again and again when the mouse stays on the screen edge.",
+            ],
+          },
         ],
+        notes: [],
       },
       {
         version: "1.11.2",
         date: "12 October 2026",
-        notes: [
-          "Fixed: switching desktops could fail and roll back on PCs with many desktop icons, for example when the Desktop is backed up by OneDrive. Shortcuts on the shared Public desktop were wrongly read as the old desktop still being shown.",
-          "Clearer logs when a switch fails, including whether OneDrive or a policy moved the Desktop folder back.",
-          "Smaller log files: a repeated diagnostic line is now written at most once per minute.",
+        summary: "A reliability fix for switching desktops on PCs with many icons or a OneDrive-backed Desktop.",
+        sections: [
+          {
+            title: "Fixed",
+            items: [
+              "Switching desktops could fail and roll back to the previous desktop on some PCs, for example when the Desktop is backed up by OneDrive or has many icons. After a switch, the app checks that Windows really shows the new desktop. It wrongly counted shortcuts from the shared Public desktop (which Windows shows on every desktop) as signs that the old desktop was still visible. Those shortcuts are now ignored, and the check looks at how many of each desktop's own icons are visible instead of single names.",
+            ],
+          },
+          {
+            title: "Improved",
+            items: [
+              "When a switch does fail, the log now says why, including whether OneDrive or a company policy moved the Desktop folder back. This makes support much faster.",
+              "Smaller log files: a diagnostic line that used to repeat many times is now written at most once per minute.",
+            ],
+          },
         ],
+        notes: [],
       },
       {
         version: "1.11.1",
         date: "11 October 2026",
-        notes: [
-          "Clearer icons in drop-down menus and lists, using the standard Windows icon set.",
-          "More of the Hindi interface translated: two privacy status messages and the None and Other category choices in the desktop editor.",
+        summary: "Small visual and translation polish.",
+        sections: [
+          {
+            title: "Improved",
+            items: [
+              "Drop-down menus and lists use the standard Windows icon set, so arrows and empty-state icons look sharp and consistent at every display scale.",
+              "More of the Hindi interface is translated: two privacy status messages, and the None and Other category choices in the desktop editor.",
+            ],
+          },
         ],
+        notes: [],
       },
     ],
   },
