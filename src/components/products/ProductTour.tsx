@@ -200,7 +200,7 @@ export function ProductTour({ appName, chapters }: { appName: string; chapters: 
                   priority={chapterIndex === 0 && stepIndex === 0}
                   className="h-auto w-full"
                 />
-                <span className="pointer-events-none absolute right-2 bottom-2 rounded-full bg-slate-900/75 px-3 py-1 text-xs font-semibold text-white opacity-90 transition-opacity group-hover:opacity-100">
+                <span className="pointer-events-none absolute right-2 top-2 rounded-full bg-slate-900/75 px-3 py-1 text-xs font-semibold text-white opacity-90 transition-opacity group-hover:opacity-100">
                   Zoom
                 </span>
               </button>
