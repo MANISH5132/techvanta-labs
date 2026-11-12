@@ -231,6 +231,28 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           </div>
         </Container>
       </section>
+      {product.slug === "multi-desktop-manager" ? (
+        <section id="mac" className="anchor-target bg-white pb-12 sm:pb-14 lg:pb-16">
+          <Container>
+            <div className="flex flex-col gap-5 rounded-[1.75rem] border border-slate-200 bg-slate-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">Using a Mac?</p>
+                <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">We are considering a Mac version</h2>
+                <p className="mt-2 text-sm leading-7 text-slate-600">
+                  A separate desktop per project, with its own icons, wallpaper and apps, switched from the menu bar. Leave your
+                  e-mail and we will write once when it is ready. No date or price is promised yet.
+                </p>
+              </div>
+              <a
+                href="https://multidesk.techvantalabs.com/mac?src=website"
+                className="inline-flex shrink-0 items-center justify-center rounded-full bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white no-underline transition-colors hover:bg-slate-800"
+              >
+                Notify me about the Mac version
+              </a>
+            </div>
+          </Container>
+        </section>
+      ) : null}
     </div>
   );
 }
