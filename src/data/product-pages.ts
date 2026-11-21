@@ -77,10 +77,11 @@ export type ProductPage = {
  * (new installer names and download folder) and shows its release notes at the top. While false, the page offers 1.15.0
  * exactly as before. Fill in `date` of the 2.0.0 notes when flipping it.
  */
-export const PDS_2_RELEASED = false;
+export const PDS_2_RELEASED = true;
 
 const pds2Release: ProductRelease = {
   version: "2.0.0",
+  date: "22 November 2026",
   summary:
     "Multi-Desktop Manager is now Personal Desktop Screen. What you create is a Screen, licences come in three plans, and the licence window shows your plan and screens. Update over version 1.15 and everything stays as it is.",
   sections: [
@@ -222,11 +223,11 @@ export const productPages: ProductPage[] = [
     trial: "7-day free trial per PC. When it ends, buy a licence online and enter the key in the licence window.",
     purchase: {
       buyUrl: "https://multidesk.techvantalabs.com/shop",
-      summary: "Price is per PC. One-time payment, lifetime licence for that PC: it lasts for the life of that PC and this product.",
+      summary: "Price is per PC and depends on the plan and the number of PCs. One-time payment, lifetime licence for that PC: it lasts for the life of that PC and this product.",
       // Packs and prices live only on the licence store, so this page can never show an outdated price.
       tiers: [],
       notes: [
-        "Packs for 1, 10, 50 and 100 PCs, current prices and any running launch offer are shown on the licence store. Prices are plus 18% GST, and a GST invoice is e-mailed after payment.",
+        "Three plans (Basic, Standard, Pro) for individuals and institutions. Every licence includes 1 screen and you can add more screens. Current prices and any running offer are shown on the licence store. Prices are plus 18% GST, and a GST invoice is e-mailed after payment.",
         "A licence belongs to the PC's hardware. A Windows reinstall on the same PC keeps the same key. A new PC or a replaced motherboard needs a new licence. Licences are non-refundable and non-transferable.",
         "Sold by TechVanta Labs Pvt Ltd, GSTIN 23AAMCT5122H1ZG, 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh.",
       ],
@@ -629,27 +630,6 @@ export const productPages: ProductPage[] = [
               "The quick panel now opens only when the mouse rests on the screen edge next to the panel, not in the screen corners.",
               "It stays open while the mouse is on it and closes smoothly when you move away.",
               "It no longer opens and closes again and again when the mouse stays on the screen edge.",
-            ],
-          },
-        ],
-        notes: [],
-      },
-      {
-        version: "1.11.2",
-        date: "12 October 2026",
-        summary: "A reliability fix for switching desktops on PCs with many icons or a OneDrive-backed Desktop.",
-        sections: [
-          {
-            title: "Fixed",
-            items: [
-              "Switching desktops could fail and roll back to the previous desktop on some PCs, for example when the Desktop is backed up by OneDrive or has many icons. After a switch, the app checks that Windows really shows the new desktop. It wrongly counted shortcuts from the shared Public desktop (which Windows shows on every desktop) as signs that the old desktop was still visible. Those shortcuts are now ignored, and the check looks at how many of each desktop's own icons are visible instead of single names.",
-            ],
-          },
-          {
-            title: "Improved",
-            items: [
-              "When a switch does fail, the log now says why, including whether OneDrive or a company policy moved the Desktop folder back. This makes support much faster.",
-              "Smaller log files: a diagnostic line that used to repeat many times is now written at most once per minute.",
             ],
           },
         ],
