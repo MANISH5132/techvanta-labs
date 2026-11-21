@@ -57,11 +57,11 @@ const slides: Slide[] = [
     imageAlt: "Pharmacy store shelves stocked with medicines",
   },
   {
-    label: "Multi Desktop Manager",
-    heading: "Many Desktops, One Windows PC",
-    rightTitle: "Smart Desktop Switching for Windows",
+    label: "Personal Desktop Screen",
+    heading: "Your Space. Your Files. Your Control.",
+    rightTitle: "Smart Screen Switching for Windows",
     description:
-      "Keep a separate desktop for every client, project, or person — each with its own folder, wallpaper, and icon layout — and switch in a second. Chat and share files with other PCs on your network, securely.",
+      "Keep a separate Screen for every client, project, or person — each with its own folder, wallpaper, and icon layout — and switch in a second. Chat and share files with other PCs on your network, securely.",
     image: sliderImages.products.multiDesktop,
     imageAlt: "Windows PC on a clean desk with a keyboard and speakers",
   },

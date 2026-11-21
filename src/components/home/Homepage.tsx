@@ -201,14 +201,14 @@ const products: Product[] = [
     href: "/products/lekha-erp",
   },
   {
-    title: "Multi Desktop Manager",
-    description: "Separate desktops for every client or project on one Windows PC.",
+    title: "Personal Desktop Screen",
+    description: "Your Space. Your Files. Your Control. A separate Screen for every client or project on one Windows PC.",
     badge: "Windows",
     accent: "cyan",
     image: "/products/screens/multi-desktop-manager/v1.11.1/switcher.png",
-    imageAlt: "Multi Desktop Manager desktop switcher screenshot",
-    hoverDetails: ["One-click desktop switching", "Own wallpaper per desktop", "IP Chat & file transfer", "Private per Windows user"],
-    href: "/products/multi-desktop-manager",
+    imageAlt: "Personal Desktop Screen switcher screenshot",
+    hoverDetails: ["One-click Screen switching", "Own wallpaper per Screen", "IP Chat & file transfer", "Private per Windows user"],
+    href: "/products/personal-desktop-screen",
   },
 ];
 

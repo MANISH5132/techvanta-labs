@@ -26,7 +26,7 @@ const productHoverImages: Record<string, string> = {
     "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=80",
   "Lekha ERP":
     "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1400&q=80",
-  "Multi Desktop Manager":
+  "Personal Desktop Screen":
     "https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=1400&q=80",
 };
 
@@ -48,7 +48,7 @@ const productLogoByTitle: Record<string, string> = {
   MyMeet: "/products/mymeetlogo.png",
   TicketDesk24: "/products/ticketdesk24.png",
   "Lekha ERP": "/products/lekhalogo.png",
-  "Multi Desktop Manager": "/products/multidesktoplogo.png",
+  "Personal Desktop Screen": "/products/multidesktoplogo.png",
 };
 
 function ProductIcon({ kind }: { kind: string }) {
@@ -323,9 +323,9 @@ function SpotlightCard({
 export function generateMetadata(): Metadata {
   return buildPageMetadata({
     title: "Products | TechVanta Labs",
-    description: "Product spotlight for VoiceCraft AI, MyMeet, TicketDesk24, Lekha ERP for pharmacy stores, and Multi Desktop Manager by TechVanta Labs.",
+    description: "Product spotlight for VoiceCraft AI, MyMeet, TicketDesk24, Lekha ERP for pharmacy stores, and Personal Desktop Screen (formerly Multi-Desktop Manager) by TechVanta Labs.",
     pathname: "/products",
-    keywords: ["TechVanta Labs products", "SaaS products", "VoiceCraft AI", "AI voice agent", "helpdesk", "video meetings", "Lekha ERP", "pharmacy software", "pharmacy billing", "GST billing", "Multi Desktop Manager"],
+    keywords: ["TechVanta Labs products", "SaaS products", "VoiceCraft AI", "AI voice agent", "helpdesk", "video meetings", "Lekha ERP", "pharmacy software", "pharmacy billing", "GST billing", "Personal Desktop Screen"],
   });
 }
 

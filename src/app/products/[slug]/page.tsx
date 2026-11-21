@@ -60,6 +60,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">{product.tagline}</p>
                   <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">{product.title}</h1>
+                  {product.formerName ? <p className="mt-1 text-sm text-slate-500">Formerly {product.formerName}</p> : null}
                 </div>
               </div>
               <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">{product.description}</p>
@@ -107,6 +108,9 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           <Container>
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">What&apos;s New</p>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Release notes</h2>
+            {product.formerName ? (
+              <p className="mt-2 text-sm text-slate-500">Earlier versions were released as {product.formerName}, and their notes keep that name.</p>
+            ) : null}
             <div className="mt-8">
               <ReleaseNotes title={product.title} releases={product.releases} />
             </div>
@@ -238,7 +242,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           </div>
         </Container>
       </section>
-      {product.slug === "multi-desktop-manager" ? (
+      {product.slug === "personal-desktop-screen" ? (
         <section id="mac" className="anchor-target bg-white pb-12 sm:pb-14 lg:pb-16">
           <Container>
             <div className="flex flex-col gap-5 rounded-[1.75rem] border border-slate-200 bg-slate-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
@@ -246,7 +250,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">Using a Mac?</p>
                 <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">We are considering a Mac version</h2>
                 <p className="mt-2 text-sm leading-7 text-slate-600">
-                  A separate desktop per project, with its own icons, wallpaper and apps, switched from the menu bar. Leave your
+                  A separate Screen per project, with its own icons, wallpaper and apps, switched from the menu bar. Leave your
                   e-mail and we will write once when it is ready. No date or price is promised yet.
                 </p>
               </div>

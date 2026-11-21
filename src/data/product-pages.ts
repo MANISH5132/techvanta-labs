@@ -52,6 +52,8 @@ export type ProductPage = {
   slug: string;
   title: string;
   tagline: string;
+  /** Previous product name, shown as a small "Formerly ..." note. */
+  formerName?: string;
   description: string;
   logo: string;
   version: string;
@@ -142,11 +144,12 @@ export const productPages: ProductPage[] = [
     keywords: ["Lekha ERP", "pharmacy software", "medical store software", "pharmacy billing software", "GST billing", "batch and expiry tracking"],
   },
   {
-    slug: "multi-desktop-manager",
-    title: "Multi Desktop Manager",
-    tagline: "Several desktops on one Windows PC",
+    slug: "personal-desktop-screen",
+    title: "Personal Desktop Screen",
+    tagline: "Your Space. Your Files. Your Control.",
+    formerName: "Multi-Desktop Manager",
     description:
-      "Keep a separate desktop for every client, project, or person. Each desktop is a folder you choose, with its own wallpaper and icon layout, and you switch between them in a second.",
+      "Create Your Personal Desktop Screen to Protect & Manage Important Files. Keep a separate Screen for every client, project, or person. Each Screen is a folder you choose, with its own wallpaper and icon layout, and you switch between them in a second.",
     logo: "/products/multidesktoplogo.png",
     version: "1.15.0",
     requirements: "Windows 10 or Windows 11 · no admin rights needed",
@@ -186,7 +189,7 @@ export const productPages: ProductPage[] = [
         src: "/products/screens/multi-desktop-manager/v1.11.1/switcher.png",
         width: 1600,
         height: 900,
-        caption: "Desktop switcher (Ctrl+Alt+D)",
+        caption: "Screen switcher (Ctrl+Alt+D)",
       },
       {
         src: "/products/screens/multi-desktop-manager/v1.11.1/quick-panel.png",
@@ -198,7 +201,7 @@ export const productPages: ProductPage[] = [
         src: "/products/screens/multi-desktop-manager/v1.11.1/add-desktop-quick.png",
         width: 1000,
         height: 690,
-        caption: "Add a desktop: name, folder, icons, and category on one page",
+        caption: "Add a screen: name, folder, icons, and category on one page",
       },
       {
         src: "/products/screens/multi-desktop-manager/v1.11.1/add-desktop-advanced.png",
@@ -210,7 +213,7 @@ export const productPages: ProductPage[] = [
         src: "/products/screens/multi-desktop-manager/v1.11.1/background.png",
         width: 1000,
         height: 690,
-        caption: "Background per desktop",
+        caption: "Background per screen",
       },
       {
         src: "/products/screens/multi-desktop-manager/v1.11.1/desktop-icons.png",
@@ -228,7 +231,7 @@ export const productPages: ProductPage[] = [
         src: "/products/screens/multi-desktop-manager/v1.11.1/apps-schedule.png",
         width: 1000,
         height: 690,
-        caption: "Apps and schedule per desktop",
+        caption: "Apps and schedule per screen",
       },
       {
         src: "/products/screens/multi-desktop-manager/v1.11.1/security.png",
@@ -240,31 +243,31 @@ export const productPages: ProductPage[] = [
         src: "/products/screens/multi-desktop-manager/v1.11.1/notes.png",
         width: 380,
         height: 520,
-        caption: "Notes and to-dos per desktop",
+        caption: "Notes and to-dos per screen",
       },
       {
         src: "/products/screens/multi-desktop-manager/v1.11.1/search.png",
         width: 760,
         height: 560,
-        caption: "Search files in all desktops",
+        caption: "Search files in all screens",
       },
       {
         src: "/products/screens/multi-desktop-manager/v1.11.1/time-report.png",
         width: 800,
         height: 600,
-        caption: "Time report per desktop",
+        caption: "Time report per screen",
       },
       {
         src: "/products/screens/multi-desktop-manager/v1.11.1/screenshot-save.png",
         width: 560,
         height: 476,
-        caption: "Quick screenshot saved into a desktop",
+        caption: "Quick screenshot saved into a screen",
       },
       {
         src: "/products/screens/multi-desktop-manager/v1.11.1/email-popup.png",
         width: 640,
         height: 594,
-        caption: "E-mail a desktop as ZIP",
+        caption: "E-mail a screen as ZIP",
       },
       {
         src: "/products/screens/multi-desktop-manager/v1.11.1/file-search.png",
@@ -294,7 +297,7 @@ export const productPages: ProductPage[] = [
         src: "/products/screens/multi-desktop-manager/v1.11.1/general-settings.png",
         width: 920,
         height: 640,
-        caption: "General settings, including own shortcuts on each desktop",
+        caption: "General settings, including own shortcuts on each screen",
       },
       {
         src: "/products/screens/multi-desktop-manager/v1.11.1/shortcuts.png",
@@ -335,14 +338,14 @@ export const productPages: ProductPage[] = [
     ],
     features: [
       {
-        title: "Separate desktops",
+        title: "Separate screens",
         description:
-          "Each desktop is a folder on any drive. Explorer still works as usual, and shortcuts installed for all users can stay on the Default desktop only.",
+          "Each screen is a folder on any drive. Explorer still works as usual, and shortcuts installed for all users can stay on the Windows default desktop only.",
       },
       {
-        title: "Own look per desktop",
+        title: "Own look per screen",
         description:
-          "Wallpaper, slideshow, light or dark mode, desktop icons, and screen saver are saved for each desktop.",
+          "Wallpaper, slideshow, light or dark mode, desktop icons, and screen saver are saved for each screen.",
       },
       {
         title: "Quick switching",
@@ -355,62 +358,62 @@ export const productPages: ProductPage[] = [
           "Chat and send files or folders to other PCs on the same Wi-Fi or LAN, encrypted, with a 6-digit confirmation code.",
       },
       {
-        title: "E-mail a desktop as ZIP",
+        title: "E-mail a screen as ZIP",
         description:
-          "Pick files and folders from a desktop and attach them as one ZIP to a new e-mail with Ctrl+Alt+M.",
+          "Pick files and folders from a screen and attach them as one ZIP to a new e-mail with Ctrl+Alt+M.",
       },
       {
         title: "Private per Windows user",
         description:
-          "Each Windows user gets their own desktops, and desktop folders can be locked so other users cannot open them.",
+          "Each Windows user gets their own screens, and screen folders can be locked so other users cannot open them.",
       },
       {
-        title: "Schedule & apps per desktop",
+        title: "Schedule & apps per screen",
         description:
-          "Switch to a desktop at set times, and open its programs, files, folders, and web pages automatically.",
+          "Switch to a screen at set times, and open its programs, files, folders, and web pages automatically.",
       },
       {
         title: "PIN lock & encryption",
         description:
-          "Ask for a PIN before opening a desktop, and encrypt its files with Windows EFS on Pro editions.",
+          "Ask for a PIN before opening a screen, and encrypt its files with Windows EFS on Pro editions.",
       },
       {
         title: "Backup, restore & Hindi",
         description:
-          "Move all desktops to a new PC with one backup file. The full interface is also available in Hindi.",
+          "Move all screens to a new PC with one backup file. The full interface is also available in Hindi.",
       },
       {
-        title: "Search all desktops",
+        title: "Search all screens",
         description:
-          "Find any file or folder in every desktop at once with Ctrl+Alt+F, then open it or jump to its desktop.",
+          "Find any file or folder in every screen at once with Ctrl+Alt+F, then open it or jump to its screen.",
       },
       {
-        title: "Notes & to-dos per desktop",
+        title: "Notes & to-dos per screen",
         description:
-          "Each desktop has its own to-do list (priorities, due dates, reminders, sub-tasks) and coloured sticky notes that appear only on that desktop. Ctrl+Alt+N adds one from anywhere, and open and overdue counts show on the switcher, tray and quick panel.",
+          "Each screen has its own to-do list (priorities, due dates, reminders, sub-tasks) and coloured sticky notes that appear only on that screen. Ctrl+Alt+N adds one from anywhere, and open and overdue counts show on the switcher, tray and quick panel.",
       },
       {
         title: "Time report",
         description:
-          "See how much time you spend on each desktop by day, week, or month, and export it to Excel.",
+          "See how much time you spend on each screen by day, week, or month, and export it to Excel.",
       },
       {
         title: "Quick panel",
         description:
-          "A slim handle on the screen edge opens a panel to switch desktops and reach search, capture, notes, and chat in one click.",
+          "A slim handle on the screen edge opens a panel to switch screens and reach search, capture, notes, and chat in one click.",
       },
       {
         title: "Screenshots & clipboard",
         description:
-          "Capture an area with Ctrl+Alt+S, or save what you copied, straight into any desktop as a file.",
+          "Capture an area with Ctrl+Alt+S, or save what you copied, straight into any screen as a file.",
       },
       {
         title: "Screen recording",
         description:
-          "Record the screen to an MP4 video with Ctrl+Alt+R, then save it into the desktop of your choice.",
+          "Record the screen to an MP4 video with Ctrl+Alt+R, then save it into the screen of your choice.",
       },
     ],
-    keywords: ["Multi Desktop Manager", "multiple desktops Windows", "virtual desktop folders", "desktop switcher", "IP chat", "TechVanta Labs"],
+    keywords: ["Personal Desktop Screen", "Multi-Desktop Manager", "multiple screens Windows", "virtual desktop folders", "screen switcher", "IP chat", "TechVanta Labs"],
     releases: [
       {
         version: "1.15.0",
@@ -601,7 +604,7 @@ export const productPages: ProductPage[] = [
   },
 ];
 
-const mdm = productPages.find((p) => p.slug === "multi-desktop-manager");
+const mdm = productPages.find((p) => p.slug === "personal-desktop-screen");
 if (mdm) mdm.tour = buildTour(mdm.title, "/products/screens/multi-desktop-manager/v1.11.1", mdm.screenshots);
 
 export function getProductPage(slug: string) {

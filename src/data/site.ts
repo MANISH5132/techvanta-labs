@@ -106,7 +106,7 @@ export const site = {
         { title: "MyMeet", description: "Video meetings with smart attendance tracking." },
         { title: "TicketDesk24", description: "AI-powered helpdesk and ticket management for modern teams." },
         { title: "Lekha ERP", description: "Pharmacy ERP for medical stores — billing, batch and expiry tracking, and accounting." },
-        { title: "Multi Desktop Manager", description: "Separate desktops for every client or project on one Windows PC." },
+        { title: "Personal Desktop Screen", description: "Your Space. Your Files. Your Control. A separate Screen for every client or project on one Windows PC." },
       ],
     },
     whyChooseUsPreview: {
@@ -326,17 +326,17 @@ export const site = {
       },
       {
         icon: "Desktop",
-        title: "Multi Desktop Manager",
+        title: "Personal Desktop Screen",
         description:
-          "Windows app that keeps several desktops on one PC — each with its own folder, wallpaper, and icon layout.",
-        href: "/products/multi-desktop-manager",
+          "Windows app that keeps several Screens on one PC — each with its own folder, wallpaper, and icon layout.",
+        href: "/products/personal-desktop-screen",
         summary:
-          "Switch between work, client, and personal desktops in a second, chat with PCs on your network, and send files securely over Wi-Fi or LAN.",
+          "Switch between work, client, and personal Screens in a second, chat with PCs on your network, and send files securely over Wi-Fi or LAN.",
         spotlight: "",
         features: [
-          "One-click desktop switching with own wallpaper",
+          "One-click Screen switching with own wallpaper",
           "IP Chat and file transfer on the local network",
-          "Private desktops for every Windows user",
+          "Private Screens for every Windows user",
         ],
       },
     ],
@@ -584,7 +584,7 @@ export const site = {
             "Basic usage data such as IP address, browser type, device info, pages visited, clicks, and referring URLs.",
             "Cookies and similar technologies may be used to improve experience and personalize content.",
             "If you buy a licence on the licence portal, it stores your account, order, invoice and machine-code data, to issue the licence and to meet GST and accounting rules.",
-            "From version 1.14.1, Multi-Desktop Manager may contact multidesk.techvantalabs.com when the PC is online, to read the correct date and record when the free trial started. It sends only an anonymous code made from the PC's hardware ID (a one-way hash), the kind of ID and the app version. It works offline as before.",
+            "From version 1.14.1, Personal Desktop Screen (formerly Multi-Desktop Manager) may contact multidesk.techvantalabs.com when the PC is online, to read the correct date and record when the free trial started. It sends only an anonymous code made from the PC's hardware ID (a one-way hash), the kind of ID and the app version. It works offline as before.",
           ],
         },
         {
@@ -648,7 +648,7 @@ export const site = {
           ],
         },
         {
-          title: "Software Licences (Multi Desktop Manager)",
+          title: "Software Licences (Personal Desktop Screen)",
           bullets: [
             "Licences are non-refundable and non-transferable. The 7-day free trial lets you test before you buy.",
             "A licence belongs to the PC's hardware. A new PC or a replaced motherboard needs a new licence.",

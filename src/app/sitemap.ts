@@ -7,7 +7,7 @@ const routes = [
   "/services",
   "/products",
   "/products/lekha-erp",
-  "/products/multi-desktop-manager",
+  "/products/personal-desktop-screen",
   "/expertise",
   "/why-choose-us",
   "/contact",
