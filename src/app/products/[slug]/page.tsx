@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { DownloadPanel } from "@/components/products/DownloadPanel";
 import { LicenseRequestForm } from "@/components/products/LicenseRequestForm";
+import { PlansSection } from "@/components/products/PlansSection";
 import { ReleaseNotes } from "@/components/products/ReleaseNotes";
 import { ProductTour } from "@/components/products/ProductTour";
 import { ScreenshotGallery } from "@/components/products/ScreenshotGallery";
@@ -12,6 +13,7 @@ import { Container } from "@/components/ui/Container";
 import { getProductPage, productPages } from "@/data/product-pages";
 import { site } from "@/data/site";
 import { licenseMailtoHref } from "@/lib/license-mailto";
+import { loadPlanPricing } from "@/lib/pds-pricing";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -26,7 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!product) return {};
 
   return buildPageMetadata({
-    title: `${product.title} — ${product.tagline} | TechVanta Labs`,
+    // The root layout adds " | TechVanta Labs", so it is not added here.
+    title: `${product.title} — ${product.tagline}`,
     description: `${product.description} Download the free trial and request a licence.`,
     pathname: `/products/${product.slug}`,
     keywords: product.keywords,
@@ -37,6 +40,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const { slug } = await params;
   const product = getProductPage(slug);
   if (!product) notFound();
+  const hasPlans = product.slug === "personal-desktop-screen";
+  const pricing = hasPlans ? await loadPlanPricing() : null;
 
   return (
     <div className="bg-white text-slate-950">
@@ -71,6 +76,14 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 >
                   Buy a Licence
                 </a>
+                {hasPlans ? (
+                  <a
+                    href="#plans"
+                    className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-200 hover:text-blue-700"
+                  >
+                    See Plans
+                  </a>
+                ) : null}
                 <a
                   href="#screenshots"
                   className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-200 hover:text-blue-700"
@@ -151,6 +164,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           </div>
         </Container>
       </section>
+
+      {hasPlans ? <PlansSection productTitle={product.title} pricing={pricing} /> : null}
 
       <section id="licence" className="anchor-target bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_70%)] py-10 sm:py-12 lg:py-14">
         <Container>

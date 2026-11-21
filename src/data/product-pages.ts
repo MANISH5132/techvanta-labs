@@ -72,6 +72,70 @@ export type ProductPage = {
   releases?: ProductRelease[];
 };
 
+/**
+ * Personal Desktop Screen 2.0.0 is built but not released. Flip this to true on release day: the page then offers 2.0.0
+ * (new installer names and download folder) and shows its release notes at the top. While false, the page offers 1.15.0
+ * exactly as before. Fill in `date` of the 2.0.0 notes when flipping it.
+ */
+export const PDS_2_RELEASED = false;
+
+const pds2Release: ProductRelease = {
+  version: "2.0.0",
+  summary:
+    "Multi-Desktop Manager is now Personal Desktop Screen. What you create is a Screen, licences come in three plans, and the licence window shows your plan and screens. Update over version 1.15 and everything stays as it is.",
+  sections: [
+    {
+      title: "What's new",
+      items: [
+        "New name: Personal Desktop Screen. The app, the installer, the tray menu and the licence store use the new name. The command-line tool is still called mdm.",
+        "Screens. What you used to call a desktop is now called a Screen everywhere in the app, in English and in Hindi. Windows' own desktop keeps its name: you can still restore the Windows default desktop at any time.",
+        "Plans. Licences now come as Basic, Standard or Pro. Every licence includes 1 screen, and you can add more screens any time. The plan decides which features are on: Basic has separate screens, the PIN-locked private folder, notes and to-dos. Standard adds apps and schedule, search, screenshots, time report, backup and restore, own shortcuts and encryption. Pro adds sending files on your network, IP Chat, screen recording, e-mail as ZIP, organisation keys and priority support.",
+        "A clearer licence window. It shows your plan, how many screens you have used out of the screens you have bought, and a button to upgrade.",
+        "Upgrade when you need more. Add screens or move to a higher plan from the licence window or your account on the licence store. You get a new key for the same PC.",
+      ],
+    },
+    {
+      title: "Updating from 1.15",
+      items: [
+        "Run the new installer over your existing installation. It is an in-place upgrade: your screens, settings, notes, to-dos and licence stay as they are. No uninstall is needed.",
+        "The Start menu shortcut gets the new name. Your files are never moved, copied or deleted.",
+      ],
+    },
+    {
+      title: "Good to know",
+      items: [
+        "Your existing licence keys keep working as full licences, with unlimited screens and every feature.",
+        "New keys, bought under the plans, need version 2.0.0 or later. An older version cannot read them, so update first.",
+        "If a licence ever allows fewer screens than you have created, nothing is deleted or moved. The extra screens are only locked until you add screens or a key that covers them, and the Windows default desktop is always reachable.",
+        "Every new screen and message is also available in Hindi.",
+      ],
+    },
+  ],
+  notes: [],
+};
+
+function pdsDownloads(): ProductDownload[] {
+  const file = PDS_2_RELEASED
+    ? (arch: string) => `/downloads/personal-desktop-screen/PersonalDesktopScreenSetup-2.0.0-${arch}.exe`
+    : (arch: string) => `/downloads/multi-desktop-manager/MultiDesktopSetup-1.15.0-${arch}.exe`;
+  return [
+    {
+      platform: "windows-x64",
+      label: "Download for Windows",
+      detail: "64-bit installer · .exe",
+      href: file("x64"),
+      size: "52.8 MB",
+    },
+    {
+      platform: "windows-x86",
+      label: "Download for Windows (32-bit)",
+      detail: "32-bit installer · .exe",
+      href: file("x86"),
+      size: "48.2 MB",
+    },
+  ];
+}
+
 export const productPages: ProductPage[] = [
   {
     slug: "lekha-erp",
@@ -151,25 +215,10 @@ export const productPages: ProductPage[] = [
     description:
       "Create Your Personal Desktop Screen to Protect & Manage Important Files. Keep a separate Screen for every client, project, or person. Each Screen is a folder you choose, with its own wallpaper and icon layout, and you switch between them in a second.",
     logo: "/products/multidesktoplogo.png",
-    version: "1.15.0",
+    version: PDS_2_RELEASED ? "2.0.0" : "1.15.0",
     requirements: "Windows 10 or Windows 11 · no admin rights needed",
     supportedPlatforms: ["windows-x64", "windows-x86"],
-    downloads: [
-      {
-        platform: "windows-x64",
-        label: "Download for Windows",
-        detail: "64-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.15.0-x64.exe",
-        size: "52.8 MB",
-      },
-      {
-        platform: "windows-x86",
-        label: "Download for Windows (32-bit)",
-        detail: "32-bit installer · .exe",
-        href: "/downloads/multi-desktop-manager/MultiDesktopSetup-1.15.0-x86.exe",
-        size: "48.2 MB",
-      },
-    ],
+    downloads: pdsDownloads(),
     trial: "7-day free trial per PC. When it ends, buy a licence online and enter the key in the licence window.",
     purchase: {
       buyUrl: "https://multidesk.techvantalabs.com/shop",
@@ -338,6 +387,11 @@ export const productPages: ProductPage[] = [
     ],
     features: [
       {
+        title: "Plans and your licence window",
+        description:
+          "Choose Basic, Standard or Pro, with 1 screen included and more screens any time. From version 2.0.0 the licence window shows your plan and the screens you have used, and lets you upgrade.",
+      },
+      {
         title: "Separate screens",
         description:
           "Each screen is a folder on any drive. Explorer still works as usual, and shortcuts installed for all users can stay on the Windows default desktop only.",
@@ -415,6 +469,7 @@ export const productPages: ProductPage[] = [
     ],
     keywords: ["Personal Desktop Screen", "Multi-Desktop Manager", "multiple screens Windows", "virtual desktop folders", "screen switcher", "IP chat", "TechVanta Labs"],
     releases: [
+      ...(PDS_2_RELEASED ? [pds2Release] : []),
       {
         version: "1.15.0",
         date: "13 November 2026",
