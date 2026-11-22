@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const DEFAULT_SITE_URL = "https://techvanta-labs.vercel.app";
+const DEFAULT_SITE_URL = "https://techvantalabs.com";
 
 export function getSiteUrl(): URL {
   const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -30,15 +30,19 @@ export function buildPageMetadata({
   keywords,
   ogImagePath = "/opengraph-image",
 }: BuildMetadataInput): Metadata {
+  // The root layout title template adds " | TechVanta Labs" to the page title, so strip it here to avoid a doubled suffix.
+  // Social cards have no template, so they get the full title.
+  const pageTitle = title.replace(/\s*\|\s*TechVanta Labs$/, "");
+  const socialTitle = `${pageTitle} | TechVanta Labs`;
   return {
-    title,
+    title: pageTitle,
     description,
     keywords,
     alternates: {
       canonical: pathname,
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url: pathname,
       images: [
@@ -46,13 +50,13 @@ export function buildPageMetadata({
           url: ogImagePath,
           width: 1200,
           height: 630,
-          alt: title,
+          alt: socialTitle,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       images: [ogImagePath],
     },

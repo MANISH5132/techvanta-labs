@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return buildPageMetadata({
     // The root layout adds " | TechVanta Labs", so it is not added here.
     title: `${product.title} — ${product.tagline}`,
-    description: `${product.description} Download the free trial and request a licence.`,
+    description: `${product.description} Download the free trial and ${product.purchase ? "buy a licence on the licence store" : "request a licence"}.`,
     pathname: `/products/${product.slug}`,
     keywords: product.keywords,
   });
@@ -109,6 +109,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               {product.releases?.length ? (
                 <a href="#whats-new" className="mt-2 inline-block px-1 text-sm font-semibold text-blue-700 no-underline hover:text-blue-800">
                   What&apos;s new in {product.version} →
+                </a>
+              ) : null}
+              {hasPlans ? (
+                <a href="#mac" className="mt-2 block px-1 text-sm font-semibold text-blue-700 no-underline hover:text-blue-800">
+                  Using a Mac? →
                 </a>
               ) : null}
             </div>
@@ -232,12 +237,12 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   </>
                   ) : (
                   <>
-                  <h3 className="text-lg font-semibold text-slate-950">Packs and prices</h3>
+                  <h3 className="text-lg font-semibold text-slate-950">Plans and prices</h3>
                   <a
                     href={product.purchase.buyUrl}
                     className="mt-4 inline-flex items-center justify-center rounded-full border border-blue-600 px-5 py-2.5 text-sm font-semibold text-blue-700 no-underline transition-colors hover:bg-blue-50"
                   >
-                    See packs and prices on the licence store
+                    See plans and prices on the licence store
                   </a>
                   </>
                   )}

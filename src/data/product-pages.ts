@@ -430,7 +430,7 @@ export const productPages: ProductPage[] = [
       {
         title: "PIN lock & encryption",
         description:
-          "Ask for a PIN before opening a screen, and encrypt its files with Windows EFS on Pro editions.",
+          "Ask for a PIN before opening a screen, and encrypt its files with Windows EFS (this needs a Windows edition with EFS: Windows Pro, Enterprise or Education).",
       },
       {
         title: "Backup, restore & Hindi",
@@ -563,7 +563,7 @@ export const productPages: ProductPage[] = [
               "Hardware-based machine code. The machine code shown in the licence window is now made from the PC's hardware (the motherboard's ID), read without administrator rights. Codes made this way start with H-. Because the hardware does not change when Windows is reinstalled, a key made for this code keeps working after a reinstall or format of the same PC, with no new purchase.",
               "If a PC does not report a hardware ID, the app falls back to the motherboard serial number and, as a last resort, to the Windows ID (code starting with F-). Such keys may need a free exchange after a reinstall.",
               "Free one-time exchange for older keys. Keys bought before 1.14.0 were made for the Windows ID, which changes when Windows is reinstalled. The licence window now shows an upgrade code. Send the old key and the upgrade code (or use Swap old key on the licence store) to get a new hardware-based key once, free of charge.",
-              "Buy online. You can now buy a licence on multidesk.techvantalabs.com/shop with UPI, card or net banking (Razorpay), get a GST invoice by e-mail, and make the key yourself by pasting the machine code. Packs for 1, 10, 50 and 100 PCs are available.",
+              "Buy online. You can now buy a licence on multidesk.techvantalabs.com/shop with UPI, card or net banking (Razorpay), get a GST invoice by e-mail, and make the key yourself by pasting the machine code.",
               "A clearer licence window shows your status (trial, licensed or ended), the machine code with a Copy button, the days left in the trial and where to buy.",
             ],
           },

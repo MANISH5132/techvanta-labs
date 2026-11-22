@@ -173,9 +173,9 @@ export function formatValidTill(iso: string | null): string | null {
   return new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date(iso));
 }
 
-/** The link to the store for one plan. */
-export function storePlanHref(code: PlanCode): string {
-  return `${PDS_STORE_URL}?plan=${code}`;
+/** Link to the plans on the licence store. The store has no per-plan link yet, so every plan goes to its plans section. */
+export function storePlansHref(): string {
+  return `${PDS_STORE_URL}#plans`;
 }
 
 /** Server only. Reads the price list (cached for 10 minutes). Never throws; null means "show no numbers". */

@@ -476,7 +476,7 @@ export const site = {
   },
   footer: {
     tagline: "Forging The Future of Intelligent Technology",
-    copyright: "© 2025 TechVanta Labs Pvt Ltd. All Rights Reserved",
+    copyright: `© ${new Date().getFullYear()} TechVanta Labs Pvt Ltd. All Rights Reserved`,
     legalLinks: [
       { label: "Terms & Conditions", href: "/terms-and-conditions" },
       { label: "Privacy Policy", href: "/privacy-policy" },

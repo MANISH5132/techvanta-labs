@@ -331,21 +331,22 @@ export function ProductTour({ appName, chapters }: { appName: string; chapters: 
           if (e.key === "ArrowRight") goStep(stepIndex + 1);
           if (e.key === "ArrowLeft") goStep(stepIndex - 1);
         }}
-        className="m-auto max-h-[100dvh] w-full max-w-none bg-transparent p-0 backdrop:bg-slate-950/85 backdrop:backdrop-blur-sm"
+        className="m-auto max-h-[100dvh] w-full max-w-none overflow-y-auto bg-transparent p-0 backdrop:bg-slate-950/85 backdrop:backdrop-blur-sm"
       >
         {lightbox ? (
-          <div className="flex min-h-[100dvh] flex-col items-center justify-center p-4" onClick={(e) => e.target === e.currentTarget && setLightbox(false)}>
+          <div className="flex min-h-[100dvh] flex-col items-center justify-center p-2 sm:p-4" onClick={(e) => e.target === e.currentTarget && setLightbox(false)}>
             <Image
               src={image.src}
               alt={image.alt}
               width={image.width}
               height={image.height}
               sizes="100vw"
-              className="h-auto max-h-[76vh] w-auto max-w-full rounded-xl shadow-2xl"
+              className="h-auto w-full rounded-lg shadow-2xl sm:max-h-[76vh] sm:w-auto sm:max-w-full sm:rounded-xl"
             />
             <p className="mt-4 text-center text-sm text-white/90">
               {step.title} · {stepIndex + 1} / {chapter.steps.length}
             </p>
+            <p className="mt-1 text-center text-xs text-white/60 sm:hidden">Pinch to zoom, drag to scroll</p>
             <div className="mt-3 flex gap-2">
               <button type="button" onClick={() => goStep(stepIndex - 1)} className="min-h-10 rounded-full border border-white/30 px-4 text-sm font-semibold text-white hover:bg-white/10">
                 Previous

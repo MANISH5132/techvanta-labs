@@ -10,7 +10,7 @@ import {
   formatValidTill,
   onePcTier,
   planPriceLine,
-  storePlanHref,
+  storePlansHref,
   tierLabel,
   type BuyerCategory,
   type PlanPrice,
@@ -99,7 +99,7 @@ export function PlansSection({ productTitle, pricing }: { productTitle: string; 
                   </p>
                 ) : null}
                 {line ? (
-                  <a href={storePlanHref(plan.code)} className={`mt-4 self-start ${linkButton}`}>
+                  <a href={storePlansHref()} className={`mt-4 self-start ${linkButton}`}>
                     See {plan.name} on the store
                   </a>
                 ) : null}
@@ -120,42 +120,72 @@ export function PlansSection({ productTitle, pricing }: { productTitle: string; 
                 const rows = pricing.tiers.filter((tier) => tier.category === category);
                 if (rows.length === 0) return null;
                 return (
-                  <div key={category} className="overflow-x-auto rounded-[1.4rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-                    <table className="w-full min-w-[26rem] border-collapse text-left text-sm">
-                      <caption className="pb-3 text-left text-base font-bold tracking-tight text-slate-950">{categoryTitle[category]}</caption>
-                      <thead>
-                        <tr className="border-b border-slate-300 text-xs uppercase tracking-wide text-slate-500">
-                          <th scope="col" className="py-2 pr-2 font-semibold">
-                            PCs in the order
-                          </th>
-                          {pdsPlans.map((plan) => (
-                            <th key={plan.code} scope="col" className="px-1 py-2 text-right font-semibold">
-                              {plan.name}
-                            </th>
-                          ))}
-                          <th scope="col" className="py-2 pl-1 text-right font-semibold">
-                            Extra screen
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {rows.map((tier) => (
-                          <tr key={`${tier.category}-${tier.minPcs}`} className="border-b border-slate-100 last:border-b-0">
-                            <th scope="row" className="py-2.5 pr-2 font-medium text-slate-700">
-                              {tierLabel(tier)}
-                            </th>
-                            {PLAN_CODES.map((code) => (
-                              <td key={code} className="px-1 py-2.5 text-right tabular-nums">
-                                <Money price={tier.plans[code]} />
-                              </td>
+                  <div key={category} className="rounded-[1.4rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                    <h4 id={`price-${category}`} className="pb-3 text-base font-bold tracking-tight text-slate-950">
+                      {categoryTitle[category]}
+                    </h4>
+
+                    {/* Small screens: one stacked card per band, so nothing scrolls sideways. */}
+                    <div className="space-y-3 sm:hidden">
+                      {rows.map((tier) => (
+                        <div key={`${tier.category}-${tier.minPcs}`} className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+                          <p className="text-sm font-semibold text-slate-950">{tierLabel(tier)}</p>
+                          <dl className="mt-2 divide-y divide-slate-200 text-sm">
+                            {pdsPlans.map((plan) => (
+                              <div key={plan.code} className="flex items-baseline justify-between gap-3 py-1.5">
+                                <dt className="text-slate-600">{plan.name}</dt>
+                                <dd className="tabular-nums">
+                                  <Money price={tier.plans[plan.code]} />
+                                </dd>
+                              </div>
                             ))}
-                            <td className="py-2.5 pl-1 text-right tabular-nums">
-                              <Money price={tier.screen} />
-                            </td>
+                            <div className="flex items-baseline justify-between gap-3 py-1.5">
+                              <dt className="text-slate-600">Each extra screen</dt>
+                              <dd className="tabular-nums">
+                                <Money price={tier.screen} />
+                              </dd>
+                            </div>
+                          </dl>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="hidden overflow-x-auto sm:block">
+                      <table aria-labelledby={`price-${category}`} className="w-full border-collapse text-left text-sm">
+                        <thead>
+                          <tr className="border-b border-slate-300 text-xs uppercase tracking-wide text-slate-500">
+                            <th scope="col" className="py-2 pr-2 font-semibold">
+                              PCs in the order
+                            </th>
+                            {pdsPlans.map((plan) => (
+                              <th key={plan.code} scope="col" className="px-1 py-2 text-right font-semibold">
+                                {plan.name}
+                              </th>
+                            ))}
+                            <th scope="col" className="py-2 pl-1 text-right font-semibold">
+                              Extra screen
+                            </th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody>
+                          {rows.map((tier) => (
+                            <tr key={`${tier.category}-${tier.minPcs}`} className="border-b border-slate-100 last:border-b-0">
+                              <th scope="row" className="py-2.5 pr-2 font-medium text-slate-700">
+                                {tierLabel(tier)}
+                              </th>
+                              {PLAN_CODES.map((code) => (
+                                <td key={code} className="px-1 py-2.5 text-right tabular-nums">
+                                  <Money price={tier.plans[code]} />
+                                </td>
+                              ))}
+                              <td className="py-2.5 pl-1 text-right tabular-nums">
+                                <Money price={tier.screen} />
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 );
               })}

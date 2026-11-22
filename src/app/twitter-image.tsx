@@ -90,7 +90,7 @@ export default function TwitterImage() {
           }}
         >
           <span>Bhopal, India</span>
-          <span>techvanta-labs.vercel.app</span>
+          <span>techvantalabs.com</span>
         </div>
       </div>
     ),

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/ui/Container";
@@ -286,7 +287,7 @@ export default function TermsPage() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <InfoCard icon={<DocumentIcon />} label="Document" value="TechVanta Labs Terms" />
             <InfoCard icon={<GlobeIcon />} label="Website" value={site.contactInfo.website} />
-            <InfoCard icon={<CalendarIcon />} label="Last Updated" value="24/05/2026" />
+            <InfoCard icon={<CalendarIcon />} label="Last Updated" value="23 November 2026" />
             <InfoCard icon={<ScaleIcon />} label="Jurisdiction" value="Bhopal, Madhya Pradesh, India" />
           </div>
 
@@ -467,6 +468,27 @@ export default function TermsPage() {
               </p>
             </TermsSection>
 
+            <TermsSection icon={<DocumentIcon />} title="Software Licences (Personal Desktop Screen)">
+              <p>These terms apply when you buy a licence for Personal Desktop Screen on our licence store.</p>
+              <BulletList
+                items={[
+                  "Seller: TechVanta Labs Pvt Ltd, GSTIN 23AAMCT5122H1ZG, 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh.",
+                  "A licence is sold per PC, for a one-time price plus 18% GST. “Lifetime” means the life of that PC and that product, not the life of the buyer.",
+                  "A licence belongs to the PC's hardware. A Windows reinstall on the same PC keeps the key; a new PC or a replaced motherboard needs a new licence.",
+                  "Licences are non-refundable and non-transferable, as set out in the Cancellation & Refund Policy. A payment taken in error (a double charge, or money taken with no order created) is returned to the original payment method. Rights that cannot be excluded by law are not affected.",
+                  "The licence terms (EULA) shown when you install the app also apply to your use of the software.",
+                  "The notice on this page that these Terms may change without prior notice does not apply to a licence you have already paid for.",
+                ]}
+              />
+              <p>
+                Read the{" "}
+                <Link href="/cancellation-refund-policy" className="font-medium text-blue-600 no-underline transition-colors hover:text-blue-700">
+                  Cancellation & Refund Policy
+                </Link>{" "}
+                for details.
+              </p>
+            </TermsSection>
+
             <TermsSection icon={<GavelIcon />} title="Governing Law & Jurisdiction">
               <p>
                 These Terms & Conditions shall be governed by and interpreted in accordance with the laws of India,
@@ -481,8 +503,9 @@ export default function TermsPage() {
 
             <TermsSection icon={<DocumentIcon />} title="Entire Agreement">
               <p>
-                These Terms & Conditions, together with our Privacy Policy and any executed agreements, proposals,
-                Statements of Work, or service contracts, constitute the complete and entire agreement between the
+                These Terms & Conditions, together with our Privacy Policy, our Cancellation & Refund Policy, the licence
+                terms (EULA) of Personal Desktop Screen, and any executed agreements, proposals, Statements of Work, or
+                service contracts, constitute the complete and entire agreement between the
                 user and TechVanta Labs concerning the use of the Services.
               </p>
               <p>

@@ -203,7 +203,8 @@ svg {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 40;
+  /* Behind the page content (the content wrapper is z-10), never over text, tables or images. */
+  z-index: 0;
   opacity: 0.18;
   width: 100vw;
   height: 100vh;
