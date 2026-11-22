@@ -3,14 +3,39 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { pdsBuyers, pdsGovernmentServices, pdsPlanFeatures, pdsPlans } from "@/data/pds-plans";
 import {
+  BUYER_CATEGORIES,
   PDS_STORE_URL,
   PLAN_CODES,
   formatRupees,
   formatValidTill,
+  onePcTier,
   planPriceLine,
   storePlanHref,
+  tierLabel,
+  type BuyerCategory,
+  type PlanPrice,
   type PlanPricing,
 } from "@/lib/pds-pricing";
+
+const categoryTitle: Record<BuyerCategory, string> = {
+  individual: "Individual (a person buying in their own name)",
+  institutional: "Institution (company, school, office, government body)",
+};
+
+function Money({ price }: { price: PlanPrice | null | undefined }) {
+  if (!price) return <span className="text-slate-300">–</span>;
+  return (
+    <>
+      <span className="font-semibold text-slate-950">{formatRupees(price.fromPaise)}</span>
+      {price.listPaise ? (
+        <span className="ml-1.5 text-xs text-slate-500">
+          <span className="sr-only">Normal price </span>
+          <s>{formatRupees(price.listPaise)}</s>
+        </span>
+      ) : null}
+    </>
+  );
+}
 
 function Tick({ on }: { on: boolean }) {
   return on ? (
@@ -57,7 +82,7 @@ export function PlansSection({ productTitle, pricing }: { productTitle: string; 
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {pdsPlans.map((plan) => {
             const line = planPriceLine(pricing, plan.code);
-            const price = pricing?.plans[plan.code];
+            const price = onePcTier(pricing)?.plans[plan.code];
             return (
               <article key={plan.code} className="flex flex-col rounded-[1.4rem] border border-slate-200 bg-white p-5 shadow-sm">
                 <h3 className="text-lg font-bold tracking-tight text-slate-950">{plan.name}</h3>
@@ -83,11 +108,67 @@ export function PlansSection({ productTitle, pricing }: { productTitle: string; 
           })}
         </div>
 
-        {pricing ? (
-          <p className="mt-4 text-sm leading-6 text-slate-600">
-            {pricing.screenFromPaise ? `Each additional screen is from ${formatRupees(pricing.screenFromPaise)} + GST. ` : null}
-            Prices per PC fall for larger orders. Organisation and consultant prices are shown on the licence store.
-          </p>
+        {pricing && pricing.tiers.length > 0 ? (
+          <div className="mt-8">
+            <h3 className="text-lg font-semibold text-slate-950">Price list</h3>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+              Price per PC, paid once, before 18% GST. The rate depends on who buys and on how many PCs are in the order. Every licence
+              includes 1 screen; each additional screen is charged once per PC.
+            </p>
+            <div className="mt-4 grid gap-5 lg:grid-cols-2">
+              {BUYER_CATEGORIES.map((category) => {
+                const rows = pricing.tiers.filter((tier) => tier.category === category);
+                if (rows.length === 0) return null;
+                return (
+                  <div key={category} className="overflow-x-auto rounded-[1.4rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                    <table className="w-full min-w-[26rem] border-collapse text-left text-sm">
+                      <caption className="pb-3 text-left text-base font-bold tracking-tight text-slate-950">{categoryTitle[category]}</caption>
+                      <thead>
+                        <tr className="border-b border-slate-300 text-xs uppercase tracking-wide text-slate-500">
+                          <th scope="col" className="py-2 pr-2 font-semibold">
+                            PCs in the order
+                          </th>
+                          {pdsPlans.map((plan) => (
+                            <th key={plan.code} scope="col" className="px-1 py-2 text-right font-semibold">
+                              {plan.name}
+                            </th>
+                          ))}
+                          <th scope="col" className="py-2 pl-1 text-right font-semibold">
+                            Extra screen
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {rows.map((tier) => (
+                          <tr key={`${tier.category}-${tier.minPcs}`} className="border-b border-slate-100 last:border-b-0">
+                            <th scope="row" className="py-2.5 pr-2 font-medium text-slate-700">
+                              {tierLabel(tier)}
+                            </th>
+                            {PLAN_CODES.map((code) => (
+                              <td key={code} className="px-1 py-2.5 text-right tabular-nums">
+                                <Money price={tier.plans[code]} />
+                              </td>
+                            ))}
+                            <td className="py-2.5 pl-1 text-right tabular-nums">
+                              <Money price={tier.screen} />
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="mt-3 text-sm leading-6 text-slate-600">
+              All prices are per PC and before GST. Prices are read from the licence store, where you buy.{" "}
+              <a href={PDS_STORE_URL} className="font-semibold text-blue-600 no-underline hover:text-blue-700">
+                Open the licence store
+              </a>
+            </p>
+          </div>
+        ) : pricing ? (
+          <p className="mt-4 text-sm leading-6 text-slate-600">Prices per PC and for additional screens are shown on the licence store.</p>
         ) : (
           <div className="mt-6">
             <a href={PDS_STORE_URL} className={linkButton}>

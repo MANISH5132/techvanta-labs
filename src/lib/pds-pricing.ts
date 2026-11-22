@@ -23,7 +23,24 @@ export type PricingOffer = {
   endsAt: string | null;
 };
 
+export const BUYER_CATEGORIES = ["individual", "institutional"] as const;
+export type BuyerCategory = (typeof BUYER_CATEGORIES)[number];
+
+/** One row of the price table: a number-of-PCs band of one buyer category. */
+export type PriceTier = {
+  category: BuyerCategory;
+  minPcs: number;
+  /** null = "or more". */
+  maxPcs: number | null;
+  /** Price per PC of each plan in this band, before GST. */
+  plans: Partial<Record<PlanCode, PlanPrice>>;
+  /** Price of one additional screen in this band, before GST. */
+  screen: PlanPrice | null;
+};
+
 export type PlanPricing = {
+  /** Every band of every buyer category, in the order Individual then Institutional, smallest band first. */
+  tiers: PriceTier[];
   plans: Partial<Record<PlanCode, PlanPrice>>;
   /** Lowest price of one additional screen over every tier, before GST. Paise. */
   screenFromPaise: number | null;
@@ -72,6 +89,7 @@ export function parsePriceBook(input: unknown): PlanPricing | null {
 
   const plans: Partial<Record<PlanCode, PlanPrice & { offer: PricingOffer | null }>> = {};
   let screenFrom: number | null = null;
+  const tiers: PriceTier[] = [];
 
   for (const tier of input.tiers) {
     if (!isObj(tier)) continue;
@@ -79,12 +97,27 @@ export function parsePriceBook(input: unknown): PlanPricing | null {
     const screen = effective(tier.screenPaise, tier.screenDiscountedPaise);
     if (screen && (screenFrom === null || screen.price < screenFrom)) screenFrom = screen.price;
 
+    const category = typeof tier.category === "string" ? tier.category.trim().toLowerCase() : "";
+    const minPcs = positiveInt(tier.minPcs);
+    const row: PriceTier | null =
+      (BUYER_CATEGORIES as readonly string[]).includes(category) && minPcs !== null
+        ? {
+            category: category as BuyerCategory,
+            minPcs,
+            maxPcs: positiveInt(tier.maxPcs),
+            plans: {},
+            screen: screen ? { fromPaise: screen.price, listPaise: screen.list } : null,
+          }
+        : null;
+    if (row) tiers.push(row);
+
     if (!Array.isArray(tier.cells)) continue;
     for (const cell of tier.cells) {
       if (!isObj(cell) || typeof cell.planId !== "number") continue;
       const code = codeById.get(cell.planId);
       const value = effective(cell.licencePaise, cell.discountedPaise);
       if (!code || !value) continue;
+      if (row) row.plans[code] = { fromPaise: value.price, listPaise: value.list };
       const current = plans[code];
       if (current && current.fromPaise <= value.price) continue;
       const name = typeof cell.offerName === "string" ? cell.offerName.trim().slice(0, 80) : "";
@@ -99,7 +132,8 @@ export function parsePriceBook(input: unknown): PlanPricing | null {
   const found = PLAN_CODES.filter((code) => plans[code]);
   if (found.length === 0) return null;
 
-  const result: PlanPricing = { plans: {}, screenFromPaise: screenFrom, offer: null };
+  tiers.sort((a, b) => BUYER_CATEGORIES.indexOf(a.category) - BUYER_CATEGORIES.indexOf(b.category) || a.minPcs - b.minPcs);
+  const result: PlanPricing = { tiers, plans: {}, screenFromPaise: screenFrom, offer: null };
   for (const code of found) {
     const { offer, ...price } = plans[code]!;
     result.plans[code] = price;
@@ -115,10 +149,22 @@ export function formatRupees(paise: number): string {
   return `₹${rupees.toLocaleString("en-IN", { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 })}`;
 }
 
-/** "from ₹X per PC + GST" for one plan, or null when it has no price. */
+/** The band a single buyer of one PC falls in: Individual, smallest band. Null when the store has none. */
+export function onePcTier(pricing: PlanPricing | null): PriceTier | null {
+  return pricing?.tiers.find((tier) => tier.category === "individual" && tier.minPcs === 1) ?? null;
+}
+
+/** "₹X for 1 PC + GST": the price one person pays for one PC on this plan, or null when the store has no such price. */
 export function planPriceLine(pricing: PlanPricing | null, code: PlanCode): string | null {
-  const price = pricing?.plans[code];
-  return price ? `from ${formatRupees(price.fromPaise)} per PC + GST` : null;
+  const price = onePcTier(pricing)?.plans[code];
+  return price ? `${formatRupees(price.fromPaise)} for 1 PC + GST` : null;
+}
+
+/** "1 PC", "2 or more PCs", "1 to 4 PCs". */
+export function tierLabel(tier: PriceTier): string {
+  if (tier.maxPcs === null) return tier.minPcs === 1 ? "Any number of PCs" : `${tier.minPcs} or more PCs`;
+  if (tier.maxPcs === tier.minPcs) return tier.minPcs === 1 ? "1 PC" : `${tier.minPcs} PCs`;
+  return `${tier.minPcs} to ${tier.maxPcs} PCs`;
 }
 
 /** "30 Nov 2026" in Indian time, or null when the date is missing or not a date. */
