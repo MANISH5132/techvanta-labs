@@ -205,7 +205,7 @@ const products: Product[] = [
     description: "Your Space. Your Files. Your Control. A separate Screen for every client or project on one Windows PC.",
     badge: "Windows",
     accent: "cyan",
-    image: "/products/screens/multi-desktop-manager/v1.11.1/switcher.png",
+    image: "/products/screens/personal-desktop-screen/v2.0.1/switcher.png",
     imageAlt: "Personal Desktop Screen switcher screenshot",
     hoverDetails: ["One-click Screen switching", "Own wallpaper per Screen", "IP Chat & file transfer", "Private per Windows user"],
     href: "/products/personal-desktop-screen",

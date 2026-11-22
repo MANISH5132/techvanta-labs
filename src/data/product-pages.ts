@@ -72,13 +72,6 @@ export type ProductPage = {
   releases?: ProductRelease[];
 };
 
-/**
- * Personal Desktop Screen 2.0.0 is built but not released. Flip this to true on release day: the page then offers 2.0.0
- * (new installer names and download folder) and shows its release notes at the top. While false, the page offers 1.15.0
- * exactly as before. Fill in `date` of the 2.0.0 notes when flipping it.
- */
-export const PDS_2_RELEASED = true;
-
 const pds2Release: ProductRelease = {
   version: "2.0.0",
   date: "22 November 2026",
@@ -115,10 +108,34 @@ const pds2Release: ProductRelease = {
   notes: [],
 };
 
+const pds201Release: ProductRelease = {
+  version: "2.0.1",
+  date: "23 November 2026",
+  summary:
+    "A polish release for the plans and the licence window, with wording fixes in English and Hindi. No change to your screens, files or licence.",
+  sections: [
+    {
+      title: "What's new",
+      items: [
+        "A clearer licence window. The upgrade button shows only when there is something to buy, and a licence that is already activated no longer shows an empty key form.",
+        "Locks on the keyboard-shortcuts page. Shortcuts for features of a higher plan now show a lock and an Upgrade link.",
+        "The Notes badge on the quick panel is no longer cut off.",
+        "About and the licence terms now say the same thing about the optional online check of the date and the trial start.",
+        "Wording and plural fixes in English and Hindi.",
+      ],
+    },
+    {
+      title: "Good to know",
+      items: [
+        "Run the new installer over your existing installation. Your screens, files, settings and licence stay as they are.",
+      ],
+    },
+  ],
+  notes: [],
+};
+
 function pdsDownloads(): ProductDownload[] {
-  const file = PDS_2_RELEASED
-    ? (arch: string) => `/downloads/personal-desktop-screen/PersonalDesktopScreenSetup-2.0.0-${arch}.exe`
-    : (arch: string) => `/downloads/multi-desktop-manager/MultiDesktopSetup-1.15.0-${arch}.exe`;
+  const file = (arch: string) => `/downloads/personal-desktop-screen/PersonalDesktopScreenSetup-2.0.1-${arch}.exe`;
   return [
     {
       platform: "windows-x64",
@@ -216,7 +233,7 @@ export const productPages: ProductPage[] = [
     description:
       "Create Your Personal Desktop Screen to Protect & Manage Important Files. Keep a separate Screen for every client, project, or person. Each Screen is a folder you choose, with its own wallpaper and icon layout, and you switch between them in a second.",
     logo: "/products/multidesktoplogo.png",
-    version: PDS_2_RELEASED ? "2.0.0" : "1.15.0",
+    version: "2.0.1",
     requirements: "Windows 10 or Windows 11 · no admin rights needed",
     supportedPlatforms: ["windows-x64", "windows-x86"],
     downloads: pdsDownloads(),
@@ -236,153 +253,195 @@ export const productPages: ProductPage[] = [
       "If Windows SmartScreen shows a warning, click More info, then Run anyway. The app never moves, copies, or deletes your files.",
     screenshots: [
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/switcher.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/switcher.png",
         width: 1600,
         height: 900,
         caption: "Screen switcher (Ctrl+Alt+D)",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/quick-panel.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/switcher-locked.png",
+        width: 1600,
+        height: 900,
+        caption: "Switcher when a licence allows fewer screens: locked screens show a lock",
+      },
+      {
+        src: "/products/screens/personal-desktop-screen/v2.0.1/quick-panel.png",
         width: 252,
         height: 470,
         caption: "Quick panel on the screen edge",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/add-desktop-quick.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/add-screen-quick.png",
         width: 1000,
         height: 690,
         caption: "Add a screen: name, folder, icons, and category on one page",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/add-desktop-advanced.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/add-screen-advanced.png",
         width: 1000,
         height: 690,
         caption: "Advanced settings when you need them",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/background.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/background.png",
         width: 1000,
         height: 690,
         caption: "Background per screen",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/desktop-icons.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/screen-icons.png",
         width: 1000,
         height: 690,
         caption: "Windows desktop icons and icon size",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/system.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/system.png",
         width: 1000,
         height: 690,
         caption: "Light or dark mode, screen saver, and default printer",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/apps-schedule.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/apps-schedule.png",
         width: 1000,
         height: 690,
         caption: "Apps and schedule per screen",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/security.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/security.png",
         width: 1000,
         height: 690,
         caption: "Private folder, PIN lock, and encryption",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/notes.png",
-        width: 380,
-        height: 520,
-        caption: "Notes and to-dos per screen",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/notes.png",
+        width: 600,
+        height: 720,
+        caption: "To-dos and sticky notes per screen",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/search.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/sticky-note.png",
+        width: 280,
+        height: 250,
+        caption: "A sticky note with a checklist",
+      },
+      {
+        src: "/products/screens/personal-desktop-screen/v2.0.1/search.png",
         width: 760,
         height: 560,
         caption: "Search files in all screens",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/time-report.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/time-report.png",
         width: 800,
         height: 600,
         caption: "Time report per screen",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/screenshot-save.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/screenshot-save.png",
         width: 560,
-        height: 476,
+        height: 477,
         caption: "Quick screenshot saved into a screen",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/email-popup.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/email-popup.png",
         width: 640,
         height: 594,
         caption: "E-mail a screen as ZIP",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/file-search.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/file-search.png",
         width: 640,
         height: 594,
         caption: "Pick files to send to another PC",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/send-to-pc.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/send-to-pc-choose.png",
+        width: 580,
+        height: 465,
+        caption: "Choose the PC to send to",
+      },
+      {
+        src: "/products/screens/personal-desktop-screen/v2.0.1/send-to-pc.png",
         width: 580,
         height: 345,
         caption: "Send files to a PC on your network",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/receive-files.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/receive-files.png",
         width: 620,
         height: 573,
         caption: "Receive files with a confirmation code",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/ip-chat.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/ip-chat.png",
         width: 840,
         height: 560,
         caption: "IP Chat on your office network",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/general-settings.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/general-settings.png",
         width: 920,
         height: 640,
         caption: "General settings, including own shortcuts on each screen",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/shortcuts.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/shortcuts.png",
         width: 920,
         height: 640,
         caption: "Keyboard shortcuts",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/ip-chat-settings.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/shortcuts-locks.png",
+        width: 920,
+        height: 900,
+        caption: "Keyboard shortcuts: features of a higher plan show a lock",
+      },
+      {
+        src: "/products/screens/personal-desktop-screen/v2.0.1/ip-chat-settings.png",
         width: 920,
         height: 640,
         caption: "IP Chat & sharing settings",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/backup-restore.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/backup-restore.png",
         width: 920,
         height: 640,
         caption: "Backup & restore",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/licence-settings.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/licence-settings.png",
         width: 920,
         height: 640,
-        caption: "Licence settings",
+        caption: "Licence settings with the machine code",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/licence-trial.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/licence-trial.png",
         width: 660,
-        height: 460,
+        height: 763,
         caption: "Activate with a licence key",
       },
       {
-        src: "/products/screens/multi-desktop-manager/v1.11.1/licence-expired.png",
+        src: "/products/screens/personal-desktop-screen/v2.0.1/licence-standard.png",
         width: 660,
-        height: 477,
+        height: 571,
+        caption: "Your plan, category, screens used and features",
+      },
+      {
+        src: "/products/screens/personal-desktop-screen/v2.0.1/choose-active-screens.png",
+        width: 600,
+        height: 533,
+        caption: "Choose which screens stay active",
+      },
+      {
+        src: "/products/screens/personal-desktop-screen/v2.0.1/upgrade-feature.png",
+        width: 560,
+        height: 213,
+        caption: "A locked feature offers an upgrade",
+      },
+      {
+        src: "/products/screens/personal-desktop-screen/v2.0.1/licence-expired.png",
+        width: 660,
+        height: 521,
         caption: "After the trial: enter a licence key",
       },
     ],
@@ -470,7 +529,8 @@ export const productPages: ProductPage[] = [
     ],
     keywords: ["Personal Desktop Screen", "Multi-Desktop Manager", "multiple screens Windows", "virtual desktop folders", "screen switcher", "IP chat", "TechVanta Labs"],
     releases: [
-      ...(PDS_2_RELEASED ? [pds2Release] : []),
+      pds201Release,
+      pds2Release,
       {
         version: "1.15.0",
         date: "13 November 2026",
@@ -607,40 +667,12 @@ export const productPages: ProductPage[] = [
         ],
         notes: [],
       },
-      {
-        version: "1.12.0",
-        date: "12 October 2026",
-        summary:
-          "Each desktop can now show only its own icons, and the quick panel on the screen edge behaves calmly.",
-        sections: [
-          {
-            title: "What's new: own shortcuts on each desktop",
-            items: [
-              "Why: programs that install for all users put their shortcuts in Windows' shared Public desktop. Windows shows those shortcuts on every desktop, and deleting one there deleted it everywhere.",
-              "What it does: turn on Settings → General → Own shortcuts on each desktop. The shared shortcuts are then shown only on your Default desktop, every other desktop shows only its own icons, and deleting an icon removes it from that desktop only.",
-              "Windows asks once for administrator permission when you turn it on. This is the only feature that asks for it, and only if you choose to use it.",
-              "Safe by design: the shared Public desktop files are never changed, moved or deleted, and other Windows users of the PC are not affected.",
-              "When a program is later installed for all users, the app notices its new shortcut and offers to add it to the desktop you are using.",
-              "Turning the option off, using Restore Windows default desktop, or uninstalling the app brings the shared shortcuts back on every desktop.",
-            ],
-          },
-          {
-            title: "Fixed: quick panel",
-            items: [
-              "The quick panel now opens only when the mouse rests on the screen edge next to the panel, not in the screen corners.",
-              "It stays open while the mouse is on it and closes smoothly when you move away.",
-              "It no longer opens and closes again and again when the mouse stays on the screen edge.",
-            ],
-          },
-        ],
-        notes: [],
-      },
     ],
   },
 ];
 
 const mdm = productPages.find((p) => p.slug === "personal-desktop-screen");
-if (mdm) mdm.tour = buildTour(mdm.title, "/products/screens/multi-desktop-manager/v1.11.1", mdm.screenshots);
+if (mdm) mdm.tour = buildTour(mdm.title, "/products/screens/personal-desktop-screen/v2.0.1", mdm.screenshots);
 
 export function getProductPage(slug: string) {
   return productPages.find((product) => product.slug === slug);
