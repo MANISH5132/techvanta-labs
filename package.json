@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "profile:pdf": "node scripts/build-company-profile.mjs"
+    "profile:pdf": "node scripts/build-company-profile.mjs",
+    "guide:pdf": "node scripts/user-guide/build-pdf.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.16.0",

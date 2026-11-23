@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { GrievanceOfficerBlock } from "@/components/legal/GrievanceOfficerBlock";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/data/site";
@@ -211,7 +212,7 @@ export default function PrivacyPage() {
                   Last Updated
                 </p>
               </div>
-              <p className="mt-2 text-sm font-semibold text-slate-950">24/05/2026</p>
+              <p className="mt-2 text-sm font-semibold text-slate-950">23/11/2026</p>
             </div>
             <div className="group rounded-[1.5rem] border border-blue-100 bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_34px_rgba(37,99,235,0.08)]">
               <div className="flex items-center gap-2">
@@ -471,6 +472,14 @@ export default function PrivacyPage() {
                 the revised “Last Updated” date. Continued use of the Services after such changes
                 constitutes acceptance of the updated policy.
               </p>
+            </PolicySection>
+
+            <PolicySection icon={<UserRightsIcon />} title="Grievance Officer">
+              <p>
+                In line with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, you can
+                send any complaint about your personal data or this Privacy Policy to our Grievance Officer:
+              </p>
+              <GrievanceOfficerBlock />
             </PolicySection>
 
             <PolicySection icon={<ContactIcon />} title="Contact Information">

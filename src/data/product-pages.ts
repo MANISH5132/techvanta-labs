@@ -1,4 +1,5 @@
 import { buildTour } from "./mdm-tour";
+import { licencePolicy } from "./site";
 
 // Downloadable desktop products. Installers are not in the repo: they live on the server in
 // /var/www/techvantalabs-downloads and nginx serves that folder at /downloads/.
@@ -244,8 +245,10 @@ export const productPages: ProductPage[] = [
       // Packs and prices live only on the licence store, so this page can never show an outdated price.
       tiers: [],
       notes: [
-        "Three plans (Basic, Standard, Pro) for individuals and institutions. Every licence includes 1 screen and you can add more screens. Current prices and any running offer are shown on the licence store. Prices are plus 18% GST, and a GST invoice is e-mailed after payment.",
-        "A licence belongs to the PC's hardware. A Windows reinstall on the same PC keeps the same key. A new PC or a replaced motherboard needs a new licence. Licences are non-refundable and non-transferable.",
+        "Three plans (Basic, Standard, Pro) for individuals and institutions. Every licence includes 1 screen and you can add more screens. Current prices and any running offer are shown on the licence store. Prices are plus 18% GST (SAC 997331 for licences and screens), and a GST invoice is e-mailed after payment.",
+        `${licencePolicy.hardware} Licences are non-refundable and non-transferable.`,
+        licencePolicy.updates,
+        licencePolicy.support,
         "Sold by TechVanta Labs Pvt Ltd, GSTIN 23AAMCT5122H1ZG, 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh.",
       ],
     },

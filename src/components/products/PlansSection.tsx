@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
-import { pdsBuyers, pdsGovernmentServices, pdsPlanFeatures, pdsPlans } from "@/data/pds-plans";
+import { pdsBuyers, pdsGovernmentServices, pdsPlanFeatures, pdsPlanNotes, pdsPlans } from "@/data/pds-plans";
 import {
   BUYER_CATEGORIES,
   PDS_STORE_URL,
@@ -112,7 +112,7 @@ export function PlansSection({ productTitle, pricing }: { productTitle: string; 
           <div className="mt-8">
             <h3 className="text-lg font-semibold text-slate-950">Price list</h3>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-              Price per PC, paid once, before 18% GST. The rate depends on who buys and on how many PCs are in the order. Every licence
+              Price per PC, paid once, before 18% GST (SAC 997331 for licences and screens). The rate depends on who buys and on how many PCs are in the order. Every licence
               includes 1 screen; each additional screen is charged once per PC.
             </p>
             <div className="mt-4 grid gap-5 lg:grid-cols-2">
@@ -191,7 +191,7 @@ export function PlansSection({ productTitle, pricing }: { productTitle: string; 
               })}
             </div>
             <p className="mt-3 text-sm leading-6 text-slate-600">
-              All prices are per PC and before GST. Prices are read from the licence store, where you buy.{" "}
+              All prices are per PC and before 18% GST (SAC 997331). Prices are read from the licence store, where you buy.{" "}
               <a href={PDS_STORE_URL} className="font-semibold text-blue-600 no-underline hover:text-blue-700">
                 Open the licence store
               </a>
@@ -261,6 +261,11 @@ export function PlansSection({ productTitle, pricing }: { productTitle: string; 
           <p className="mt-3 text-sm leading-6 text-slate-600">
             In the app, open the licence window to see your plan and how many screens you have used, and to upgrade.
           </p>
+          <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-600">
+            {pdsPlanNotes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
         </div>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-2">

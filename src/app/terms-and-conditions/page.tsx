@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { site } from "@/data/site";
+import { GrievanceOfficerBlock } from "@/components/legal/GrievanceOfficerBlock";
+import { licencePolicy, site } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -473,8 +474,10 @@ export default function TermsPage() {
               <BulletList
                 items={[
                   "Seller: TechVanta Labs Pvt Ltd, GSTIN 23AAMCT5122H1ZG, 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh.",
-                  "A licence is sold per PC, for a one-time price plus 18% GST. “Lifetime” means the life of that PC and that product, not the life of the buyer.",
-                  "A licence belongs to the PC's hardware. A Windows reinstall on the same PC keeps the key; a new PC or a replaced motherboard needs a new licence.",
+                  "A licence is sold per PC, for a one-time price plus 18% GST (SAC 997331 for licences and screens). “Lifetime” means the life of that PC and that product, not the life of the buyer.",
+                  licencePolicy.hardware,
+                  licencePolicy.updates,
+                  licencePolicy.support,
                   "Licences are non-refundable and non-transferable, as set out in the Cancellation & Refund Policy. A payment taken in error (a double charge, or money taken with no order created) is returned to the original payment method. Rights that cannot be excluded by law are not affected.",
                   "The licence terms (EULA) shown when you install the app also apply to your use of the software.",
                   "The notice on this page that these Terms may change without prior notice does not apply to a licence you have already paid for.",
@@ -512,6 +515,14 @@ export default function TermsPage() {
                 No waiver or modification of these Terms shall be considered valid unless made in writing by TechVanta
                 Labs.
               </p>
+            </TermsSection>
+
+            <TermsSection icon={<ShieldIcon />} title="Grievance Officer">
+              <p>
+                In line with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, you can
+                send any complaint about the Services to our Grievance Officer:
+              </p>
+              <GrievanceOfficerBlock />
             </TermsSection>
 
             <TermsSection icon={<ShieldIcon />} title="Contact Information">

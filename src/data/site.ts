@@ -1,3 +1,24 @@
+// Policy wording shared by the Terms page, the refund page, the product page and the user guide (owner decisions, 23 Nov 2026).
+export const grievanceOfficer = {
+  name: "Manish Vishwakarma",
+  role: "Grievance Officer",
+  company: "TechVanta Labs Pvt Ltd",
+  address: "118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh, India.",
+  email: "info@techvantalabs.com",
+  phone: "+91-8109697020",
+  acknowledge: "We acknowledge a complaint within 48 hours and resolve it within one month of receiving it.",
+} as const;
+
+export const licencePolicy = {
+  updates:
+    "All updates and upgrades of the software are free for as long as your licence is valid, that is, until the licence's expiry date. A lifetime licence keeps getting free updates.",
+  support:
+    "Priority support (Pro plan): a first response within 30 minutes during support hours (Monday to Saturday, 10:00–18:00 IST, except public holidays). Other plans: response within 1 working day.",
+  hardware:
+    "A licence belongs to the PC's hardware. A Windows reinstall on the same PC keeps the same key. A new PC or a replaced motherboard needs a new licence.",
+  tax: "Prices are plus 18% GST. SAC 997331 for licences and screens.",
+} as const;
+
 export const site = {
   companyInfo: {
     name: "TechVanta Labs",
@@ -494,7 +515,7 @@ export const site = {
     terms: {
       eyebrow: "Terms & Conditions",
       title: "Terms & Conditions",
-      updated: "Last Updated: 27/11/2025",
+      updated: "Last Updated: 23/11/2026",
       sections: [
         {
           title: "Agreement",
@@ -536,8 +557,10 @@ export const site = {
           title: "Purchase Terms for Software Licences",
           bullets: [
             "Seller: TechVanta Labs Pvt Ltd, GSTIN 23AAMCT5122H1ZG, 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh.",
-            "A licence is sold per PC, for a one-time price plus 18% GST. \"Lifetime\" means the life of that PC and that product, not the life of the buyer.",
-            "A licence belongs to the PC's hardware. A Windows reinstall on the same PC keeps the key; a new PC or a replaced motherboard needs a new licence.",
+            "A licence is sold per PC, for a one-time price plus 18% GST (SAC 997331 for licences and screens). \"Lifetime\" means the life of that PC and that product, not the life of the buyer.",
+            licencePolicy.hardware,
+            licencePolicy.updates,
+            licencePolicy.support,
             "Licences are non-refundable and non-transferable, as set out in the Cancellation & Refund Policy. Rights that cannot be excluded by law are not affected.",
             "The notice on this page that terms may change without prior notice does not apply to a licence you have already paid for.",
           ],
@@ -575,7 +598,7 @@ export const site = {
     privacy: {
       eyebrow: "Privacy Policy",
       title: "Privacy Policy",
-      updated: "Last Updated: 27/11/2025",
+      updated: "Last Updated: 23/11/2026",
       sections: [
         {
           title: "Information We Collect",
@@ -629,7 +652,7 @@ export const site = {
     cancellation: {
       eyebrow: "Cancellation & Refund Policy",
       title: "Cancellation & Refund Policy",
-      updated: "Last Updated: 27/11/2025",
+      updated: "Last Updated: 23/11/2026",
       sections: [
         {
           title: "General Cancellation",
@@ -651,8 +674,10 @@ export const site = {
           title: "Software Licences (Personal Desktop Screen)",
           bullets: [
             "Licences are non-refundable and non-transferable. The 7-day free trial lets you test before you buy.",
-            "A licence belongs to the PC's hardware. A new PC or a replaced motherboard needs a new licence.",
-            "A Windows reinstall on the same PC keeps the same key for hardware-based keys.",
+            licencePolicy.hardware,
+            licencePolicy.updates,
+            licencePolicy.support,
+            licencePolicy.tax,
             "A payment taken in error (a double charge, or money taken with no order created) is returned to the original payment method.",
             "Nothing in this policy affects any right that cannot be excluded by law.",
           ],
@@ -660,8 +685,8 @@ export const site = {
         {
           title: "Grievances",
           bullets: [
-            "Grievance contact: TechVanta Labs Pvt Ltd, 118, Sunder Nagar, Ashoka Garden, Bhopal – 462023, Madhya Pradesh. E-mail info@techvantalabs.com, phone +91-8109697020.",
-            "We acknowledge a complaint within 48 hours and resolve it within one month of receiving it.",
+            `Grievance Officer: ${grievanceOfficer.name}, ${grievanceOfficer.company}, ${grievanceOfficer.address} E-mail ${grievanceOfficer.email}, phone ${grievanceOfficer.phone}.`,
+            grievanceOfficer.acknowledge,
           ],
         },
         {

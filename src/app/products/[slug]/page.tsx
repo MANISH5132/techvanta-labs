@@ -14,6 +14,7 @@ import { getProductPage, productPages } from "@/data/product-pages";
 import { site } from "@/data/site";
 import { licenseMailtoHref } from "@/lib/license-mailto";
 import { loadPlanPricing } from "@/lib/pds-pricing";
+import { GUIDE_PATH, GUIDE_PDF_PATH } from "@/data/user-guide";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -90,6 +91,14 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 >
                   See Screenshots
                 </a>
+                {hasPlans ? (
+                  <Link
+                    href={GUIDE_PATH}
+                    className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 no-underline transition-colors hover:border-blue-200 hover:text-blue-700"
+                  >
+                    User guide
+                  </Link>
+                ) : null}
               </div>
               <p className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/60 px-4 py-3 text-sm leading-6 text-slate-700">
                 <span className="font-semibold text-slate-950">Free trial: </span>
@@ -110,6 +119,17 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 <a href="#whats-new" className="mt-2 inline-block px-1 text-sm font-semibold text-blue-700 no-underline hover:text-blue-800">
                   What&apos;s new in {product.version} →
                 </a>
+              ) : null}
+              {hasPlans ? (
+                <p className="mt-2 px-1 text-sm">
+                  <Link href={GUIDE_PATH} className="font-semibold text-blue-700 no-underline hover:text-blue-800">
+                    User guide: install and use, step by step →
+                  </Link>
+                  <span className="text-slate-400"> · </span>
+                  <a href={GUIDE_PDF_PATH} download className="font-semibold text-blue-700 no-underline hover:text-blue-800">
+                    PDF
+                  </a>
+                </p>
               ) : null}
               {hasPlans ? (
                 <a href="#mac" className="mt-2 block px-1 text-sm font-semibold text-blue-700 no-underline hover:text-blue-800">
@@ -251,6 +271,15 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                       <li key={note}>{note}</li>
                     ))}
                   </ul>
+                  {hasPlans ? (
+                    <p className="mt-4 text-sm leading-6 text-slate-600">
+                      Questions about the key, the trial or support?{" "}
+                      <Link href={`${GUIDE_PATH}#troubleshooting`} className="font-semibold text-blue-600 no-underline hover:text-blue-700">
+                        Read the troubleshooting and FAQ chapter
+                      </Link>
+                      .
+                    </p>
+                  ) : null}
                 </div>
               ) : (
                 <LicenseRequestForm

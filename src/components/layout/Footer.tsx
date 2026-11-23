@@ -16,6 +16,7 @@ const footerColumns = [
     title: "Explore",
     links: [
       { label: "Products", href: "/products" },
+      { label: "User Guide", href: "/products/personal-desktop-screen/user-guide" },
       { label: "Expertise", href: "/expertise" },
       { label: "Why Choose Us", href: "/why-choose-us" },
     ],

@@ -1,5 +1,7 @@
 import type { PlanCode } from "@/lib/pds-pricing";
 
+import { licencePolicy } from "./site";
+
 // Plan names, who each is for, and the feature split. Features change only with an app release, so they live here.
 // There are no prices in this file: prices come from the licence store (see src/lib/pds-pricing.ts).
 
@@ -28,6 +30,14 @@ export const pdsPlanFeatures: { name: string; from: PlanCode }[] = [
   { name: "E-mail a screen as ZIP", from: "pro" },
   { name: "Organisation and bulk keys", from: "pro" },
   { name: "Priority support", from: "pro" },
+];
+
+/** Notes shown under the plan table. Wording comes from src/data/site.ts so every page says the same thing. */
+export const pdsPlanNotes: string[] = [
+  licencePolicy.updates,
+  licencePolicy.support,
+  licencePolicy.tax,
+  licencePolicy.hardware,
 ];
 
 export const pdsBuyers: { title: string; text: string }[] = [
