@@ -168,6 +168,13 @@ export const productPages: ProductPage[] = [
     supportedPlatforms: ["windows-x64", "macos-arm64"],
     downloads: [
       {
+        platform: "windows-x64",
+        label: "Download for Windows",
+        detail: "64-bit installer · .exe",
+        href: "/downloads/lekha-erp/Lekha-ERP-0.1.57-Windows-x64-setup.exe",
+        size: "11.9 MB",
+      },
+      {
         platform: "macos-arm64",
         label: "Download for macOS",
         detail: "Apple Silicon (M1, M2, M3, M4) · .dmg",
@@ -177,7 +184,7 @@ export const productPages: ProductPage[] = [
     ],
     trial: "30-day free trial on first install. Buy a licence to keep using it after the trial.",
     installNote:
-      "On macOS, open the .dmg and run the one-click installer inside it. If macOS warns about the app, right-click it and choose Open.",
+      "On Windows, run the .exe installer. If Windows SmartScreen warns about it, click More info, then Run anyway. On macOS, open the .dmg and run the one-click installer inside it. If macOS warns about the app, right-click it and choose Open.",
     screenshots: [
       {
         src: "/products/lekha-erp.png",
